@@ -47,8 +47,8 @@ export function ActionCard({
   return (
     <div
       className={cn(
-        "mt-3 rounded-2xl border bg-card p-4 shadow-sm transition-opacity",
-        status === "confirmed" ? "border-emerald-200" : "border-border",
+        "mt-3 rounded-2xl border-2 bg-card p-4 shadow-sm transition-opacity",
+        status === "confirmed" ? "border-emerald-200" : open ? "border-primary/30" : "border-border",
         status === "cancelled" && "opacity-60"
       )}
     >
@@ -56,7 +56,11 @@ export function ActionCard({
         <span className="h-8 w-8 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
           <Icon className="h-4 w-4" />
         </span>
-        <p className="text-sm font-semibold text-foreground">{t(`action.${action.kind}`)}</p>
+        <div className="min-w-0">
+          <p className="text-sm font-semibold text-foreground">{t(`action.${action.kind}`)}</p>
+          {/* The card, not the assistant's text above it, is what gets saved. */}
+          <p className="text-xs text-muted-foreground">{t("actionCardNote")}</p>
+        </div>
       </div>
 
       <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">

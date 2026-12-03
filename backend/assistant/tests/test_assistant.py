@@ -67,9 +67,9 @@ def _make_group(org, teacher, code, room="Room A", **extra):
     )
 
 
-def _lesson(org, group, day, start, end, room, status="scheduled"):
+def _lesson(org, group, day, start, end, room, status="scheduled", topic=None):
     return Lesson.objects.using(BYPASS_ALIAS).create(
-        organization=org, group=group, date=day, start_time=start, end_time=end, room=room, status=status
+        organization=org, group=group, date=day, start_time=start, end_time=end, room=room, status=status, topic=topic
     )
 
 
@@ -216,9 +216,14 @@ def _response(content, stop_reason):
     return SimpleNamespace(content=content, stop_reason=stop_reason, usage=usage, model="claude-opus-5-5")
 
 
-def _fake_anthropic(*responses):
+def _fake_anthropic(*responses, intent=()):
+    """`responses` feed the chat loop; `intent` is what the intent check
+    (service._requested_actions, a separate non-beta call) returns."""
     client = mock.MagicMock()
     client.beta.messages.create.side_effect = list(responses)
+    client.messages.create.return_value = _response(
+        [_tool_use("record_intent", {"actions": list(intent)}, block_id="toolu_intent")], "tool_use"
+    )
     return mock.patch("assistant.service.anthropic.Anthropic", return_value=client), client
 
 
@@ -252,9 +257,10 @@ def test_chat_runs_tool_loop_and_audits_the_question(settings):
     tool_result = second_call["messages"][-1]["content"][0]
     assert tool_result["type"] == "tool_result" and "is_error" not in tool_result
     assert "GRP-AS5" in tool_result["content"]
-    # Only tools the admin may use were offered, and the request is read-only.
+    # A plain question: every read tool the admin may use, no propose_* tool
+    # (the intent check found no requested change).
     offered = {tool["name"] for tool in second_call["tools"]}
-    assert offered == {tool.name for tool in tools.TOOLS}
+    assert offered == {tool.name for tool in tools.TOOLS if tool.action_kind is None}
 
     log = AuditLog.objects.using(BYPASS_ALIAS).get(user=admin, entity_type="assistant_query")
     assert log.action == "read"

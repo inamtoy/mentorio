@@ -138,6 +138,10 @@ class AssistantChatView(APIView):
                 "rounds": reply.rounds,
                 "input_tokens": reply.input_tokens,
                 "output_tokens": reply.output_tokens,
+                "intent_input_tokens": reply.intent_input_tokens,
+                "intent_output_tokens": reply.intent_output_tokens,
+                "requested_actions": reply.requested_actions,
+                "proposed": [action["kind"] for action in reply.actions],
                 "duration_ms": int((monotonic_time.monotonic() - started) * 1000),
             },
         )

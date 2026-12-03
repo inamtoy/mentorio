@@ -25,15 +25,16 @@ from __future__ import annotations
 
 import uuid
 from dataclasses import dataclass
-from datetime import date, time
+from datetime import date, time, timedelta
 from decimal import Decimal, InvalidOperation
 from typing import Callable
 
 from django.core import signing
 from django.db import connection
 from django.db.models import Q
+from django.utils import timezone
 from rest_framework import serializers as drf_serializers
-from rest_framework.exceptions import PermissionDenied, ValidationError
+from rest_framework.exceptions import PermissionDenied, Throttled, ValidationError
 
 from assistant.tools import (
     ToolContext,
@@ -61,6 +62,9 @@ from teacher.models import TeacherProfile
 
 TOKEN_SALT = "assistant.action.v1"
 TOKEN_MAX_AGE = 15 * 60  # seconds
+# Confirmations one admin can make per minute: a person reading each card
+# can't click faster than this; a burst means cards are being rubber-stamped.
+CONFIRMS_PER_MINUTE = 5
 AUDIT_ACTION_ENTITY = "assistant_action"
 
 
@@ -405,6 +409,12 @@ def confirm(request, token: str, organization_id: str) -> dict:
     if spec is None:
         raise ValidationError({"token": ["Unknown action."]})
 
+    recent = AuditLog.objects.filter(
+        user=request.user, entity_type=AUDIT_ACTION_ENTITY, created_at__gte=timezone.now() - timedelta(minutes=1)
+    ).count()
+    if recent >= CONFIRMS_PER_MINUTE:
+        raise Throttled(wait=60, detail="Too many confirmations in a minute. Check each card before confirming.")
+
     # One confirmation per token, even on a double click: serialize on the
     # token id, then look for an earlier confirmation.
     with connection.cursor() as cursor:
@@ -461,6 +471,7 @@ def _propose_tool(kind: str, name: str, description: str, properties: dict) -> "
         },
         permission=spec.permission,
         run=lambda ctx, args: propose(ctx, kind, args),
+        action_kind=kind,
     )
 
 

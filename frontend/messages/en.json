@@ -1673,6 +1673,7 @@
       "draft": "Draft",
       "forming": "Forming"
     },
+    "actionCardNote": "Exactly this will be saved — nothing changes until you confirm",
     "actionConfirm": "Confirm",
     "actionCancel": "Cancel",
     "actionDone": "Confirmed and saved",

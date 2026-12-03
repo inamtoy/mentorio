@@ -223,6 +223,9 @@ AUTH_MAX_ACTIVE_REFRESH_TOKENS = 5
 ASSISTANT_ANTHROPIC_API_KEY = env("ANTHROPIC_API_KEY", default="")
 ASSISTANT_MODEL = env("ASSISTANT_MODEL", default="claude-opus-5-5")
 # Questions per admin per day (counted from audit_logs) — a cost guard.
+# Cheap model that decides, from the admin's own words only, whether a
+# question asks for a change (assistant/service.py::_requested_actions).
+ASSISTANT_INTENT_MODEL = env("ASSISTANT_INTENT_MODEL", default="claude-haiku-5-5")
 ASSISTANT_DAILY_LIMIT_PER_USER = env.int("ASSISTANT_DAILY_LIMIT_PER_USER", default=100)
 
 # ─── Telegram bot ─────────────────────────────────────────────────────────────

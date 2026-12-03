@@ -5,9 +5,10 @@ import remarkGfm from "remark-gfm";
 /**
  * Renders the assistant's answer (Markdown: tables, lists, bold) with the
  * app's own table/list styling. Safe by construction: react-markdown never
- * renders raw HTML from the text, and unsafe link protocols (javascript:)
- * are stripped by its default urlTransform. Images are dropped entirely, so
- * an answer can't make the browser fetch an outside URL.
+ * renders raw HTML from the text. Links and images are never rendered: the
+ * answer can echo text other people stored in the database, and a planted
+ * link or image could carry this center's data to an outside URL in its
+ * query string. A link shows as its plain text instead.
  */
 const components: Components = {
   p: ({ children }) => <p className="leading-relaxed [&:not(:first-child)]:mt-2">{children}</p>,
@@ -18,11 +19,8 @@ const components: Components = {
   h1: ({ children }) => <p className="mt-3 first:mt-0 font-semibold text-foreground">{children}</p>,
   h2: ({ children }) => <p className="mt-3 first:mt-0 font-semibold text-foreground">{children}</p>,
   h3: ({ children }) => <p className="mt-3 first:mt-0 font-semibold text-foreground">{children}</p>,
-  a: ({ children, href }) => (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">
-      {children}
-    </a>
-  ),
+  // Never a clickable link (see above): keep only its text.
+  a: ({ children }) => <span>{children}</span>,
   code: ({ children }) => <code className="rounded bg-secondary px-1 py-0.5 text-[0.85em]">{children}</code>,
   hr: () => <hr className="my-3 border-border" />,
   table: ({ children }) => (

@@ -2,6 +2,7 @@ from rest_framework import serializers
 
 from finance.services import group_monthly_price
 from groups.models import Group, GroupMember
+from groups.models.group import DAY_CHOICES
 
 
 class GroupSerializer(serializers.ModelSerializer):
@@ -24,6 +25,16 @@ class GroupSerializer(serializers.ModelSerializer):
             "effective_price", "currency", "billing_day", "notes", "created_at", "updated_at",
         ]
         read_only_fields = ["id", "code", "created_at", "updated_at"]
+
+    def validate_days_of_week(self, value):
+        """Only "Mon".."Sun", each once, in week order. The frontend form
+        already restricts this, but the API never did: any other value
+        (e.g. "Monday") was stored and then silently matched no weekday, so
+        the group vanished from every weekly-schedule view and from the AI
+        assistant's room checks."""
+        if not isinstance(value, list) or any(day not in DAY_CHOICES for day in value):
+            raise serializers.ValidationError(f"Use a list of day codes: {', '.join(DAY_CHOICES)}.")
+        return [day for day in DAY_CHOICES if day in value]
 
     def get_enrolled_count(self, obj) -> int:
         return obj.members.filter(status="active").count()

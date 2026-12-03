@@ -119,3 +119,16 @@ def test_deleting_group_cascades_to_members_and_attendance():
     assert GroupMember.all_objects.using(BYPASS_ALIAS).get(id=member.id).deleted_at is not None
     assert not Attendance.objects.using(BYPASS_ALIAS).filter(id=record.id).exists()
     assert Attendance.all_objects.using(BYPASS_ALIAS).get(id=record.id).deleted_at is not None
+
+
+def test_days_of_week_accepts_only_day_codes_and_normalizes_order():
+    from rest_framework.exceptions import ValidationError
+
+    from groups.serializers import GroupSerializer
+
+    serializer = GroupSerializer()
+    assert serializer.validate_days_of_week(["Fri", "Mon", "Mon"]) == ["Mon", "Fri"]
+    assert serializer.validate_days_of_week([]) == []
+    for bad in (["Monday"], ["mon"], "Mon", [1]):
+        with pytest.raises(ValidationError):
+            serializer.validate_days_of_week(bad)

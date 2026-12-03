@@ -72,6 +72,7 @@ INSTALLED_APPS = [
     "exams",
     "grades",
     "reports",
+    "assistant",
 ]
 
 MIDDLEWARE = [
@@ -214,6 +215,15 @@ TRUSTED_PROXY_IPS: list[str] = []
 
 # Max simultaneously-active refresh tokens per user (DDL comment, enforced in token_service.py)
 AUTH_MAX_ACTIVE_REFRESH_TOKENS = 5
+
+# ─── AI assistant (Admin portal) ──────────────────────────────────────────────
+# Claude, via the Anthropic API. Empty key = feature off: the chat endpoint
+# answers 503 and the Admin page says it isn't configured. Never commit the
+# key — set it in the server's .env only.
+ASSISTANT_ANTHROPIC_API_KEY = env("ANTHROPIC_API_KEY", default="")
+ASSISTANT_MODEL = env("ASSISTANT_MODEL", default="claude-opus-5-5")
+# Questions per admin per day (counted from audit_logs) — a cost guard.
+ASSISTANT_DAILY_LIMIT_PER_USER = env.int("ASSISTANT_DAILY_LIMIT_PER_USER", default=100)
 
 # ─── Telegram bot ─────────────────────────────────────────────────────────────
 # One platform-wide bot (not per-center): password reset by verified phone

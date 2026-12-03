@@ -1601,7 +1601,7 @@
     "inputLabel": "Ваш вопрос",
     "inputPlaceholder": "Например: «Есть ли сегодня в 12:00 урок в кабинете A?»",
     "send": "Отправить",
-    "readOnlyHint": "Только чтение: помощник не изменяет данные.",
+    "readOnlyHint": "Изменения сохраняются только после вашего подтверждения.",
     "usage": "Сегодня: {used} / {limit}",
     "errorLimit": "Дневной лимит вопросов исчерпан. Попробуйте завтра.",
     "errorUnavailable": "AI-помощник сейчас недоступен: {reason}",
@@ -1627,7 +1627,58 @@
     "topicTeachersExample1": "Учителя и их группы",
     "topicTeachersExample2": "У каких учителей сегодня уроки?",
     "topicDebtorsExample1": "Список должников с просрочкой",
-    "topicDebtorsExample2": "Какая общая сумма долга?"
+    "topicDebtorsExample2": "Какая общая сумма долга?",
+    "action": {
+      "create_course": "Новый курс",
+      "create_group": "Новая группа",
+      "create_lesson": "Новый урок",
+      "enroll_student": "Добавить ученика в группу"
+    },
+    "field": {
+      "name": "Название",
+      "category": "Направление",
+      "level": "Уровень",
+      "status": "Статус",
+      "price": "Цена",
+      "durationWeeks": "Длительность (недель)",
+      "totalLessons": "Кол-во уроков",
+      "course": "Курс",
+      "teacher": "Учитель",
+      "startDate": "Дата начала",
+      "days": "Дни",
+      "time": "Время",
+      "room": "Кабинет",
+      "maxStudents": "Макс. учеников",
+      "monthlyPrice": "Цена в месяц",
+      "group": "Группа",
+      "date": "Дата",
+      "topic": "Тема",
+      "student": "Ученик",
+      "invoice": "Счёт за первый месяц"
+    },
+    "day": {
+      "Mon": "Пн",
+      "Tue": "Вт",
+      "Wed": "Ср",
+      "Thu": "Чт",
+      "Fri": "Пт",
+      "Sat": "Сб",
+      "Sun": "Вс"
+    },
+    "value": {
+      "beginner": "Начальный",
+      "intermediate": "Средний",
+      "advanced": "Продвинутый",
+      "active": "Активный",
+      "draft": "Черновик",
+      "forming": "Набор"
+    },
+    "actionConfirm": "Подтвердить",
+    "actionCancel": "Отменить",
+    "actionDone": "Подтверждено и сохранено",
+    "actionCancelled": "Отменено",
+    "actionInvoiceIssued": "выставлен счёт на {amount}",
+    "actionWarningTitle": "Внимание: кабинет может быть занят"
   },
   "AdminNotifications": {
     "pageTitle": "Уведомления",

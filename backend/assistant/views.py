@@ -24,7 +24,7 @@ from rest_framework.exceptions import APIException, PermissionDenied, Throttled
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from assistant import service
+from assistant import actions, service
 from common.audit import audit_log
 from common.context import get_current_org_id
 from common.permissions import HasModulePermission
@@ -145,6 +145,32 @@ class AssistantChatView(APIView):
             {
                 "success": True,
                 "message": "",
-                "data": {"answer": reply.answer, "tools_used": sorted(set(reply.tools_used))},
+                "data": {
+                    "answer": reply.answer,
+                    "tools_used": sorted(set(reply.tools_used)),
+                    # Proposed changes awaiting the admin's click; see assistant/actions.py.
+                    "actions": reply.actions,
+                },
             }
         )
+
+
+class ConfirmActionSerializer(serializers.Serializer):
+    token = serializers.CharField(max_length=20_000)
+
+
+class AssistantConfirmActionView(APIView):
+    """Executes one action the assistant proposed, after the admin pressed
+    Confirm on its card. The token carries the exact payload shown on the
+    card; it runs through the matching page's own ViewSet create path (its
+    permission, validation and audit), see assistant/actions.py::confirm."""
+
+    permission_classes = [HasModulePermission]
+    required_permission = ASSISTANT_PERMISSION
+
+    def post(self, request):
+        organization_id = _require_organization()
+        serializer = ConfirmActionSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        result = actions.confirm(request, serializer.validated_data["token"], organization_id)
+        return Response({"success": True, "message": "", "data": result}, status=status.HTTP_201_CREATED)

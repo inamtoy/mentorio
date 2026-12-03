@@ -23,6 +23,7 @@ from django.conf import settings
 from django.core.serializers.json import DjangoJSONEncoder
 from django.db import transaction
 
+from assistant import actions  # noqa: F401 — registers the propose_* tools
 from assistant.tools import ToolContext, ToolInputError, ToolPermissionError, now_in_org_timezone, run_tool, tools_for
 
 logger = logging.getLogger(__name__)
@@ -69,6 +70,7 @@ class AssistantUnavailable(Exception):
 class AssistantReply:
     answer: str
     tools_used: list[str] = field(default_factory=list)
+    actions: list[dict] = field(default_factory=list)
     input_tokens: int = 0
     output_tokens: int = 0
     model: str = ""
@@ -107,13 +109,16 @@ def _build_messages(history: list[dict], question: str) -> list[dict]:
     return messages
 
 
-def _tool_result_block(ctx: ToolContext, block) -> dict:
+def _tool_result_block(ctx: ToolContext, block, reply: "AssistantReply") -> dict:
     try:
         # A savepoint per call: the request runs inside one transaction
         # (OrganizationContextMiddleware), so a database error in one tool
         # would otherwise poison every later query, the audit write included.
         with transaction.atomic():
             result = run_tool(ctx, block.name, block.input)
+        # A proposal's token and card go to the browser, never to the model.
+        if isinstance(result, dict) and (action := result.pop("_action", None)):
+            reply.actions.append(action)
         content = json.dumps(result, cls=DjangoJSONEncoder, ensure_ascii=False)
         if len(content) > MAX_TOOL_RESULT_CHARS:
             content = content[:MAX_TOOL_RESULT_CHARS] + " …[truncated]"
@@ -206,7 +211,7 @@ def ask(*, user, organization_id: str, history: list[dict], question: str) -> As
         results = []
         for block in tool_calls:
             reply.tools_used.append(block.name)
-            results.append(_tool_result_block(ctx, block))
+            results.append(_tool_result_block(ctx, block, reply))
         messages.append({"role": "user", "content": results})
 
     reply.answer = "This question needed too many lookups to answer in time. Please ask something narrower."

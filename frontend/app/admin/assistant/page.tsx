@@ -16,9 +16,14 @@ import {
 } from "lucide-react";
 import { ApiError } from "@/lib/api/client";
 import type { AssistantStatus, AssistantTurn } from "@/lib/api/assistant";
-import { useAskAssistantMutation, useAssistantStatusQuery } from "@/lib/queries/assistant";
+import {
+  useAskAssistantMutation,
+  useAssistantStatusQuery,
+  useConfirmAssistantActionMutation,
+} from "@/lib/queries/assistant";
 import { useAuthStore } from "@/lib/store/auth-store";
 import { cn } from "@/lib/utils";
+import { ActionCard, type ActionState } from "./_components/action-card";
 import { AssistantMarkdown } from "./_components/assistant-markdown";
 
 // Mirrors backend/assistant/views.py's MAX_QUESTION_CHARS / MAX_HISTORY_TURNS.
@@ -39,6 +44,17 @@ const TOPICS: { key: string; icon: LucideIcon; tint: string }[] = [
 interface ChatMessage extends AssistantTurn {
   /** Set on a failed question: shown as an error bubble, never sent back as history. */
   error?: boolean;
+  /** Changes the assistant proposed in this reply, each awaiting Confirm/Cancel. */
+  actions?: ActionState[];
+}
+
+/** What goes back to the model as this turn: the reply plus what the admin
+ * did with its cards, so a later answer never assumes an unconfirmed change. */
+function historyContent(message: ChatMessage): string {
+  const outcomes = (message.actions ?? [])
+    .filter((a) => a.status === "confirmed" || a.status === "cancelled")
+    .map((a) => `[${a.status === "confirmed" ? "Confirmed" : "Cancelled"}] ${a.action.kind}`);
+  return outcomes.length ? [message.content, "", ...outcomes].join("\n") : message.content;
 }
 
 /** The assistant's mark: a glossy gradient sphere built from the theme's primary color. */
@@ -168,6 +184,7 @@ export default function AdminAssistantPage() {
   const firstName = useAuthStore((s) => s.user?.fullName.split(" ")[0] ?? "");
   const { data: status } = useAssistantStatusQuery();
   const ask = useAskAssistantMutation();
+  const confirmAction = useConfirmAssistantActionMutation();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState("");
   const [topic, setTopic] = useState(TOPICS[0].key);
@@ -194,14 +211,22 @@ export default function AdminAssistantPage() {
     // Only successful question/answer pairs go back as context.
     const history: AssistantTurn[] = messages
       .filter((m) => !m.error)
-      .map(({ role, content }) => ({ role, content }))
+      .map((m) => ({ role: m.role, content: historyContent(m) }))
       .slice(-MAX_HISTORY_TURNS);
     setMessages((prev) => [...prev, { role: "user", content: question }]);
     setDraft("");
     ask.mutate(
       { question, history },
       {
-        onSuccess: (data) => setMessages((prev) => [...prev, { role: "assistant", content: data.answer }]),
+        onSuccess: (data) =>
+          setMessages((prev) => [
+            ...prev,
+            {
+              role: "assistant",
+              content: data.answer,
+              actions: data.actions.map((action) => ({ action, status: "pending" as const })),
+            },
+          ]),
         onError: (err) =>
           setMessages((prev) => [
             ...prev.slice(0, -1),
@@ -210,6 +235,29 @@ export default function AdminAssistantPage() {
           ]),
       }
     );
+  }
+
+  function updateAction(messageIndex: number, actionId: string, patch: Partial<ActionState>) {
+    setMessages((prev) =>
+      prev.map((m, i) =>
+        i === messageIndex
+          ? { ...m, actions: m.actions?.map((a) => (a.action.id === actionId ? { ...a, ...patch } : a)) }
+          : m
+      )
+    );
+  }
+
+  function confirm(messageIndex: number, state: ActionState) {
+    updateAction(messageIndex, state.action.id, { status: "confirming", error: undefined });
+    confirmAction.mutate(state.action.token, {
+      onSuccess: (result) =>
+        updateAction(messageIndex, state.action.id, { status: "confirmed", invoiceAmount: result.invoice_amount }),
+      onError: (err) =>
+        updateAction(messageIndex, state.action.id, {
+          status: "failed",
+          error: err instanceof ApiError ? err.message : t("errorGeneric"),
+        }),
+    });
   }
 
   const composer = (props: Partial<ComposerProps>) => (
@@ -323,6 +371,14 @@ export default function AdminAssistantPage() {
                       // min-w-0 lets a wide table scroll inside the bubble instead of widening the page.
                       <div className="min-w-0 max-w-[calc(100%-2.75rem)] rounded-3xl rounded-tl-lg px-4 py-3 bg-card/90 border border-border shadow-sm">
                         <AssistantMarkdown text={message.content} />
+                        {message.actions?.map((state) => (
+                          <ActionCard
+                            key={state.action.id}
+                            state={state}
+                            onConfirm={() => confirm(index, state)}
+                            onCancel={() => updateAction(index, state.action.id, { status: "cancelled" })}
+                          />
+                        ))}
                       </div>
                     )}
                   </div>

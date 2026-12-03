@@ -17,6 +17,7 @@ import {
   Bell,
   Settings,
   ChevronLeft,
+  Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -28,6 +29,7 @@ export const NAV_ITEMS = [
     groupKey: "navGroupMain",
     items: [
       { href: "/admin", labelKey: "navDashboard", icon: LayoutDashboard },
+      { href: "/admin/assistant", labelKey: "navAssistant", icon: Sparkles },
     ],
   },
   {

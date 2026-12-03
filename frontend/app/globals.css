@@ -98,3 +98,18 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+
+/* AI assistant page (app/admin/assistant): the orb's slow float. */
+@theme {
+  --animate-orb: assistant-orb 7s ease-in-out infinite;
+
+  @keyframes assistant-orb {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-6px) rotate(12deg);
+    }
+  }
+}

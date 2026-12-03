@@ -18,6 +18,7 @@ import { useMyRegionSettingsQuery } from "@/lib/queries/settings";
 // portalFallbackTitle) — see app/teacher/layout.tsx's PAGE_TITLE_KEYS.
 const PAGE_TITLE_KEYS: Record<string, string> = {
   "/admin": "navDashboard",
+  "/admin/assistant": "navAssistant",
   "/admin/students": "navStudents",
   "/admin/teachers": "navTeachers",
   "/admin/courses": "navCourses",

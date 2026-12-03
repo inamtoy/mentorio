@@ -105,6 +105,13 @@ center_admin-only, same "org-wide aggregate -> admin-only" precedent as
 `finance`/`audit_logs`/`teacher_salary` — this reads across every
 student/teacher/invoice in the org, not one caller's own rows, so it can't
 be object-scoped down to `teacher`/`student` the way `grades` is.
+
+`assistant` was added 2026-12-04, for the Admin portal's AI assistant —
+see assistant/views.py. One `use` action, center_admin-only: it answers
+questions across the whole center's schedule/groups/students/debts. Every
+tool it calls also re-checks the matching module's own `:view` grant
+(assistant/tools.py), so granting `assistant:use` to another role later
+can never show that role data it couldn't already open.
 """
 
 PERMISSIONS_CATALOG: list[tuple[str, str, str]] = [
@@ -187,6 +194,7 @@ PERMISSIONS_CATALOG: list[tuple[str, str, str]] = [
     ("exams", "delete", "Delete exams and results"),
     ("grades", "view", "View computed grade summaries"),
     ("reports", "view", "View organization-wide reports"),
+    ("assistant", "use", "Ask the AI assistant about the center's data"),
 ]
 
 # Default permission grants for the three org-scoped roles every
@@ -282,6 +290,10 @@ DEFAULT_ROLE_PERMISSIONS: dict[str, list[tuple[str, str]]] = {
         # "no other role gets even :view" reasoning as finance/audit_logs.
         # See the module docstring's "reports" note.
         ("reports", "view"),
+        # Read-only AI assistant over the center's data; each tool it runs
+        # is gated again by that data's own :view permission. See the
+        # module docstring's "assistant" note.
+        ("assistant", "use"),
     ],
     "teacher": [
         ("students", "view"),

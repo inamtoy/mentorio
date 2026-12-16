@@ -5,7 +5,7 @@
   "loginTitle": "Xush kelibsiz",
   "loginSubtitle": "Oʻquv markazingiz bergan login ID va parol bilan kiring",
   "loginIdLabel": "Login ID",
-  "loginIdHint": "Masalan, 901234567",
+  "loginIdHint": "Login ID ni kiriting",
   "passwordLabel": "Parol",
   "showPassword": "Parolni koʻrsatish",
   "hidePassword": "Parolni yashirish",

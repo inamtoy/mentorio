@@ -15,14 +15,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get loginTitle => 'Добро пожаловать';
 
   @override
-  String get loginSubtitle =>
-      'Войдите с логином и паролем, которые выдал ваш учебный центр';
+  String get loginSubtitle => 'Войдите с логином и паролем, которые выдал ваш учебный центр';
 
   @override
   String get loginIdLabel => 'Логин';
 
   @override
-  String get loginIdHint => 'Например, 901234567';
+  String get loginIdHint => 'Введите логин ID';
 
   @override
   String get passwordLabel => 'Пароль';
@@ -53,19 +52,16 @@ class AppLocalizationsRu extends AppLocalizations {
       'Слишком много попыток. Попробуйте через 30 минут или обратитесь к администратору центра.';
 
   @override
-  String get errorAccountInactive =>
-      'Ваша учётная запись неактивна. Обратитесь к администратору центра.';
+  String get errorAccountInactive => 'Ваша учётная запись неактивна. Обратитесь к администратору центра.';
 
   @override
-  String get errorOffline =>
-      'Нет подключения к интернету. Проверьте сеть и попробуйте снова.';
+  String get errorOffline => 'Нет подключения к интернету. Проверьте сеть и попробуйте снова.';
 
   @override
   String get errorTimeout => 'Сервер не ответил. Попробуйте чуть позже.';
 
   @override
-  String get errorRateLimited =>
-      'Слишком много запросов. Подождите минуту и попробуйте снова.';
+  String get errorRateLimited => 'Слишком много запросов. Подождите минуту и попробуйте снова.';
 
   @override
   String get errorServer => 'Ошибка на сервере. Попробуйте чуть позже.';
@@ -102,8 +98,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get resetOpenTelegram => 'Открыть Telegram-бота';
 
   @override
-  String get resetBotHint =>
-      'Откройте бота и нажмите «Start»: бот пришлёт 6-значный код.';
+  String get resetBotHint => 'Откройте бота и нажмите «Start»: бот пришлёт 6-значный код.';
 
   @override
   String get resetCodeLabel => 'Код из Telegram';
@@ -112,8 +107,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get resetCodeInvalid => 'Введите 6-значный код';
 
   @override
-  String get resetCodeWrong =>
-      'Код неверный или устарел. Введите последний код из Telegram.';
+  String get resetCodeWrong => 'Код неверный или устарел. Введите последний код из Telegram.';
 
   @override
   String get newPasswordLabel => 'Новый пароль';
@@ -145,19 +139,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get resetDone => 'Пароль изменён. Войдите с новым паролем.';
 
   @override
-  String get resetUnavailable =>
-      'Восстановление через Telegram сейчас недоступно. Обратитесь к администратору центра.';
+  String get resetUnavailable => 'Восстановление через Telegram сейчас недоступно. Обратитесь к администратору центра.';
 
   @override
-  String get telegramOpenFailed =>
-      'Не удалось открыть Telegram. Проверьте, что приложение установлено.';
+  String get telegramOpenFailed => 'Не удалось открыть Telegram. Проверьте, что приложение установлено.';
 
   @override
   String get changePasswordTitle => 'Установите новый пароль';
 
   @override
-  String get changePasswordBody =>
-      'Этот пароль выдал администратор. Чтобы продолжить, задайте свой новый пароль.';
+  String get changePasswordBody => 'Этот пароль выдал администратор. Чтобы продолжить, задайте свой новый пароль.';
 
   @override
   String get currentPasswordLabel => 'Текущий пароль';
@@ -228,7 +219,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get glassEffect => 'Эффект стекла';
 
   @override
-  String get glassAuto => 'Автоматически';
+  String get glassAuto => 'Авто';
 
   @override
   String get glassFull => 'Полный';
@@ -240,12 +231,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get glassOff => 'Выключен';
 
   @override
-  String get glassAutoHint =>
-      'Переключится на простой режим, если устройство тормозит';
+  String get glassAutoHint => 'Переключится на простой режим, если устройство тормозит';
 
   @override
-  String get glassHighContrast =>
-      'В системе включён высокий контраст: стекло выключено';
+  String get glassHighContrast => 'В системе включён высокий контраст: стекло выключено';
 
   @override
   String get logout => 'Выйти';

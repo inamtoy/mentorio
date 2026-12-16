@@ -15,14 +15,13 @@ class AppLocalizationsUz extends AppLocalizations {
   String get loginTitle => 'Xush kelibsiz';
 
   @override
-  String get loginSubtitle =>
-      'Oʻquv markazingiz bergan login ID va parol bilan kiring';
+  String get loginSubtitle => 'Oʻquv markazingiz bergan login ID va parol bilan kiring';
 
   @override
   String get loginIdLabel => 'Login ID';
 
   @override
-  String get loginIdHint => 'Masalan, 901234567';
+  String get loginIdHint => 'Login ID ni kiriting';
 
   @override
   String get passwordLabel => 'Parol';
@@ -53,31 +52,25 @@ class AppLocalizationsUz extends AppLocalizations {
       'Urinishlar juda koʻp boʻldi. 30 daqiqadan soʻng qayta urinib koʻring yoki markaz administratoriga murojaat qiling.';
 
   @override
-  String get errorAccountInactive =>
-      'Hisobingiz faol emas. Markaz administratoriga murojaat qiling.';
+  String get errorAccountInactive => 'Hisobingiz faol emas. Markaz administratoriga murojaat qiling.';
 
   @override
-  String get errorOffline =>
-      'Internet aloqasi yoʻq. Ulanishni tekshirib, qayta urinib koʻring.';
+  String get errorOffline => 'Internet aloqasi yoʻq. Ulanishni tekshirib, qayta urinib koʻring.';
 
   @override
-  String get errorTimeout =>
-      'Server javob bermadi. Birozdan soʻng qayta urinib koʻring.';
+  String get errorTimeout => 'Server javob bermadi. Birozdan soʻng qayta urinib koʻring.';
 
   @override
-  String get errorRateLimited =>
-      'Soʻrovlar juda koʻp. Bir daqiqa kutib, qayta urinib koʻring.';
+  String get errorRateLimited => 'Soʻrovlar juda koʻp. Bir daqiqa kutib, qayta urinib koʻring.';
 
   @override
-  String get errorServer =>
-      'Serverda xatolik yuz berdi. Birozdan soʻng qayta urinib koʻring.';
+  String get errorServer => 'Serverda xatolik yuz berdi. Birozdan soʻng qayta urinib koʻring.';
 
   @override
   String get errorForbidden => 'Bu amalni bajarishga ruxsatingiz yoʻq.';
 
   @override
-  String get errorUnknown =>
-      'Kutilmagan xatolik yuz berdi. Qayta urinib koʻring.';
+  String get errorUnknown => 'Kutilmagan xatolik yuz berdi. Qayta urinib koʻring.';
 
   @override
   String get unsupportedTitle => 'Ilova bu rol uchun emas';
@@ -96,8 +89,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get resetTitle => 'Parolni tiklash';
 
   @override
-  String get resetIntro =>
-      'Login ID ni kiriting. Kodni Telegram bot orqali olasiz.';
+  String get resetIntro => 'Login ID ni kiriting. Kodni Telegram bot orqali olasiz.';
 
   @override
   String get resetContinue => 'Davom etish';
@@ -106,8 +98,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get resetOpenTelegram => 'Telegram botni ochish';
 
   @override
-  String get resetBotHint =>
-      'Botni oching va «Start» ni bosing: bot 6 xonali kod yuboradi.';
+  String get resetBotHint => 'Botni oching va «Start» ni bosing: bot 6 xonali kod yuboradi.';
 
   @override
   String get resetCodeLabel => 'Telegramdagi kod';
@@ -116,8 +107,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get resetCodeInvalid => '6 xonali kodni kiriting';
 
   @override
-  String get resetCodeWrong =>
-      'Kod notoʻgʻri yoki muddati oʻtgan. Telegramdagi oxirgi kodni kiriting.';
+  String get resetCodeWrong => 'Kod notoʻgʻri yoki muddati oʻtgan. Telegramdagi oxirgi kodni kiriting.';
 
   @override
   String get newPasswordLabel => 'Yangi parol';
@@ -149,19 +139,16 @@ class AppLocalizationsUz extends AppLocalizations {
   String get resetDone => 'Parol oʻzgartirildi. Yangi parol bilan kiring.';
 
   @override
-  String get resetUnavailable =>
-      'Telegram orqali tiklash hozir ishlamayapti. Markaz administratoriga murojaat qiling.';
+  String get resetUnavailable => 'Telegram orqali tiklash hozir ishlamayapti. Markaz administratoriga murojaat qiling.';
 
   @override
-  String get telegramOpenFailed =>
-      'Telegram ochilmadi. Telegram ilovasi oʻrnatilganini tekshiring.';
+  String get telegramOpenFailed => 'Telegram ochilmadi. Telegram ilovasi oʻrnatilganini tekshiring.';
 
   @override
   String get changePasswordTitle => 'Yangi parol oʻrnating';
 
   @override
-  String get changePasswordBody =>
-      'Bu parolni administrator bergan. Davom etish uchun oʻzingiz yangi parol oʻrnating.';
+  String get changePasswordBody => 'Bu parolni administrator bergan. Davom etish uchun oʻzingiz yangi parol oʻrnating.';
 
   @override
   String get currentPasswordLabel => 'Joriy parol';
@@ -247,8 +234,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get glassAutoHint => 'Qurilma sekinlashsa, oddiy rejimga oʻtadi';
 
   @override
-  String get glassHighContrast =>
-      'Tizimda yuqori kontrast yoqilgan: shisha oʻchirilgan';
+  String get glassHighContrast => 'Tizimda yuqori kontrast yoqilgan: shisha oʻchirilgan';
 
   @override
   String get logout => 'Chiqish';
@@ -266,8 +252,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get retry => 'Qayta urinish';
 
   @override
-  String get offlineBanner =>
-      'Internet yoʻq — saqlangan maʼlumotlar koʻrsatilmoqda';
+  String get offlineBanner => 'Internet yoʻq — saqlangan maʼlumotlar koʻrsatilmoqda';
 
   @override
   String staleData(String time) {

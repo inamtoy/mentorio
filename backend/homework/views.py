@@ -11,6 +11,7 @@ from common.permissions import HasModulePermission, user_has_permission
 from foundation.file_storage import UploadRejected, store_upload, stored_file_path
 from foundation.models import File
 from foundation.views import SoftDeleteDestroyMixin
+from groups.scoping import restrict_to_student_groups
 from homework.attachments import CATEGORY as ATTACHMENT_CATEGORY
 from homework.attachments import AttachmentSerializer, can_download
 from homework.filters import AssignmentFilter, SubmissionFilter
@@ -44,6 +45,9 @@ class AssignmentViewSet(SoftDeleteDestroyMixin, viewsets.ModelViewSet):
     search_fields = ["title", "group__name"]
     entity_type = "assignment"
     permission_map = ASSIGNMENT_PERMISSION_MAP
+
+    def get_queryset(self):
+        return restrict_to_student_groups(super().get_queryset(), self.request.user)
 
     def _check_owns_group(self, group):
         """Same ownership gap as AttendanceViewSet — a teacher may only post

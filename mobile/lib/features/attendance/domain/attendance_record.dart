@@ -8,10 +8,12 @@ class AttendanceRecord {
     required this.date,
     required this.status,
     required this.notes,
+    this.studentProfile = '',
   });
 
   factory AttendanceRecord.fromJson(Map<String, dynamic> j) => AttendanceRecord(
     id: j['id'] as String,
+    studentProfile: j['student_profile'] as String? ?? '',
     group: j['group'] as String,
     groupName: j['group_name'] as String? ?? '',
     courseName: j['course_name'] as String? ?? '',
@@ -21,6 +23,7 @@ class AttendanceRecord {
   );
 
   final String id;
+  final String studentProfile;
   final String group;
   final String groupName;
   final String courseName;

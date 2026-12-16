@@ -9,6 +9,7 @@ import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/async_states.dart';
 import '../../../core/widgets/glass_page.dart';
 import '../../attendance/domain/attendance_record.dart';
+import '../../attendance/presentation/attendance_labels.dart';
 import '../../finance/domain/invoice.dart';
 import '../../grades/domain/grade_row.dart';
 import '../../groups/domain/group_membership.dart';
@@ -112,23 +113,6 @@ class _GroupRow extends StatelessWidget {
 }
 
 // ── Attendance history ──────────────────────────────────────────────────
-
-String attendanceLabel(AppLocalizations l, String status) => switch (status) {
-  'present' => l.attPresent,
-  'absent' => l.attAbsent,
-  'late' => l.attLate,
-  'excused' => l.attExcused,
-  'early_leave' => l.attEarlyLeave,
-  'sick' => l.attSick,
-  _ => status,
-};
-
-Color attendanceColor(BuildContext context, String status) => switch (status) {
-  'present' => context.status.success,
-  'absent' => context.status.danger,
-  'late' || 'early_leave' => context.status.warning,
-  _ => context.status.neutral,
-};
 
 class AttendanceHistoryScreen extends ConsumerWidget {
   const AttendanceHistoryScreen({super.key});

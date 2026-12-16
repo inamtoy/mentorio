@@ -9,6 +9,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/async_states.dart';
 import '../../../core/widgets/glass_page.dart';
+import '../../../core/widgets/home_widgets.dart';
 import '../../homework/domain/homework.dart';
 import '../../homework/presentation/homework_tile.dart';
 import '../../schedule/domain/lesson.dart';
@@ -57,14 +58,14 @@ class StudentHomeScreen extends ConsumerWidget {
         SliverPadding(
           padding: const EdgeInsets.symmetric(horizontal: Space.lg),
           sliver: SliverToBoxAdapter(
-            child: _section(
+            child: asyncSection(
               context,
               lessons.whenData((s) => s.data),
               onRetry: () => ref.invalidate(upcomingLessonsProvider),
               height: 150,
               builder: (all) {
                 final next = nextLesson(all, tashkentNowKey());
-                if (next == null) return _EmptyCard(icon: Icons.event_busy_rounded, text: l.homeNoUpcoming);
+                if (next == null) return InlineEmptyCard(icon: Icons.event_busy_rounded, text: l.homeNoUpcoming);
                 return _NextLessonCard(lesson: next, today: today, onTap: () => context.go('/student/schedule'));
               },
             ),
@@ -77,7 +78,7 @@ class StudentHomeScreen extends ConsumerWidget {
             child: Row(
               children: [
                 Expanded(
-                  child: _StatCard(
+                  child: StatCard(
                     icon: Icons.fact_check_outlined,
                     label: l.homeAttendance,
                     value: attendance.when(
@@ -90,7 +91,7 @@ class StudentHomeScreen extends ConsumerWidget {
                 ),
                 const SizedBox(width: Space.md),
                 Expanded(
-                  child: _StatCard(
+                  child: StatCard(
                     icon: Icons.assignment_late_outlined,
                     label: l.homeOpenHomework,
                     value: homework.when(
@@ -114,14 +115,14 @@ class StudentHomeScreen extends ConsumerWidget {
         SliverPadding(
           padding: const EdgeInsets.symmetric(horizontal: Space.lg),
           sliver: SliverToBoxAdapter(
-            child: _section(
+            child: asyncSection(
               context,
               homework.whenData((s) => s.data),
               onRetry: () => ref.invalidate(studentHomeworkProvider),
               height: 110,
               builder: (items) {
                 final soon = dueSoon(items, shiftDays(today, _dueSoonDays)).take(3).toList();
-                if (soon.isEmpty) return _EmptyCard(icon: Icons.task_alt_rounded, text: l.homeNothingDue);
+                if (soon.isEmpty) return InlineEmptyCard(icon: Icons.task_alt_rounded, text: l.homeNothingDue);
                 return Column(
                   children: [
                     for (final item in soon)
@@ -141,38 +142,6 @@ class StudentHomeScreen extends ConsumerWidget {
         ),
       ],
     );
-  }
-
-  /// One home section: skeleton → data, or an inline error with retry.
-  Widget _section<T>(
-    BuildContext context,
-    AsyncValue<T> value, {
-    required Widget Function(T data) builder,
-    required VoidCallback onRetry,
-    required double height,
-  }) {
-    final data = value.value;
-    if (data != null) {
-      // A failed refresh keeps the earlier data; say so instead of hiding it.
-      if (!value.hasError || value.isLoading) return builder(data);
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          RefreshFailedNotice(
-            error: value.error!,
-            onRetry: onRetry,
-            padding: const EdgeInsets.only(bottom: Space.md),
-          ),
-          builder(data),
-        ],
-      );
-    }
-    if (value.hasError) {
-      return Card(
-        child: ErrorState(error: value.error!, onRetry: onRetry),
-      );
-    }
-    return SkeletonBox(height: height);
   }
 }
 
@@ -230,64 +199,4 @@ class _NextLessonCard extends StatelessWidget {
       ),
     );
   }
-}
-
-class _StatCard extends StatelessWidget {
-  const _StatCard({required this.icon, required this.label, required this.value, required this.onTap});
-  final IconData icon;
-  final String label;
-
-  /// null while loading.
-  final String? value;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: InkWell(
-        borderRadius: BorderRadius.circular(Radii.lg),
-        onTap: onTap,
-        child: Semantics(
-          button: true,
-          label: '$label: ${value ?? context.l10n.loading}',
-          excludeSemantics: true,
-          child: Padding(
-            padding: const EdgeInsets.all(Space.lg),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(icon, color: context.colors.primary),
-                const SizedBox(height: Space.sm),
-                value == null
-                    ? const SkeletonBox(height: 30, radius: Radii.sm)
-                    : Text(value!, style: context.text.headlineSmall),
-                const SizedBox(height: 2),
-                Text(label, style: context.text.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant)),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _EmptyCard extends StatelessWidget {
-  const _EmptyCard({required this.icon, required this.text});
-  final IconData icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Card(
-    child: Padding(
-      padding: const EdgeInsets.all(Space.lg),
-      child: Row(
-        children: [
-          Icon(icon, color: context.colors.onSurfaceVariant),
-          const SizedBox(width: Space.md),
-          Expanded(child: Text(text, style: context.text.bodyLarge)),
-        ],
-      ),
-    ),
-  );
 }

@@ -2,41 +2,16 @@ import 'package:flutter/foundation.dart';
 
 import '../data/homework_repository.dart';
 import '../domain/homework.dart';
+import 'draft_files.dart';
 
-/// A file in the draft: already on the server ([uploaded]), or picked on the
-/// phone and still to upload ([read] gives its bytes).
-class DraftFile {
-  DraftFile.uploaded(Attachment this.uploaded) : name = uploaded.name, size = uploaded.sizeBytes, read = null;
-
-  DraftFile.local({required this.name, required this.size, required Future<List<int>> Function() this.read})
-    : uploaded = null;
-
-  final String name;
-  final int size;
-  final Future<List<int>> Function()? read;
-  Attachment? uploaded;
-
-  /// 0..1 while uploading, null otherwise.
-  double? progress;
-  Object? error;
-
-  bool get isUploaded => uploaded != null;
-}
-
-enum FileRejection { badType, tooBig, tooMany }
-
-class RejectedFile {
-  const RejectedFile(this.name, this.reason);
-  final String name;
-  final FileRejection reason;
-}
+export 'draft_files.dart' show DraftFile, FileRejection, RejectedFile;
 
 enum DraftProblem { empty }
 
-/// The student's answer being written: text plus files. Uploads each file
-/// once — after a failure, sending again skips files already uploaded, so
-/// nothing typed or attached is lost.
-class SubmissionDraft extends ChangeNotifier {
+/// The student's answer being written: text plus files. Nothing typed or
+/// attached is lost on a failed send, and files already uploaded are not
+/// sent twice (see [DraftFiles]).
+class SubmissionDraft extends ChangeNotifier with DraftFiles {
   SubmissionDraft({
     required HomeworkRepository repository,
     required this.organization,
@@ -44,9 +19,10 @@ class SubmissionDraft extends ChangeNotifier {
     this.existing,
   }) : _repo = repository,
        text = existing?.content ?? '',
-       files = [for (final a in existing?.attachments ?? const <Attachment>[]) DraftFile.uploaded(a)],
        _initialText = existing?.content ?? '',
-       _initialIds = [for (final a in existing?.attachments ?? const <Attachment>[]) a.id];
+       _initialIds = [for (final a in existing?.attachments ?? const <Attachment>[]) a.id] {
+    files.addAll([for (final a in existing?.attachments ?? const <Attachment>[]) DraftFile.uploaded(a)]);
+  }
 
   final HomeworkRepository _repo;
   final String organization;
@@ -56,43 +32,14 @@ class SubmissionDraft extends ChangeNotifier {
   final List<String> _initialIds;
 
   String text;
-  final List<DraftFile> files;
   bool sending = false;
   Object? error;
 
-  bool get isDirty => text.trim() != _initialText.trim() || !listEquals(_ids(), _initialIds);
-
-  List<String> _ids() => [
-    for (final f in files)
-      if (f.uploaded != null) f.uploaded!.id,
-  ];
+  bool get isDirty =>
+      text.trim() != _initialText.trim() || !listEquals(uploadedIds(), _initialIds) || files.any((f) => !f.isUploaded);
 
   void setText(String value) {
     text = value;
-    notifyListeners();
-  }
-
-  /// Adds picked files that pass the server's rules; returns the rest.
-  List<RejectedFile> addFiles(Iterable<DraftFile> picked) {
-    final rejected = <RejectedFile>[];
-    for (final f in picked) {
-      final ext = f.name.contains('.') ? f.name.split('.').last.toLowerCase() : '';
-      if (!AttachmentRules.extensions.contains(ext)) {
-        rejected.add(RejectedFile(f.name, FileRejection.badType));
-      } else if (f.size > AttachmentRules.maxBytes) {
-        rejected.add(RejectedFile(f.name, FileRejection.tooBig));
-      } else if (files.length >= AttachmentRules.maxCount) {
-        rejected.add(RejectedFile(f.name, FileRejection.tooMany));
-      } else {
-        files.add(f);
-      }
-    }
-    notifyListeners();
-    return rejected;
-  }
-
-  void removeFile(DraftFile file) {
-    files.remove(file);
     notifyListeners();
   }
 
@@ -106,33 +53,11 @@ class SubmissionDraft extends ChangeNotifier {
     error = null;
     notifyListeners();
     try {
-      for (final f in files.where((f) => !f.isUploaded).toList()) {
-        f
-          ..error = null
-          ..progress = 0;
-        notifyListeners();
-        try {
-          final bytes = await f.read!();
-          f.uploaded = await _repo.uploadAttachment(
-            bytes,
-            f.name,
-            onProgress: (p) {
-              f.progress = p;
-              notifyListeners();
-            },
-          );
-        } on Object catch (e) {
-          f.error = e;
-          rethrow;
-        } finally {
-          f.progress = null;
-        }
-      }
-      final ids = _ids();
-      final saved = existing == null
+      await uploadPending(_repo);
+      final ids = uploadedIds();
+      return existing == null
           ? await _repo.submit(organization: organization, assignment: assignmentId, content: text, attachmentIds: ids)
           : await _repo.updateSubmission(existing!.id, content: text, attachmentIds: ids);
-      return saved;
     } on Object catch (e) {
       error = e;
       return null;

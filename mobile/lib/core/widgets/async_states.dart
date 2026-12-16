@@ -120,10 +120,13 @@ class _SkeletonBoxState extends State<SkeletonBox> with SingleTickerProviderStat
 
 /// Nothing to show yet, said plainly.
 class EmptyState extends StatelessWidget {
-  const EmptyState({super.key, required this.icon, required this.title, this.body});
+  const EmptyState({super.key, required this.icon, required this.title, this.body, this.action});
   final IconData icon;
   final String title;
   final String? body;
+
+  /// The obvious next step, when there is one (e.g. "New assignment").
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) {
@@ -143,6 +146,7 @@ class EmptyState extends StatelessWidget {
               style: context.text.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
             ),
           ],
+          if (action != null) ...[const SizedBox(height: Space.lg), action!],
         ],
       ),
     );

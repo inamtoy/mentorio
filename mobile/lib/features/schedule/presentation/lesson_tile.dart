@@ -10,13 +10,16 @@ import '../domain/lesson.dart';
 /// One lesson in a day's list: times on the left, what/where/who on the
 /// right. Opaque card — list rows never get glass.
 class LessonTile extends StatelessWidget {
-  const LessonTile({super.key, required this.lesson, this.showTeacher = true, this.highlight = false});
+  const LessonTile({super.key, required this.lesson, this.showTeacher = true, this.highlight = false, this.footer});
 
   final Lesson lesson;
   final bool showTeacher;
 
   /// The lesson happening now or next today.
   final bool highlight;
+
+  /// Extra row under the details (the teacher's attendance action).
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
@@ -99,6 +102,11 @@ class LessonTile extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.only(top: Space.sm),
                         child: StatusChip(label: l.lessonCancelled, color: context.status.danger),
+                      ),
+                    if (footer != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: Space.md),
+                        child: footer,
                       ),
                   ],
                 ),

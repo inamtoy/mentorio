@@ -88,11 +88,15 @@ class Submission {
     required this.gradedAt,
     required this.isLate,
     required this.attachments,
+    this.studentProfile = '',
+    this.studentName = '',
   });
 
   factory Submission.fromJson(Map<String, dynamic> j) => Submission(
     id: j['id'] as String,
     assignment: j['assignment'] as String,
+    studentProfile: j['student_profile'] as String? ?? '',
+    studentName: j['student_name'] as String? ?? '',
     content: _text(j['content']),
     submittedAt: DateTime.tryParse(j['submitted_at'] as String? ?? ''),
     score: j['score'] as int?,
@@ -111,6 +115,10 @@ class Submission {
   final DateTime? gradedAt;
   final bool isLate;
   final List<Attachment> attachments;
+
+  /// Who handed it in — what a teacher's list shows.
+  final String studentProfile;
+  final String studentName;
 
   bool get isGraded => score != null;
 }

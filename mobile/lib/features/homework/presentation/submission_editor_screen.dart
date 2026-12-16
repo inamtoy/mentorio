@@ -1,4 +1,3 @@
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -15,7 +14,7 @@ import '../../../core/widgets/glass_page.dart';
 import '../../student/data/student_providers.dart';
 import '../data/homework_repository.dart';
 import '../domain/homework.dart';
-import 'attachment_tile.dart';
+import 'draft_files.dart';
 import 'submission_draft.dart';
 
 /// Write or change the answer to one assignment: text and up to five files.
@@ -53,36 +52,6 @@ class _SubmissionEditorScreenState extends ConsumerState<SubmissionEditorScreen>
     );
     _text.text = _draft!.text;
     return _draft;
-  }
-
-  Future<void> _pick(SubmissionDraft draft) async {
-    final l = context.l10n;
-    final messenger = ScaffoldMessenger.of(context);
-    final List<PlatformFile> picked;
-    try {
-      picked = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: AttachmentRules.extensions);
-    } on Object {
-      messenger.showSnackBar(SnackBar(content: Text(l.filePickFailed)));
-      return;
-    }
-    if (picked.isEmpty) return;
-    final candidates = <DraftFile>[];
-    for (final f in picked) {
-      candidates.add(DraftFile.local(name: f.name, size: await f.xFile.length(), read: f.xFile.readAsBytes));
-    }
-    final rejected = draft.addFiles(candidates);
-    if (rejected.isNotEmpty && mounted) {
-      final r = rejected.first;
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(switch (r.reason) {
-            FileRejection.badType => l.fileBadType(r.name),
-            FileRejection.tooBig => l.fileTooBig(r.name),
-            FileRejection.tooMany => l.fileTooMany(AttachmentRules.maxCount),
-          }),
-        ),
-      );
-    }
   }
 
   Future<void> _send(SubmissionDraft draft) async {
@@ -177,30 +146,7 @@ class _SubmissionEditorScreenState extends ConsumerState<SubmissionEditorScreen>
                       },
                     ),
                     const SizedBox(height: Space.md),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            l.hwFiles(draft.files.length, AttachmentRules.maxCount),
-                            style: context.text.titleSmall,
-                          ),
-                        ),
-                        TextButton.icon(
-                          onPressed: draft.sending || draft.files.length >= AttachmentRules.maxCount
-                              ? null
-                              : () => _pick(draft),
-                          icon: const Icon(Icons.attach_file_rounded),
-                          label: Text(l.fileAdd),
-                        ),
-                      ],
-                    ),
-                    Text(l.fileRules, style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant)),
-                    const SizedBox(height: Space.sm),
-                    for (final f in draft.files)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: Space.sm),
-                        child: _DraftFileRow(file: f, onRemove: draft.sending ? null : () => draft.removeFile(f)),
-                      ),
+                    DraftFilesSection(draft: draft, busy: draft.sending),
                     if (draft.error != null) ...[
                       const SizedBox(height: Space.sm),
                       FormErrorBanner('${describeError(l, draft.error!)} ${l.hwDraftKept}'),
@@ -218,35 +164,6 @@ class _SubmissionEditorScreenState extends ConsumerState<SubmissionEditorScreen>
           ),
         ),
       ),
-    );
-  }
-}
-
-class _DraftFileRow extends StatelessWidget {
-  const _DraftFileRow({required this.file, required this.onRemove});
-  final DraftFile file;
-  final VoidCallback? onRemove;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    if (file.uploaded != null) return AttachmentTile(attachment: file.uploaded!, onRemove: onRemove);
-    final progress = file.progress;
-    return FileRow(
-      icon: attachmentIcon(file.name),
-      name: file.name,
-      error: file.error != null,
-      detail: file.error != null
-          ? l.fileUploadFailed
-          : progress != null
-          ? l.fileUploading((progress * 100).round())
-          : '${formatBytes(file.size)} · ${l.fileNotUploaded}',
-      trailing: progress != null
-          ? SizedBox.square(
-              dimension: 24,
-              child: CircularProgressIndicator(strokeWidth: 2.5, value: progress == 0 ? null : progress),
-            )
-          : IconButton(tooltip: l.fileRemove, icon: const Icon(Icons.close_rounded), onPressed: onRemove),
     );
   }
 }

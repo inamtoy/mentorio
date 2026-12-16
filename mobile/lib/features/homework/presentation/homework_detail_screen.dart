@@ -77,7 +77,7 @@ class HomeworkDetailScreen extends ConsumerWidget {
     final s = item.submission;
     final muted = context.colors.onSurfaceVariant;
     return [
-      _Panel(
+      InfoPanel(
         children: [
           Text(a.title, style: context.text.titleLarge),
           const SizedBox(height: Space.xs),
@@ -93,8 +93,8 @@ class HomeworkDetailScreen extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: Space.md),
-          _Fact(icon: Icons.event_rounded, text: l.hwDue(formatIsoDate(a.dueDate))),
-          _Fact(icon: Icons.star_outline_rounded, text: l.hwMaxScore(a.maxScore)),
+          FactRow(icon: Icons.event_rounded, text: l.hwDue(formatIsoDate(a.dueDate))),
+          FactRow(icon: Icons.star_outline_rounded, text: l.hwMaxScore(a.maxScore)),
           if (a.description != null) ...[
             const Divider(height: Space.xl),
             SelectableText(a.description!, style: context.text.bodyLarge),
@@ -113,7 +113,7 @@ class HomeworkDetailScreen extends ConsumerWidget {
       ),
       if (s != null && s.isGraded) _GradePanel(submission: s, maxScore: a.maxScore),
       if (s != null)
-        _Panel(
+        InfoPanel(
           children: [
             Text(l.hwYourAnswer, style: context.text.titleMedium),
             const SizedBox(height: Space.xs),
@@ -167,8 +167,8 @@ class HomeworkDetailScreen extends ConsumerWidget {
   }
 }
 
-class _Panel extends StatelessWidget {
-  const _Panel({required this.children});
+class InfoPanel extends StatelessWidget {
+  const InfoPanel({super.key, required this.children});
   final List<Widget> children;
 
   @override
@@ -183,8 +183,8 @@ class _Panel extends StatelessWidget {
   );
 }
 
-class _Fact extends StatelessWidget {
-  const _Fact({required this.icon, required this.text});
+class FactRow extends StatelessWidget {
+  const FactRow({super.key, required this.icon, required this.text});
   final IconData icon;
   final String text;
 

@@ -6,10 +6,16 @@ import '../../features/auth/presentation/change_password_screen.dart';
 import '../../features/auth/presentation/forgot_password_screen.dart';
 import '../../features/auth/presentation/login_screen.dart';
 import '../../features/auth/presentation/unsupported_role_screen.dart';
+import '../../features/homework/presentation/homework_detail_screen.dart';
+import '../../features/homework/presentation/homework_screen.dart';
+import '../../features/homework/presentation/submission_editor_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
+import '../../features/schedule/presentation/schedule_screen.dart';
 import '../../features/shell/role_shell.dart';
 import '../../features/shell/stage_placeholder.dart';
 import '../../features/shell/startup_screen.dart';
+import '../../features/student/presentation/student_home_screen.dart';
+import '../../features/student/presentation/student_records_screens.dart';
 import '../auth/auth_controller.dart';
 import '../auth/session.dart';
 
@@ -67,10 +73,34 @@ final routerProvider = Provider<GoRouter>((ref) {
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => RoleShell(role: AppRole.student, shell: shell),
         branches: [
-          _branch('/student/home', const StagePlaceholder(kind: PlaceholderKind.home)),
-          _branch('/student/schedule', const StagePlaceholder(kind: PlaceholderKind.schedule)),
-          _branch('/student/homework', const StagePlaceholder(kind: PlaceholderKind.homework)),
-          _branch('/student/profile', const ProfileScreen()),
+          _branch('/student/home', const StudentHomeScreen()),
+          _branch('/student/schedule', const ScheduleScreen()),
+          _branch(
+            '/student/homework',
+            const HomeworkScreen(),
+            routes: [
+              GoRoute(
+                path: ':id',
+                builder: (_, state) => HomeworkDetailScreen(assignmentId: state.pathParameters['id']!),
+                routes: [
+                  GoRoute(
+                    path: 'submit',
+                    builder: (_, state) => SubmissionEditorScreen(assignmentId: state.pathParameters['id']!),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          _branch(
+            '/student/profile',
+            const ProfileScreen(),
+            routes: [
+              GoRoute(path: 'groups', builder: (_, _) => const MyGroupsScreen()),
+              GoRoute(path: 'attendance', builder: (_, _) => const AttendanceHistoryScreen()),
+              GoRoute(path: 'grades', builder: (_, _) => const GradesScreen()),
+              GoRoute(path: 'payments', builder: (_, _) => const PaymentsScreen()),
+            ],
+          ),
         ],
       ),
       StatefulShellRoute.indexedStack(
@@ -88,6 +118,6 @@ final routerProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
-StatefulShellBranch _branch(String path, Widget screen) => StatefulShellBranch(
-  routes: [GoRoute(path: path, builder: (_, _) => screen)],
+StatefulShellBranch _branch(String path, Widget screen, {List<RouteBase> routes = const []}) => StatefulShellBranch(
+  routes: [GoRoute(path: path, builder: (_, _) => screen, routes: routes)],
 );

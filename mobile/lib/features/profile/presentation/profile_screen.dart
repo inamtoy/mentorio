@@ -1,5 +1,6 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/auth/session.dart';
@@ -9,9 +10,10 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/glass_dialog.dart';
 import '../../../core/widgets/glass_page.dart';
+import '../../student/data/student_providers.dart';
 
-/// Profile tab. Stage 2: who is signed in, language, theme, glass, sign-out.
-/// Personal data, groups, attendance, grades and payments come in stage 3.
+/// Profile tab: who is signed in, the student's own records (groups,
+/// attendance, grades, payments), then language, theme, glass, sign-out.
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
@@ -32,6 +34,37 @@ class ProfileScreen extends ConsumerWidget {
           sliver: SliverList.list(
             children: [
               if (user != null) _UserCard(user: user),
+              if (user?.role == AppRole.student) ...[
+                const _StudentDetails(),
+                const SizedBox(height: Space.xl),
+                _SectionTitle(l.profileRecords),
+                Card(
+                  child: Column(
+                    children: [
+                      _NavRow(
+                        icon: Icons.groups_outlined,
+                        label: l.profileGroups,
+                        onTap: () => context.push('/student/profile/groups'),
+                      ),
+                      _NavRow(
+                        icon: Icons.fact_check_outlined,
+                        label: l.profileAttendance,
+                        onTap: () => context.push('/student/profile/attendance'),
+                      ),
+                      _NavRow(
+                        icon: Icons.grade_outlined,
+                        label: l.profileGrades,
+                        onTap: () => context.push('/student/profile/grades'),
+                      ),
+                      _NavRow(
+                        icon: Icons.receipt_long_outlined,
+                        label: l.profilePayments,
+                        onTap: () => context.push('/student/profile/payments'),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
               const SizedBox(height: Space.xl),
               _SectionTitle(l.settingsTitle),
               _SettingTile(
@@ -194,4 +227,67 @@ class _SettingTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Phone, student code and branch — from the student's own record.
+class _StudentDetails extends ConsumerWidget {
+  const _StudentDetails();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final profile = ref.watch(myStudentProfileProvider).value?.data;
+    if (profile == null) return const SizedBox.shrink();
+    final rows = <(IconData, String, String)>[
+      if (profile.phone != null) (Icons.phone_outlined, l.profilePhone, profile.phone!),
+      if (profile.studentCode != null) (Icons.badge_outlined, l.profileStudentCode, profile.studentCode!),
+      if (profile.branchName != null) (Icons.apartment_outlined, l.profileBranch, profile.branchName!),
+    ];
+    if (rows.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: Space.md),
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.sm),
+          child: Column(
+            children: [
+              for (final (icon, label, value) in rows)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: Space.sm),
+                  child: Row(
+                    children: [
+                      Icon(icon, size: 20, color: context.colors.onSurfaceVariant),
+                      const SizedBox(width: Space.md),
+                      Expanded(
+                        child: Text(
+                          label,
+                          style: context.text.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
+                        ),
+                      ),
+                      Text(value, style: context.text.bodyLarge),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NavRow extends StatelessWidget {
+  const _NavRow({required this.icon, required this.label, required this.onTap});
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+    minTileHeight: 56,
+    leading: Icon(icon, color: context.colors.primary),
+    title: Text(label, style: context.text.bodyLarge),
+    trailing: Icon(Icons.chevron_right_rounded, color: context.colors.onSurfaceVariant),
+    onTap: onTap,
+  );
 }

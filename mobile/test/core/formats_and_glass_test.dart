@@ -48,4 +48,23 @@ void main() {
       );
     });
   });
+  group('frame budget monitor', () {
+    TestWidgetsFlutterBinding.ensureInitialized();
+
+    testWidgets('stop during warm-up, then restart, does not throw', (tester) async {
+      final monitor = FrameBudgetMonitor(onSlow: () {});
+      monitor.start();
+      monitor.stop(); // before the 3 s warm-up: nothing registered yet
+      expect(monitor.isActive, isFalse);
+      await tester.pump(const Duration(seconds: 4));
+
+      monitor.start();
+      monitor.start(); // idempotent
+      await tester.pump(const Duration(seconds: 4));
+      expect(monitor.isActive, isTrue);
+      monitor.stop();
+      monitor.stop(); // idempotent
+      expect(monitor.isActive, isFalse);
+    });
+  });
 }

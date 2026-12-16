@@ -106,7 +106,9 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
         } else if (e.firstFieldError('code') != null) {
           _error = l.resetCodeWrong;
         } else {
-          _error = e.kind == ApiErrorKind.validation && e.serverMessage.isNotEmpty ? e.serverMessage : describeError(l, e);
+          _error = e.kind == ApiErrorKind.validation && e.serverMessage.isNotEmpty
+              ? e.serverMessage
+              : describeError(l, e);
         }
       });
     } finally {
@@ -184,6 +186,8 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                           TextFormField(
                             controller: _code,
                             keyboardType: TextInputType.number,
+                            // Numeric keyboards show no "next" key unless asked.
+                            textInputAction: TextInputAction.next,
                             autofillHints: const [AutofillHints.oneTimeCode],
                             maxLength: 6,
                             validator: (v) => RegExp(r'^\d{6}$').hasMatch(v?.trim() ?? '') ? null : l.resetCodeInvalid,

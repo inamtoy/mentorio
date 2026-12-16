@@ -48,10 +48,15 @@ class _PasswordFieldState extends State<PasswordField> {
         labelText: widget.label,
         errorText: widget.errorText,
         errorMaxLines: 3,
-        suffixIcon: IconButton(
-          tooltip: _obscure ? l.showPassword : l.hidePassword,
-          icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
-          onPressed: () => setState(() => _obscure = !_obscure),
+        // Out of the focus order, so the keyboard's "next" key moves on to
+        // the next field instead of landing on this button (where a second
+        // press toggled visibility). Still tappable and read by TalkBack.
+        suffixIcon: ExcludeFocusTraversal(
+          child: IconButton(
+            tooltip: _obscure ? l.showPassword : l.hidePassword,
+            icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
+            onPressed: () => setState(() => _obscure = !_obscure),
+          ),
         ),
       ),
     );
@@ -81,7 +86,9 @@ class FormErrorBanner extends StatelessWidget {
           children: [
             Icon(Icons.error_outline, color: danger, size: 20),
             const SizedBox(width: Space.sm),
-            Expanded(child: Text(message, style: context.text.bodyMedium?.copyWith(color: danger))),
+            Expanded(
+              child: Text(message, style: context.text.bodyMedium?.copyWith(color: danger)),
+            ),
           ],
         ),
       ),

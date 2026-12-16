@@ -22,8 +22,7 @@ enum GlassMode {
 /// What this device can afford when the user leaves the setting on "auto".
 /// Starts at [GlassMode.full]; [FrameBudgetMonitor] demotes it to
 /// [GlassMode.simple] (remembered across launches) if frames run late.
-final deviceGlassCapabilityProvider =
-    NotifierProvider<DeviceGlassCapability, GlassMode>(DeviceGlassCapability.new);
+final deviceGlassCapabilityProvider = NotifierProvider<DeviceGlassCapability, GlassMode>(DeviceGlassCapability.new);
 
 class DeviceGlassCapability extends Notifier<GlassMode> {
   static const _key = 'glass.autoDemoted';
@@ -87,21 +86,31 @@ class FrameBudgetMonitor {
   final double slowShare;
 
   final List<FrameTiming> _samples = [];
-  bool _active = false;
+  Timer? _warmUp;
+  bool _registered = false;
+
+  bool get isActive => _warmUp != null || _registered;
 
   void start() {
-    if (_active) return;
-    _active = true;
+    if (isActive) return;
+    _samples.clear();
     // Skip start-up frames (shader warm-up, first layout).
-    Timer(const Duration(seconds: 3), () {
-      if (_active) SchedulerBinding.instance.addTimingsCallback(_onTimings);
+    _warmUp = Timer(const Duration(seconds: 3), () {
+      _warmUp = null;
+      SchedulerBinding.instance.addTimingsCallback(_onTimings);
+      _registered = true;
     });
   }
 
+  /// Safe at any point: during the warm-up nothing is registered yet, so
+  /// only the timer is cancelled (removing an unregistered callback asserts).
   void stop() {
-    if (!_active) return;
-    _active = false;
-    SchedulerBinding.instance.removeTimingsCallback(_onTimings);
+    _warmUp?.cancel();
+    _warmUp = null;
+    if (_registered) {
+      _registered = false;
+      SchedulerBinding.instance.removeTimingsCallback(_onTimings);
+    }
   }
 
   void _onTimings(List<FrameTiming> timings) {

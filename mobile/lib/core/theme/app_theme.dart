@@ -15,11 +15,11 @@ class StatusColors extends ThemeExtension<StatusColors> {
 
   @override
   StatusColors copyWith({Color? success, Color? danger, Color? warning, Color? neutral}) => StatusColors(
-        success: success ?? this.success,
-        danger: danger ?? this.danger,
-        warning: warning ?? this.warning,
-        neutral: neutral ?? this.neutral,
-      );
+    success: success ?? this.success,
+    danger: danger ?? this.danger,
+    warning: warning ?? this.warning,
+    neutral: neutral ?? this.neutral,
+  );
 
   @override
   StatusColors lerp(StatusColors? other, double t) {
@@ -77,9 +77,9 @@ class GlassTokens extends ThemeExtension<GlassTokens> {
 
   /// System high-contrast: opaque, strongly outlined.
   GlassTokens highContrast(Brightness brightness) => copyWith(
-        solid: brightness == Brightness.light ? Colors.white : Colors.black,
-        rimShade: brightness == Brightness.light ? Colors.black : Colors.white,
-      );
+    solid: brightness == Brightness.light ? Colors.white : Colors.black,
+    rimShade: brightness == Brightness.light ? Colors.black : Colors.white,
+  );
 
   @override
   GlassTokens copyWith({
@@ -90,16 +90,15 @@ class GlassTokens extends ThemeExtension<GlassTokens> {
     Color? shadow,
     double? blobOpacity,
     Color? highlight,
-  }) =>
-      GlassTokens(
-        tint: tint ?? this.tint,
-        rimLight: rimLight ?? this.rimLight,
-        rimShade: rimShade ?? this.rimShade,
-        solid: solid ?? this.solid,
-        shadow: shadow ?? this.shadow,
-        blobOpacity: blobOpacity ?? this.blobOpacity,
-        highlight: highlight ?? this.highlight,
-      );
+  }) => GlassTokens(
+    tint: tint ?? this.tint,
+    rimLight: rimLight ?? this.rimLight,
+    rimShade: rimShade ?? this.rimShade,
+    solid: solid ?? this.solid,
+    shadow: shadow ?? this.shadow,
+    blobOpacity: blobOpacity ?? this.blobOpacity,
+    highlight: highlight ?? this.highlight,
+  );
 
   @override
   GlassTokens lerp(GlassTokens? other, double t) {
@@ -118,62 +117,62 @@ class GlassTokens extends ThemeExtension<GlassTokens> {
 
 abstract final class AppTheme {
   static ThemeData light() => _build(
-        brightness: Brightness.light,
-        scheme: const ColorScheme(
-          brightness: Brightness.light,
-          primary: LightPalette.primary,
-          onPrimary: LightPalette.onPrimary,
-          secondary: BrandColors.azure,
-          onSecondary: Colors.white,
-          error: LightPalette.danger,
-          onError: Colors.white,
-          surface: LightPalette.surface,
-          onSurface: LightPalette.onSurface,
-          onSurfaceVariant: LightPalette.onSurfaceMuted,
-          surfaceContainerLowest: LightPalette.background,
-          surfaceContainerLow: LightPalette.surfaceMuted,
-          surfaceContainerHighest: LightPalette.surfaceMuted,
-          outline: Color(0xFFCBD5E1),
-          outlineVariant: LightPalette.outline,
-        ),
-        background: LightPalette.background,
-        status: const StatusColors(
-          success: LightPalette.success,
-          danger: LightPalette.danger,
-          warning: LightPalette.warning,
-          neutral: LightPalette.onSurfaceMuted,
-        ),
-        glass: GlassTokens.light,
-      );
+    brightness: Brightness.light,
+    scheme: const ColorScheme(
+      brightness: Brightness.light,
+      primary: LightPalette.primary,
+      onPrimary: LightPalette.onPrimary,
+      secondary: BrandColors.azure,
+      onSecondary: Colors.white,
+      error: LightPalette.danger,
+      onError: Colors.white,
+      surface: LightPalette.surface,
+      onSurface: LightPalette.onSurface,
+      onSurfaceVariant: LightPalette.onSurfaceMuted,
+      surfaceContainerLowest: LightPalette.background,
+      surfaceContainerLow: LightPalette.surfaceMuted,
+      surfaceContainerHighest: LightPalette.surfaceMuted,
+      outline: Color(0xFFCBD5E1),
+      outlineVariant: LightPalette.outline,
+    ),
+    background: LightPalette.background,
+    status: const StatusColors(
+      success: LightPalette.success,
+      danger: LightPalette.danger,
+      warning: LightPalette.warning,
+      neutral: LightPalette.onSurfaceMuted,
+    ),
+    glass: GlassTokens.light,
+  );
 
   static ThemeData dark() => _build(
-        brightness: Brightness.dark,
-        scheme: const ColorScheme(
-          brightness: Brightness.dark,
-          primary: DarkPalette.primary,
-          onPrimary: DarkPalette.onPrimary,
-          secondary: Color(0xFF7DD3FC),
-          onSecondary: Color(0xFF082F49),
-          error: DarkPalette.danger,
-          onError: Color(0xFF450A0A),
-          surface: DarkPalette.surface,
-          onSurface: DarkPalette.onSurface,
-          onSurfaceVariant: DarkPalette.onSurfaceMuted,
-          surfaceContainerLowest: DarkPalette.background,
-          surfaceContainerLow: DarkPalette.surfaceMuted,
-          surfaceContainerHighest: DarkPalette.surfaceMuted,
-          outline: Color(0xFF475569),
-          outlineVariant: DarkPalette.outline,
-        ),
-        background: DarkPalette.background,
-        status: const StatusColors(
-          success: DarkPalette.success,
-          danger: DarkPalette.danger,
-          warning: DarkPalette.warning,
-          neutral: DarkPalette.onSurfaceMuted,
-        ),
-        glass: GlassTokens.dark,
-      );
+    brightness: Brightness.dark,
+    scheme: const ColorScheme(
+      brightness: Brightness.dark,
+      primary: DarkPalette.primary,
+      onPrimary: DarkPalette.onPrimary,
+      secondary: Color(0xFF7DD3FC),
+      onSecondary: Color(0xFF082F49),
+      error: DarkPalette.danger,
+      onError: Color(0xFF450A0A),
+      surface: DarkPalette.surface,
+      onSurface: DarkPalette.onSurface,
+      onSurfaceVariant: DarkPalette.onSurfaceMuted,
+      surfaceContainerLowest: DarkPalette.background,
+      surfaceContainerLow: DarkPalette.surfaceMuted,
+      surfaceContainerHighest: DarkPalette.surfaceMuted,
+      outline: Color(0xFF475569),
+      outlineVariant: DarkPalette.outline,
+    ),
+    background: DarkPalette.background,
+    status: const StatusColors(
+      success: DarkPalette.success,
+      danger: DarkPalette.danger,
+      warning: DarkPalette.warning,
+      neutral: DarkPalette.onSurfaceMuted,
+    ),
+    glass: GlassTokens.dark,
+  );
 
   static ThemeData _build({
     required Brightness brightness,
@@ -183,19 +182,22 @@ abstract final class AppTheme {
     required GlassTokens glass,
   }) {
     final base = ThemeData(brightness: brightness, colorScheme: scheme, useMaterial3: true);
-    final text = base.textTheme.apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface);
+    final plain = base.textTheme.apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface);
+    // Built once so component themes (app bar, segmented buttons) use the
+    // same weights as the screens instead of Material's unstyled defaults.
+    final text = plain.copyWith(
+      headlineSmall: plain.headlineSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -0.3),
+      titleLarge: plain.titleLarge?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -0.2),
+      titleMedium: plain.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+      labelLarge: plain.labelLarge?.copyWith(fontWeight: FontWeight.w600),
+    );
     final inputBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(Radii.md),
       borderSide: BorderSide(color: scheme.outlineVariant),
     );
     return base.copyWith(
       scaffoldBackgroundColor: background,
-      textTheme: text.copyWith(
-        headlineSmall: text.headlineSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -0.3),
-        titleLarge: text.titleLarge?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -0.2),
-        titleMedium: text.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-        labelLarge: text.labelLarge?.copyWith(fontWeight: FontWeight.w600),
-      ),
+      textTheme: text,
       extensions: [status, glass],
       materialTapTargetSize: MaterialTapTargetSize.padded,
       visualDensity: VisualDensity.standard,

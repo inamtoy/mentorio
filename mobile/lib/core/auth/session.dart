@@ -5,10 +5,10 @@ enum AppRole {
   other;
 
   static AppRole fromSlug(String? slug) => switch (slug) {
-        'student' => AppRole.student,
-        'teacher' => AppRole.teacher,
-        _ => AppRole.other,
-      };
+    'student' => AppRole.student,
+    'teacher' => AppRole.teacher,
+    _ => AppRole.other,
+  };
 }
 
 class AuthTokens {
@@ -52,38 +52,38 @@ class SessionUser {
   String get firstName => fullName.trim().split(RegExp(r'\s+')).first;
 
   SessionUser copyWith({bool? mustChangePassword, String? language, String? roleSlug}) => SessionUser(
-        id: id,
-        loginId: loginId,
-        fullName: fullName,
-        organizationId: organizationId,
-        roleSlug: roleSlug ?? this.roleSlug,
-        language: language ?? this.language,
-        mustChangePassword: mustChangePassword ?? this.mustChangePassword,
-        studentProfileId: studentProfileId,
-        teacherProfileId: teacherProfileId,
-      );
+    id: id,
+    loginId: loginId,
+    fullName: fullName,
+    organizationId: organizationId,
+    roleSlug: roleSlug ?? this.roleSlug,
+    language: language ?? this.language,
+    mustChangePassword: mustChangePassword ?? this.mustChangePassword,
+    studentProfileId: studentProfileId,
+    teacherProfileId: teacherProfileId,
+  );
 
   factory SessionUser.fromJson(Map<String, dynamic> json) => SessionUser(
-        id: json['id'] as String,
-        loginId: json['login_id'] as String? ?? '',
-        fullName: json['full_name'] as String? ?? '',
-        organizationId: json['organization_id'] as String? ?? '',
-        roleSlug: json['role'] as String?,
-        language: json['language'] as String? ?? 'uz',
-        mustChangePassword: json['must_change_password'] as bool? ?? false,
-        studentProfileId: json['student_profile_id'] as String?,
-        teacherProfileId: json['teacher_profile_id'] as String?,
-      );
+    id: json['id'] as String,
+    loginId: json['login_id'] as String? ?? '',
+    fullName: json['full_name'] as String? ?? '',
+    organizationId: json['organization_id'] as String? ?? '',
+    roleSlug: json['role'] as String?,
+    language: json['language'] as String? ?? 'uz',
+    mustChangePassword: json['must_change_password'] as bool? ?? false,
+    studentProfileId: json['student_profile_id'] as String?,
+    teacherProfileId: json['teacher_profile_id'] as String?,
+  );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'login_id': loginId,
-        'full_name': fullName,
-        'organization_id': organizationId,
-        'role': roleSlug,
-        'language': language,
-        'must_change_password': mustChangePassword,
-        'student_profile_id': studentProfileId,
-        'teacher_profile_id': teacherProfileId,
-      };
+    'id': id,
+    'login_id': loginId,
+    'full_name': fullName,
+    'organization_id': organizationId,
+    'role': roleSlug,
+    'language': language,
+    'must_change_password': mustChangePassword,
+    'student_profile_id': studentProfileId,
+    'teacher_profile_id': teacherProfileId,
+  };
 }

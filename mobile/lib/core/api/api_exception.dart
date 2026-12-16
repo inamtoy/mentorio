@@ -20,12 +20,7 @@ enum ApiErrorKind {
 }
 
 class ApiException implements Exception {
-  const ApiException(
-    this.kind, {
-    this.serverMessage = '',
-    this.statusCode,
-    this.fieldErrors = const {},
-  });
+  const ApiException(this.kind, {this.serverMessage = '', this.statusCode, this.fieldErrors = const {}});
 
   final ApiErrorKind kind;
   final String serverMessage;

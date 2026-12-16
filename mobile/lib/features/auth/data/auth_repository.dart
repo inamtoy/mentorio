@@ -20,11 +20,9 @@ class AuthRepository {
   final ApiClient _api;
 
   Future<LoginResult> login(String loginId, String password) async {
-    final data = await _api.post(
-      'auth/mobile/login/',
-      body: {'login_id': loginId.trim(), 'password': password},
-      skipAuth: true,
-    ) as Map<String, dynamic>;
+    final data =
+        await _api.post('auth/mobile/login/', body: {'login_id': loginId.trim(), 'password': password}, skipAuth: true)
+            as Map<String, dynamic>;
     return LoginResult(
       SessionUser.fromJson(data['user'] as Map<String, dynamic>),
       AuthTokens.fromJson(data['tokens'] as Map<String, dynamic>),
@@ -38,11 +36,9 @@ class AuthRepository {
   }
 
   Future<PasswordResetTicket> startPasswordReset(String loginId) async {
-    final data = await _api.post(
-      'auth/password-reset/start/',
-      body: {'login_id': loginId.trim()},
-      skipAuth: true,
-    ) as Map<String, dynamic>;
+    final data =
+        await _api.post('auth/password-reset/start/', body: {'login_id': loginId.trim()}, skipAuth: true)
+            as Map<String, dynamic>;
     return PasswordResetTicket(
       token: data['token'] as String,
       botUrl: data['bot_url'] as String,
@@ -59,10 +55,6 @@ class AuthRepository {
 
   /// The backend requires the current password for every self-service
   /// change and signs out every other device afterwards.
-  Future<void> changePassword({
-    required String userId,
-    required String currentPassword,
-    required String newPassword,
-  }) =>
+  Future<void> changePassword({required String userId, required String currentPassword, required String newPassword}) =>
       _api.patch('users/$userId/', body: {'password': newPassword, 'current_password': currentPassword});
 }

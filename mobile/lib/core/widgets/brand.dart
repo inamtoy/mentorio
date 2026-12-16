@@ -8,11 +8,11 @@ class BrandMark extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Image.asset(
-        'assets/brand/mentorio_mark.png',
-        height: height,
-        filterQuality: FilterQuality.medium,
-        semanticLabel: 'Mentorio',
-      );
+    'assets/brand/mentorio_mark.png',
+    height: height,
+    filterQuality: FilterQuality.medium,
+    semanticLabel: 'Mentorio',
+  );
 }
 
 /// Mark + dark "Mentorio" lettering (logo/logo_mentorio.png). The lettering

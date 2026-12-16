@@ -11,12 +11,18 @@ void main() {
   late int expiredCalls;
 
   setUp(() {
-    store = MemoryTokenStore(tokens: const AuthTokens(access: 'access-old', refresh: 'refresh-old'));
+    store = MemoryTokenStore(
+      tokens: const AuthTokens(access: 'access-old', refresh: 'refresh-old'),
+    );
     expiredCalls = 0;
   });
 
-  ApiClient client(FakeAdapter adapter) =>
-      ApiClient(tokens: store, onSessionExpired: () => expiredCalls++, baseUrl: 'https://test/api/v1/', adapter: adapter);
+  ApiClient client(FakeAdapter adapter) => ApiClient(
+    tokens: store,
+    onSessionExpired: () => expiredCalls++,
+    baseUrl: 'https://test/api/v1/',
+    adapter: adapter,
+  );
 
   test('sends the access token as Bearer and unwraps the envelope', () async {
     final adapter = FakeAdapter({
@@ -94,9 +100,15 @@ void main() {
   test('validation errors keep field messages', () async {
     final adapter = FakeAdapter({
       'POST attendance/bulk/': (_) => FakeResponse(
-            400,
-            envelope({'date': ['Teachers can only mark attendance for today.']}, success: false, message: 'x'),
-          ),
+        400,
+        envelope(
+          {
+            'date': ['Teachers can only mark attendance for today.'],
+          },
+          success: false,
+          message: 'x',
+        ),
+      ),
     });
 
     try {
@@ -111,9 +123,12 @@ void main() {
   test('password_change_required 403 is recognised', () async {
     final adapter = FakeAdapter({
       'GET groups/': (_) => FakeResponse(
-            403,
-            envelope({'password': ['Set a new password'], 'code': ['password_change_required']}, success: false),
-          ),
+        403,
+        envelope({
+          'password': ['Set a new password'],
+          'code': ['password_change_required'],
+        }, success: false),
+      ),
     });
 
     await expectLater(

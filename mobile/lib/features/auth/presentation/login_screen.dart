@@ -107,10 +107,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 textInputAction: TextInputAction.done,
                                 onSubmitted: (_) => _submit(),
                               ),
-                              if (_error != null) ...[
-                                const SizedBox(height: Space.lg),
-                                FormErrorBanner(_error!),
-                              ],
+                              if (_error != null) ...[const SizedBox(height: Space.lg), FormErrorBanner(_error!)],
                               const SizedBox(height: Space.xl),
                               BusyButton(label: l.signIn, busy: _busy, onPressed: _submit),
                               const SizedBox(height: Space.sm),
@@ -145,10 +142,7 @@ class _Notice extends StatelessWidget {
       liveRegion: true,
       child: Container(
         padding: const EdgeInsets.all(Space.md),
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.08),
-          borderRadius: BorderRadius.circular(Radii.md),
-        ),
+        decoration: BoxDecoration(color: color.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(Radii.md)),
         child: Row(
           children: [
             Icon(Icons.info_outline, color: color, size: 20),

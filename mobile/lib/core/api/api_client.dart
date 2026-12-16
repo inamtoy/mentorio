@@ -47,8 +47,12 @@ class ApiClient {
       _send(() => dio.get<dynamic>(path, queryParameters: _clean(query)));
 
   Future<dynamic> post(String path, {Object? body, bool skipAuth = false}) => _send(
-        () => dio.post<dynamic>(path, data: body, options: Options(extra: {kSkipAuth: skipAuth})),
-      );
+    () => dio.post<dynamic>(
+      path,
+      data: body,
+      options: Options(extra: {kSkipAuth: skipAuth}),
+    ),
+  );
 
   Future<dynamic> patch(String path, {Object? body}) => _send(() => dio.patch<dynamic>(path, data: body));
 
@@ -129,7 +133,8 @@ class _AuthInterceptor extends Interceptor {
   @override
   Future<void> onError(DioException err, ErrorInterceptorHandler handler) async {
     final request = err.requestOptions;
-    final eligible = err.response?.statusCode == 401 && request.extra[kSkipAuth] != true && request.extra[_kRetried] != true;
+    final eligible =
+        err.response?.statusCode == 401 && request.extra[kSkipAuth] != true && request.extra[_kRetried] != true;
     if (!eligible) return handler.next(err);
 
     final AuthTokens? fresh;

@@ -66,12 +66,14 @@ void main() {
   });
 
   test('login stores tokens and user in the secure store', () async {
-    final c = containerWith(FakeAdapter({
-      'POST auth/mobile/login/': (r) {
-        expect(r.data, {'login_id': '901234567', 'password': 'pw'});
-        return FakeResponse(200, envelope({'user': userJson(role: 'teacher'), 'tokens': tokensJson('1')}));
-      },
-    }));
+    final c = containerWith(
+      FakeAdapter({
+        'POST auth/mobile/login/': (r) {
+          expect(r.data, {'login_id': '901234567', 'password': 'pw'});
+          return FakeResponse(200, envelope({'user': userJson(role: 'teacher'), 'tokens': tokensJson('1')}));
+        },
+      }),
+    );
     await settled(c);
 
     await c.read(authControllerProvider.notifier).login(' 901234567 ', 'pw');
@@ -84,10 +86,12 @@ void main() {
   });
 
   test('wrong password surfaces 401 and stays signed out', () async {
-    final c = containerWith(FakeAdapter({
-      'POST auth/mobile/login/': (_) =>
-          FakeResponse(401, envelope(null, success: false, message: 'Invalid login ID or password.')),
-    }));
+    final c = containerWith(
+      FakeAdapter({
+        'POST auth/mobile/login/': (_) =>
+            FakeResponse(401, envelope(null, success: false, message: 'Invalid login ID or password.')),
+      }),
+    );
     await settled(c);
 
     await expectLater(
@@ -102,9 +106,12 @@ void main() {
     test('role $role is turned away and its session closed on the server', () async {
       final adapter = FakeAdapter({
         'POST auth/mobile/login/': (_) => FakeResponse(
-              200,
-              envelope({'user': {...userJson(), 'role': role}, 'tokens': tokensJson('1')}),
-            ),
+          200,
+          envelope({
+            'user': {...userJson(), 'role': role},
+            'tokens': tokensJson('1'),
+          }),
+        ),
         'POST auth/logout/': (r) {
           expect(r.headers['Authorization'], 'Bearer access-1');
           expect(r.data, {'refresh': 'refresh-1'});
@@ -124,7 +131,10 @@ void main() {
   }
 
   test('logout revokes on the server and wipes tokens and cache', () async {
-    store = MemoryTokenStore(tokens: const AuthTokens(access: 'a', refresh: 'r'), user: SessionUser.fromJson(userJson()));
+    store = MemoryTokenStore(
+      tokens: const AuthTokens(access: 'a', refresh: 'r'),
+      user: SessionUser.fromJson(userJson()),
+    );
     await cache.write('schedule', [1, 2]);
     final adapter = FakeAdapter({'POST auth/logout/': (_) => FakeResponse(200, envelope(null))});
     final c = containerWith(adapter);
@@ -138,7 +148,10 @@ void main() {
   });
 
   test('logout still signs out locally when offline', () async {
-    store = MemoryTokenStore(tokens: const AuthTokens(access: 'a', refresh: 'r'), user: SessionUser.fromJson(userJson()));
+    store = MemoryTokenStore(
+      tokens: const AuthTokens(access: 'a', refresh: 'r'),
+      user: SessionUser.fromJson(userJson()),
+    );
     final c = containerWith(FakeAdapter({}));
     await settled(c);
 
@@ -149,12 +162,17 @@ void main() {
   });
 
   test('a refused refresh mid-session signs out with the expiry notice', () async {
-    store = MemoryTokenStore(tokens: const AuthTokens(access: 'a', refresh: 'r'), user: SessionUser.fromJson(userJson()));
+    store = MemoryTokenStore(
+      tokens: const AuthTokens(access: 'a', refresh: 'r'),
+      user: SessionUser.fromJson(userJson()),
+    );
     await cache.write('k', 1);
-    final c = containerWith(FakeAdapter({
-      'GET groups/': (_) => FakeResponse(401, envelope(null, success: false)),
-      'POST auth/mobile/refresh/': (_) => FakeResponse(401, envelope(null, success: false)),
-    }));
+    final c = containerWith(
+      FakeAdapter({
+        'GET groups/': (_) => FakeResponse(401, envelope(null, success: false)),
+        'POST auth/mobile/refresh/': (_) => FakeResponse(401, envelope(null, success: false)),
+      }),
+    );
     await settled(c);
 
     await expectLater(c.read(apiClientProvider).get('groups/'), throwsA(isA<ApiException>()));

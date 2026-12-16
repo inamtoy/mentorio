@@ -16,11 +16,8 @@ class AppSettings {
   final ThemeMode themeMode;
   final GlassPreference glass;
 
-  AppSettings copyWith({Locale? locale, ThemeMode? themeMode, GlassPreference? glass}) => AppSettings(
-        locale: locale ?? this.locale,
-        themeMode: themeMode ?? this.themeMode,
-        glass: glass ?? this.glass,
-      );
+  AppSettings copyWith({Locale? locale, ThemeMode? themeMode, GlassPreference? glass}) =>
+      AppSettings(locale: locale ?? this.locale, themeMode: themeMode ?? this.themeMode, glass: glass ?? this.glass);
 }
 
 const supportedLanguageCodes = ['uz', 'ru'];

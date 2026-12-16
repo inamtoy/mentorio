@@ -22,7 +22,11 @@ class FakeAdapter implements HttpClientAdapter {
   int count(String key) => requests.where((r) => '${r.method} ${r.path}' == key).length;
 
   @override
-  Future<ResponseBody> fetch(RequestOptions options, Stream<Uint8List>? requestStream, Future<void>? cancelFuture) async {
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
     requests.add(options);
     final key = '${options.method} ${options.path}';
     final handler = handlers[key];
@@ -30,14 +34,18 @@ class FakeAdapter implements HttpClientAdapter {
       return ResponseBody.fromString(
         jsonEncode({'success': false, 'message': 'No fake for $key', 'data': null}),
         404,
-        headers: {Headers.contentTypeHeader: [Headers.jsonContentType]},
+        headers: {
+          Headers.contentTypeHeader: [Headers.jsonContentType],
+        },
       );
     }
     final response = handler(options);
     return ResponseBody.fromString(
       jsonEncode(response.body),
       response.status,
-      headers: {Headers.contentTypeHeader: [Headers.jsonContentType]},
+      headers: {
+        Headers.contentTypeHeader: [Headers.jsonContentType],
+      },
     );
   }
 
@@ -45,21 +53,27 @@ class FakeAdapter implements HttpClientAdapter {
   void close({bool force = false}) {}
 }
 
-Map<String, dynamic> envelope(Object? data, {bool success = true, String message = ''}) =>
-    {'success': success, 'message': message, 'data': data};
+Map<String, dynamic> envelope(Object? data, {bool success = true, String message = ''}) => {
+  'success': success,
+  'message': message,
+  'data': data,
+};
 
 Map<String, dynamic> userJson({String role = 'student', bool mustChange = false}) => {
-      'id': 'u-1',
-      'login_id': '901234567',
-      'full_name': 'Ali Valiyev',
-      'organization_id': 'org-1',
-      'status': 'active',
-      'role': role,
-      'language': 'ru',
-      'must_change_password': mustChange,
-      'student_profile_id': role == 'student' ? 'sp-1' : null,
-      'teacher_profile_id': role == 'teacher' ? 'tp-1' : null,
-    };
+  'id': 'u-1',
+  'login_id': '901234567',
+  'full_name': 'Ali Valiyev',
+  'organization_id': 'org-1',
+  'status': 'active',
+  'role': role,
+  'language': 'ru',
+  'must_change_password': mustChange,
+  'student_profile_id': role == 'student' ? 'sp-1' : null,
+  'teacher_profile_id': role == 'teacher' ? 'tp-1' : null,
+};
 
-Map<String, dynamic> tokensJson(String suffix) =>
-    {'access': 'access-$suffix', 'refresh': 'refresh-$suffix', 'access_expires_in': 900};
+Map<String, dynamic> tokensJson(String suffix) => {
+  'access': 'access-$suffix',
+  'refresh': 'refresh-$suffix',
+  'access_expires_in': 900,
+};

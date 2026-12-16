@@ -63,7 +63,9 @@ class ProfileScreen extends ConsumerWidget {
               ),
               _SettingTile(
                 label: l.glassEffect,
-                hint: highContrast ? l.glassHighContrast : (settings.glass == GlassPreference.auto ? l.glassAutoHint : null),
+                hint: highContrast
+                    ? l.glassHighContrast
+                    : (settings.glass == GlassPreference.auto ? l.glassAutoHint : null),
                 child: SegmentedButton<GlassPreference>(
                   showSelectedIcon: false,
                   expandedInsets: EdgeInsets.zero,
@@ -108,7 +110,13 @@ class _UserCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final initials = user.fullName.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).take(2).map((p) => p[0]).join();
+    final initials = user.fullName
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((p) => p.isNotEmpty)
+        .take(2)
+        .map((p) => p[0])
+        .join();
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(Space.lg),
@@ -149,12 +157,12 @@ class _SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: Space.sm, left: Space.xs),
-        child: Semantics(
-          header: true,
-          child: Text(text, style: context.text.titleSmall?.copyWith(color: context.colors.onSurfaceVariant)),
-        ),
-      );
+    padding: const EdgeInsets.only(bottom: Space.sm, left: Space.xs),
+    child: Semantics(
+      header: true,
+      child: Text(text, style: context.text.titleSmall?.copyWith(color: context.colors.onSurfaceVariant)),
+    ),
+  );
 }
 
 class _SettingTile extends StatelessWidget {

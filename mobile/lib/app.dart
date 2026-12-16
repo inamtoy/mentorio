@@ -64,11 +64,7 @@ class _MentorioAppState extends ConsumerState<MentorioApp> {
       builder: (context, child) {
         final media = MediaQuery.of(context);
         return GlassScope(
-          mode: resolveGlassMode(
-            preference: settings.glass,
-            capability: capability,
-            highContrast: media.highContrast,
-          ),
+          mode: resolveGlassMode(preference: settings.glass, capability: capability, highContrast: media.highContrast),
           reduceMotion: media.disableAnimations,
           child: child ?? const SizedBox.shrink(),
         );

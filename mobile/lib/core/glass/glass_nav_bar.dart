@@ -65,11 +65,7 @@ class GlassNavBar extends StatelessWidget {
                     children: [
                       for (var i = 0; i < count; i++)
                         Expanded(
-                          child: _NavButton(
-                            item: items[i],
-                            selected: i == currentIndex,
-                            onTap: () => onSelected(i),
-                          ),
+                          child: _NavButton(item: items[i], selected: i == currentIndex, onTap: () => onSelected(i)),
                         ),
                     ],
                   ),

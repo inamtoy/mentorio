@@ -27,9 +27,27 @@ class GlassBackdrop extends StatelessWidget {
                   final w = box.maxWidth;
                   return Stack(
                     children: [
-                      _Blob(color: BrandColors.violet, opacity: opacity, size: w * 0.95, left: -w * 0.35, top: -w * 0.25),
-                      _Blob(color: BrandColors.cyan, opacity: opacity, size: w * 0.8, right: -w * 0.35, top: box.maxHeight * 0.32),
-                      _Blob(color: BrandColors.blue, opacity: opacity * 0.8, size: w * 0.9, left: -w * 0.2, bottom: -w * 0.35),
+                      _Blob(
+                        color: BrandColors.violet,
+                        opacity: opacity,
+                        size: w * 0.95,
+                        left: -w * 0.35,
+                        top: -w * 0.25,
+                      ),
+                      _Blob(
+                        color: BrandColors.cyan,
+                        opacity: opacity,
+                        size: w * 0.8,
+                        right: -w * 0.35,
+                        top: box.maxHeight * 0.32,
+                      ),
+                      _Blob(
+                        color: BrandColors.blue,
+                        opacity: opacity * 0.8,
+                        size: w * 0.9,
+                        left: -w * 0.2,
+                        bottom: -w * 0.35,
+                      ),
                     ],
                   );
                 },
@@ -43,7 +61,15 @@ class GlassBackdrop extends StatelessWidget {
 }
 
 class _Blob extends StatelessWidget {
-  const _Blob({required this.color, required this.opacity, required this.size, this.left, this.top, this.right, this.bottom});
+  const _Blob({
+    required this.color,
+    required this.opacity,
+    required this.size,
+    this.left,
+    this.top,
+    this.right,
+    this.bottom,
+  });
 
   final Color color;
   final double opacity;
@@ -63,7 +89,10 @@ class _Blob extends StatelessWidget {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           gradient: RadialGradient(
-            colors: [color.withValues(alpha: opacity), color.withValues(alpha: 0)],
+            colors: [
+              color.withValues(alpha: opacity),
+              color.withValues(alpha: 0),
+            ],
           ),
         ),
       ),

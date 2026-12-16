@@ -88,5 +88,6 @@ final routerProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
-StatefulShellBranch _branch(String path, Widget screen) =>
-    StatefulShellBranch(routes: [GoRoute(path: path, builder: (_, _) => screen)]);
+StatefulShellBranch _branch(String path, Widget screen) => StatefulShellBranch(
+  routes: [GoRoute(path: path, builder: (_, _) => screen)],
+);

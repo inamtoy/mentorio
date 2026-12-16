@@ -25,10 +25,8 @@ class PrefsCacheStore implements CacheStore {
   final SharedPreferencesAsync _prefs;
 
   @override
-  Future<void> write(String key, Object? json) => _prefs.setString(
-        '$_prefix$key',
-        jsonEncode({'at': DateTime.now().toUtc().toIso8601String(), 'v': json}),
-      );
+  Future<void> write(String key, Object? json) =>
+      _prefs.setString('$_prefix$key', jsonEncode({'at': DateTime.now().toUtc().toIso8601String(), 'v': json}));
 
   @override
   Future<Cached<dynamic>?> read(String key) async {

@@ -1,13 +1,17 @@
+from django.db import transaction
 from django.utils import timezone
 from rest_framework import viewsets
+from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied, ValidationError
+from rest_framework.response import Response
 
 from attendance.filters import AttendanceFilter
 from attendance.models import Attendance
-from attendance.serializers import AttendanceSerializer
-from common.audit import audited
-from common.permissions import HasModulePermission
+from attendance.serializers import AttendanceBulkSerializer, AttendanceSerializer
+from common.audit import audit_log, audited
+from common.permissions import HasModulePermission, user_has_permission
 from foundation.views import SoftDeleteDestroyMixin
+from groups.models import Group, GroupMember
 from notifications.services import events as notification_events
 
 ATTENDANCE_PERMISSION_MAP = {
@@ -17,6 +21,10 @@ ATTENDANCE_PERMISSION_MAP = {
     "update": ("attendance", "update"),
     "partial_update": ("attendance", "update"),
     "destroy": ("attendance", "delete"),
+    # bulk both creates new rows and updates existing ones — it needs both
+    # grants; "create" is gated here, "update" inside the action itself.
+    "bulk": ("attendance", "create"),
+    "statuses": ("attendance", "view"),
 }
 
 
@@ -96,6 +104,92 @@ class AttendanceViewSet(SoftDeleteDestroyMixin, viewsets.ModelViewSet):
         # covered by the event's dedupe (one notice per record).
         if attendance.status == "absent" and not was_absent:
             notification_events.student_absent(attendance)
+
+    @action(detail=False, methods=["get"])
+    def statuses(self, request):
+        """The status values a record may hold, so clients don't hard-code
+        them. Labels are English; clients localize by `value`."""
+        choices = Attendance._meta.get_field("status").choices
+        return Response(
+            {"success": True, "message": "", "data": [{"value": v, "label": str(label)} for v, label in choices]}
+        )
+
+    @action(detail=False, methods=["post"])
+    def bulk(self, request):
+        """Saves one group's roll-call for one day in a single transaction:
+        each student's row is created, updated, or restored if it had been
+        soft-deleted (the unique (group, student, date) constraint also
+        covers deleted rows). Same rules as one-by-one marking — the
+        teacher must teach the group and may mark only today — plus every
+        student must be an active member of the group. Absence
+        notifications fire only on a transition into "absent", as in
+        perform_update.
+        """
+        if not user_has_permission(request.user, "attendance", "update"):
+            raise PermissionDenied("You don't have permission to update attendance.")
+        payload = AttendanceBulkSerializer(data=request.data)
+        payload.is_valid(raise_exception=True)
+        data = payload.validated_data
+
+        group = Group.objects.filter(pk=data["group"]).first()
+        if group is None:
+            raise ValidationError({"group": ["Group not found."]})
+        self._check_owns_group(group)
+        self._check_date_allowed(data["date"])
+
+        wanted = {r["student_profile"]: r for r in data["records"]}
+        members = set(
+            GroupMember.objects.filter(group=group, status="active", student_profile_id__in=wanted).values_list(
+                "student_profile_id", flat=True
+            )
+        )
+        outsiders = sorted(str(sid) for sid in wanted if sid not in members)
+        if outsiders:
+            raise ValidationError(
+                {"records": [f"Not active members of {group.name}: {', '.join(outsiders)}. Refresh the roster and try again."]}
+            )
+
+        now = timezone.now()
+        absent_now = []
+        with transaction.atomic():
+            existing = {
+                a.student_profile_id: a
+                for a in Attendance.all_objects.select_for_update().filter(
+                    group=group, date=data["date"], student_profile_id__in=wanted
+                )
+            }
+            saved_ids = []
+            for student_id, record in wanted.items():
+                row = existing.get(student_id)
+                was_absent = row is not None and row.deleted_at is None and row.status == "absent"
+                if row is None:
+                    row = Attendance(organization_id=group.organization_id, group=group, student_profile_id=student_id, date=data["date"])
+                row.status = record["status"]
+                if "notes" in record:
+                    row.notes = record["notes"] or None
+                row.deleted_at = None
+                row.marked_by = request.user.id
+                row.marked_at = now
+                row.save()
+                saved_ids.append(row.pk)
+                if row.status == "absent" and not was_absent:
+                    absent_now.append(row.pk)
+
+        rows = Attendance.objects.filter(pk__in=saved_ids).select_related("student_profile__user", "group__course")
+        for row in rows:
+            if row.pk in absent_now:
+                notification_events.student_absent(row)
+        audit_log(
+            request, action="update", entity_type="attendance", entity_id=str(group.id),
+            metadata={"bulk": True, "date": data["date"].isoformat(), "count": len(saved_ids)},
+        )
+        return Response(
+            {
+                "success": True,
+                "message": f"Attendance saved for {len(saved_ids)} students.",
+                "data": AttendanceSerializer(rows.order_by("student_profile__user__first_name"), many=True).data,
+            }
+        )
 
     @audited(action="create", entity_type="attendance")
     def create(self, request, *args, **kwargs):

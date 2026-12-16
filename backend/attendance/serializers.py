@@ -41,3 +41,32 @@ class AttendanceSerializer(serializers.ModelSerializer):
             validated_data["marked_by"] = request.user.id
         validated_data["marked_at"] = timezone.now()
         return super().update(instance, validated_data)
+
+
+class AttendanceBulkRecordSerializer(serializers.Serializer):
+    student_profile = serializers.UUIDField()
+    status = serializers.ChoiceField(choices=Attendance._meta.get_field("status").choices)
+    notes = serializers.CharField(required=False, allow_blank=True, allow_null=True, max_length=2000)
+
+
+class AttendanceBulkSerializer(serializers.Serializer):
+    """One roll-call for one group and day, saved all-or-nothing — the
+    mobile app's attendance screen (everyone starts "present", the teacher
+    taps only the exceptions, then saves once)."""
+
+    group = serializers.UUIDField()
+    date = serializers.DateField()
+    records = AttendanceBulkRecordSerializer(many=True, allow_empty=False, max_length=500)
+
+    def validate_date(self, value):
+        if value > timezone.localdate():
+            raise serializers.ValidationError(
+                "Attendance can't be marked for a future date. Pick today or an earlier day."
+            )
+        return value
+
+    def validate_records(self, value):
+        ids = [r["student_profile"] for r in value]
+        if len(ids) != len(set(ids)):
+            raise serializers.ValidationError("Each student may appear only once in one roll-call.")
+        return value

@@ -81,28 +81,29 @@ class LoginView(APIView):
         self._log_attempt(request, login_id, user, "success", None)
         audit_log(request, action="login", entity_type="user", entity_id=str(user.id), user=user, using=BYPASS_ALIAS)
 
-        response = Response(
-            {
-                "success": True,
-                "message": "Logged in",
-                "data": {
-                    "user": {
-                        "id": str(user.id),
-                        "login_id": user.login_id,
-                        "full_name": user.get_full_name(),
-                        "organization_id": str(user.organization_id),
-                        "status": user.status,
-                        "role": role,
-                        # Seeds the frontend's locale cookie on a device that
-                        # hasn't picked one yet — see lib/api/auth.ts's login().
-                        "language": user.language,
-                        # The portal is off-limits until this is cleared —
-                        # see SessionValidatingJWTAuthentication.
-                        "must_change_password": user.must_change_password,
-                    },
-                },
-            }
-        )
+        return self.build_response(user=user, role=role, tokens=tokens)
+
+    @staticmethod
+    def user_payload(user, role: str | None) -> dict:
+        return {
+            "id": str(user.id),
+            "login_id": user.login_id,
+            "full_name": user.get_full_name(),
+            "organization_id": str(user.organization_id),
+            "status": user.status,
+            "role": role,
+            # Seeds the frontend's locale cookie on a device that
+            # hasn't picked one yet — see lib/api/auth.ts's login().
+            "language": user.language,
+            # The portal is off-limits until this is cleared —
+            # see SessionValidatingJWTAuthentication.
+            "must_change_password": user.must_change_password,
+        }
+
+    def build_response(self, *, user, role: str | None, tokens: dict) -> Response:
+        """Web: the tokens travel only as httpOnly cookies, never in the
+        body. MobileLoginView overrides this one step."""
+        response = Response({"success": True, "message": "Logged in", "data": {"user": self.user_payload(user, role)}})
         set_auth_cookies(response, access=tokens["access"], refresh=tokens["refresh"], role=role)
         return response
 
@@ -199,11 +200,70 @@ class RefreshView(APIView):
         return response
 
 
+def _token_body(tokens: dict) -> dict:
+    return {
+        "access": tokens["access"],
+        "refresh": tokens["refresh"],
+        "access_expires_in": int(settings.SIMPLE_JWT["ACCESS_TOKEN_LIFETIME"].total_seconds()),
+    }
+
+
+class MobileLoginView(LoginView):
+    """Same login as LoginView — lockout, timing-safe lookup, LoginAttempt
+    and audit rows, a new Session — but for the native app, which has no
+    browser cookie jar: the token pair comes back in the body for the app
+    to keep in the OS keystore, and is sent back as `Authorization: Bearer`
+    (already accepted by SessionValidatingJWTAuthentication). No cookies
+    are set. Which roles may use the app is the app's own UX decision;
+    every request stays authorized by RBAC and RLS exactly as on the web.
+    """
+
+    def build_response(self, *, user, role: str | None, tokens: dict) -> Response:
+        from student.models import StudentProfile  # local import: avoids app-loading cycle
+        from teacher.models import TeacherProfile
+
+        payload = self.user_payload(user, role)
+        # No /me endpoint exists; both portals otherwise list profiles to
+        # find their own row. One lookup each here saves every app start.
+        student = StudentProfile.objects.using(BYPASS_ALIAS).filter(user=user).values_list("id", flat=True).first()
+        teacher = TeacherProfile.objects.using(BYPASS_ALIAS).filter(user=user).values_list("id", flat=True).first()
+        payload["student_profile_id"] = str(student) if student else None
+        payload["teacher_profile_id"] = str(teacher) if teacher else None
+        return Response({"success": True, "message": "Logged in", "data": {"user": payload, "tokens": _token_body(tokens)}})
+
+
+class MobileRefreshView(APIView):
+    """RefreshView for the native app: the refresh token arrives in the
+    body instead of a cookie, and the rotated pair goes back in the body.
+    Same single-use rotation and same Session row as the web flow."""
+
+    authentication_classes: list = []
+    permission_classes = [AllowAny]
+
+    def get_authenticate_header(self, request):
+        return "Bearer"  # same 401-not-403 fix as LoginView
+
+    def post(self, request):
+        raw_refresh = request.data.get("refresh") if isinstance(request.data, dict) else None
+        if not raw_refresh or not isinstance(raw_refresh, str):
+            raise AuthenticationFailed("Send the refresh token as `refresh`. Please sign in again.")
+        try:
+            tokens = token_service.rotate_tokens(raw_refresh_token=raw_refresh, request=request)
+        except ValueError as exc:
+            raise AuthenticationFailed(f"{exc} Please sign in again.") from exc
+        return Response({"success": True, "message": "", "data": {"role": tokens.get("role"), "tokens": _token_body(tokens)}})
+
+
 class LogoutView(APIView):
     permission_classes = [IsAuthenticated]
 
     def post(self, request):
+        # The mobile app has no cookie: it sends its refresh token in the
+        # body so that token is revoked too, not only left dead by the
+        # ended session.
         raw_refresh = request.COOKIES.get(REFRESH_COOKIE)
+        if not raw_refresh and isinstance(request.data, dict) and isinstance(request.data.get("refresh"), str):
+            raw_refresh = request.data["refresh"]
         if raw_refresh:
             token_service.revoke_refresh_token(raw_refresh, reason="logout")
 

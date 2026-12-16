@@ -263,4 +263,411 @@ class AppLocalizationsUz extends AppLocalizations {
   String currencySum(String amount) {
     return '$amount soʻm';
   }
+
+  @override
+  String get loading => 'Yuklanmoqda';
+
+  @override
+  String get today => 'Bugun';
+
+  @override
+  String get tomorrow => 'Ertaga';
+
+  @override
+  String get seeAll => 'Hammasi';
+
+  @override
+  String get previousWeek => 'Oldingi hafta';
+
+  @override
+  String get nextWeek => 'Keyingi hafta';
+
+  @override
+  String get hasLessons => 'dars bor';
+
+  @override
+  String get weekdayShortMon => 'Du';
+
+  @override
+  String get weekdayShortTue => 'Se';
+
+  @override
+  String get weekdayShortWed => 'Ch';
+
+  @override
+  String get weekdayShortThu => 'Pa';
+
+  @override
+  String get weekdayShortFri => 'Ju';
+
+  @override
+  String get weekdayShortSat => 'Sh';
+
+  @override
+  String get weekdayShortSun => 'Ya';
+
+  @override
+  String get weekdayMon => 'Dushanba';
+
+  @override
+  String get weekdayTue => 'Seshanba';
+
+  @override
+  String get weekdayWed => 'Chorshanba';
+
+  @override
+  String get weekdayThu => 'Payshanba';
+
+  @override
+  String get weekdayFri => 'Juma';
+
+  @override
+  String get weekdaySat => 'Shanba';
+
+  @override
+  String get weekdaySun => 'Yakshanba';
+
+  @override
+  String lessonRoom(String room) {
+    return 'Xona: $room';
+  }
+
+  @override
+  String get lessonCancelled => 'Bekor qilingan';
+
+  @override
+  String get noLessonsDay => 'Bu kuni dars yoʻq';
+
+  @override
+  String get homeNextLesson => 'Keyingi dars';
+
+  @override
+  String get homeNoUpcoming => 'Yaqin ikki hafta ichida dars yoʻq';
+
+  @override
+  String get homeProgress => 'Koʻrsatkichlar';
+
+  @override
+  String get homeAttendance => 'Davomat';
+
+  @override
+  String get homeOpenHomework => 'Topshirilmagan vazifa';
+
+  @override
+  String get homeDueSoon => 'Muddati yaqin vazifalar';
+
+  @override
+  String get homeNothingDue => 'Yaqin bir hafta ichida topshiriladigan vazifa yoʻq';
+
+  @override
+  String get hwTabNew => 'Yangi';
+
+  @override
+  String get hwTabSubmitted => 'Topshirilgan';
+
+  @override
+  String get hwTabGraded => 'Baholangan';
+
+  @override
+  String get hwNew => 'Yangi';
+
+  @override
+  String get hwSubmitted => 'Tekshirilmoqda';
+
+  @override
+  String get hwGraded => 'Baholandi';
+
+  @override
+  String get hwOverdue => 'Muddati oʻtgan';
+
+  @override
+  String get hwLate => 'Kechikib topshirilgan';
+
+  @override
+  String get hwClosed => 'Yopilgan';
+
+  @override
+  String hwDue(String date) {
+    return 'Muddat: $date';
+  }
+
+  @override
+  String hwMaxScore(int score) {
+    return 'Maksimal ball: $score';
+  }
+
+  @override
+  String hwScoreOf(int score, int max) {
+    return '$score ball, $max dan';
+  }
+
+  @override
+  String get hwEmptyNew => 'Yangi vazifa yoʻq';
+
+  @override
+  String get hwEmptySubmitted => 'Tekshirilayotgan vazifa yoʻq';
+
+  @override
+  String get hwEmptyGraded => 'Hali baholangan vazifa yoʻq';
+
+  @override
+  String get hwDetailTitle => 'Vazifa';
+
+  @override
+  String get hwNotFound => 'Vazifa topilmadi. U oʻchirilgan yoki sizning guruhingizga tegishli emas.';
+
+  @override
+  String get hwTeacherFiles => 'Oʻqituvchi fayllari';
+
+  @override
+  String get hwYourAnswer => 'Sizning javobingiz';
+
+  @override
+  String hwSubmittedAt(String time) {
+    return 'Yuborilgan: $time';
+  }
+
+  @override
+  String get hwGrade => 'Baho';
+
+  @override
+  String get hwFeedback => 'Oʻqituvchi izohi';
+
+  @override
+  String get hwSubmitAction => 'Javob yuborish';
+
+  @override
+  String get hwEditAction => 'Javobni oʻzgartirish';
+
+  @override
+  String get hwClosedNoSubmit => 'Vazifa yopilgan, endi javob qabul qilinmaydi.';
+
+  @override
+  String get hwOfflineSubmit => 'Javob yuborish uchun internetga ulaning.';
+
+  @override
+  String get hwCannotEdit => 'Bu vazifaga javob yuborib yoki uni oʻzgartirib boʻlmaydi.';
+
+  @override
+  String get hwAnswerLabel => 'Javob matni';
+
+  @override
+  String get hwAnswerHint => 'Javobingizni yozing yoki fayl biriktiring';
+
+  @override
+  String get hwAnswerEmpty => 'Javob yozing yoki kamida bitta fayl biriktiring';
+
+  @override
+  String hwFiles(int count, int max) {
+    return 'Fayllar ($count/$max)';
+  }
+
+  @override
+  String get hwSendButton => 'Yuborish';
+
+  @override
+  String get hwSent => 'Javob yuborildi';
+
+  @override
+  String get hwUpdated => 'Javob yangilandi';
+
+  @override
+  String get hwDraftKept => 'Yozganlaringiz saqlanib qoldi, qayta yuboring.';
+
+  @override
+  String get hwLeaveTitle => 'Javob saqlanmaydi';
+
+  @override
+  String get hwLeaveBody => 'Yuborilmagan oʻzgarishlar oʻchib ketadi.';
+
+  @override
+  String get hwLeaveConfirm => 'Chiqish';
+
+  @override
+  String get fileAdd => 'Fayl qoʻshish';
+
+  @override
+  String get fileRules => 'JPG, PNG, HEIC, PDF, DOC, DOCX · har biri 10 MB gacha';
+
+  @override
+  String get fileRemove => 'Faylni olib tashlash';
+
+  @override
+  String get fileOpenHint => 'ochish';
+
+  @override
+  String get fileNoApp => 'Bu faylni ochadigan ilova topilmadi';
+
+  @override
+  String get fileOpenFailed => 'Faylni ochib boʻlmadi';
+
+  @override
+  String get filePickFailed => 'Fayl tanlab boʻlmadi. Qayta urinib koʻring.';
+
+  @override
+  String fileBadType(String name) {
+    return '«$name» turi qoʻllab-quvvatlanmaydi';
+  }
+
+  @override
+  String fileTooBig(String name) {
+    return '«$name» 10 MB dan katta';
+  }
+
+  @override
+  String fileTooMany(int max) {
+    return 'Koʻpi bilan $max ta fayl biriktirish mumkin';
+  }
+
+  @override
+  String fileUploading(int percent) {
+    return 'Yuklanmoqda… $percent%';
+  }
+
+  @override
+  String get fileUploadFailed => 'Yuklanmadi — qayta yuborishda yana urinadi';
+
+  @override
+  String get fileNotUploaded => 'yuborishda yuklanadi';
+
+  @override
+  String get profileRecords => 'Oʻqish';
+
+  @override
+  String get profileGroups => 'Guruhlarim';
+
+  @override
+  String get profileAttendance => 'Davomat tarixi';
+
+  @override
+  String get profileGrades => 'Baholar';
+
+  @override
+  String get profilePayments => 'Toʻlovlar';
+
+  @override
+  String get profilePhone => 'Telefon';
+
+  @override
+  String get profileStudentCode => 'Oʻquvchi kodi';
+
+  @override
+  String get profileBranch => 'Filial';
+
+  @override
+  String get groupsEmpty => 'Siz hali hech qaysi guruhda emassiz';
+
+  @override
+  String get memberActive => 'Oʻqimoqda';
+
+  @override
+  String get memberCompleted => 'Tugatgan';
+
+  @override
+  String get memberSuspended => 'Toʻxtatilgan';
+
+  @override
+  String get memberTransferred => 'Koʻchirilgan';
+
+  @override
+  String get memberDropped => 'Chiqib ketgan';
+
+  @override
+  String get attPresent => 'Keldi';
+
+  @override
+  String get attAbsent => 'Kelmadi';
+
+  @override
+  String get attLate => 'Kechikdi';
+
+  @override
+  String get attExcused => 'Sababli';
+
+  @override
+  String get attEarlyLeave => 'Erta ketdi';
+
+  @override
+  String get attSick => 'Kasal';
+
+  @override
+  String get attendanceEmpty => 'Davomat hali belgilanmagan';
+
+  @override
+  String attendanceRate(int percent) {
+    return 'Umumiy davomat: $percent%';
+  }
+
+  @override
+  String get gradesEmpty => 'Hali baholar yoʻq';
+
+  @override
+  String get gradeFinal => 'Umumiy';
+
+  @override
+  String get gradeHomework => 'Vazifalar';
+
+  @override
+  String get gradeExams => 'Imtihonlar';
+
+  @override
+  String get trendUp => 'Oʻsmoqda';
+
+  @override
+  String get trendDown => 'Pasaymoqda';
+
+  @override
+  String get trendStable => 'Barqaror';
+
+  @override
+  String get paymentsEmpty => 'Hali hisob-faktura yoʻq';
+
+  @override
+  String get paymentsDebt => 'Toʻlanmagan qoldiq';
+
+  @override
+  String get paymentsAllPaid => 'Qarzdorlik yoʻq';
+
+  @override
+  String get paymentsWebHint => 'Toʻlov oʻquv markazida yoki mentorio.uz saytida qilinadi.';
+
+  @override
+  String get invPending => 'Toʻlanmagan';
+
+  @override
+  String get invPartial => 'Qisman toʻlangan';
+
+  @override
+  String get invPaid => 'Toʻlangan';
+
+  @override
+  String get invOverdue => 'Muddati oʻtgan';
+
+  @override
+  String get invCancelled => 'Bekor qilingan';
+
+  @override
+  String get invRefunded => 'Qaytarilgan';
+
+  @override
+  String get invDraft => 'Qoralama';
+
+  @override
+  String invPeriod(String month, String year) {
+    return '$month.$year uchun';
+  }
+
+  @override
+  String invDue(String date) {
+    return 'Muddat: $date';
+  }
+
+  @override
+  String get invTotal => 'Summa';
+
+  @override
+  String get invPaidAmount => 'Toʻlandi';
+
+  @override
+  String get invBalance => 'Qoldiq';
 }

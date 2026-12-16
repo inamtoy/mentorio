@@ -17,8 +17,11 @@ class GlassPage extends StatelessWidget {
     this.showMark = false,
     this.actions = const [],
     this.onRefresh,
+    this.showBack = false,
   });
 
+  /// A back button before the title, for pages pushed inside a tab.
+  final bool showBack;
   final String title;
   final List<Widget> slivers;
   final bool showMark;
@@ -38,6 +41,7 @@ class GlassPage extends StatelessWidget {
             topInset: top,
             title: title,
             showMark: showMark,
+            showBack: showBack,
             actions: actions,
             reduceMotion: GlassScope.of(context).reduceMotion,
             // Resolved here, not in the delegate: a pinned header with an
@@ -61,6 +65,7 @@ class _GlassHeaderDelegate extends SliverPersistentHeaderDelegate {
     required this.topInset,
     required this.title,
     required this.showMark,
+    required this.showBack,
     required this.actions,
     required this.reduceMotion,
     required this.titleStyle,
@@ -72,6 +77,7 @@ class _GlassHeaderDelegate extends SliverPersistentHeaderDelegate {
   final double topInset;
   final String title;
   final bool showMark;
+  final bool showBack;
   final List<Widget> actions;
   final bool reduceMotion;
   final TextStyle? titleStyle;
@@ -88,9 +94,10 @@ class _GlassHeaderDelegate extends SliverPersistentHeaderDelegate {
     final row = SizedBox(
       height: barHeight,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+        padding: EdgeInsets.only(left: showBack ? Space.xs : Space.lg, right: Space.lg),
         child: Row(
           children: [
+            if (showBack) const BackButton(),
             if (showMark) ...[const BrandMark(height: 22), const SizedBox(width: Space.md)],
             Expanded(
               child: Semantics(
@@ -119,6 +126,7 @@ class _GlassHeaderDelegate extends SliverPersistentHeaderDelegate {
       old.topInset != topInset ||
       old.title != title ||
       old.showMark != showMark ||
+      old.showBack != showBack ||
       old.actions != actions ||
       old.reduceMotion != reduceMotion ||
       old.titleStyle != titleStyle ||

@@ -1,5 +1,7 @@
 import 'dart:convert';
+import 'dart:io';
 
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// A cached API payload and when it was fetched, so screens can open
@@ -11,7 +13,8 @@ class Cached<T> {
 }
 
 /// Last-known schedule/homework payloads, keyed per user. Not secret
-/// (no tokens), but wiped on logout with everything else.
+/// (no tokens), but wiped on logout with everything else — including
+/// homework files downloaded to open (HomeworkRepository.download).
 abstract class CacheStore {
   Future<void> write(String key, Object? json);
   Future<Cached<dynamic>?> read(String key);
@@ -46,6 +49,12 @@ class PrefsCacheStore implements CacheStore {
     final keys = await _prefs.getKeys();
     for (final key in keys.where((k) => k.startsWith(_prefix))) {
       await _prefs.remove(key);
+    }
+    try {
+      final files = Directory('${(await getTemporaryDirectory()).path}/attachments');
+      if (await files.exists()) await files.delete(recursive: true);
+    } on Object {
+      // Best effort: the OS also clears the temp directory under pressure.
     }
   }
 }

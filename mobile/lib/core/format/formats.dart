@@ -20,6 +20,13 @@ String _two(int n) => n.toString().padLeft(2, '0');
 
 String isoDate(DateTime d) => '${d.year}-${_two(d.month)}-${_two(d.day)}';
 
+/// Now in Tashkent as `yyyy-MM-dd HH:mm:ss`, comparable as a string with a
+/// lesson's `date startTime`.
+String tashkentNowKey([DateTime? now]) {
+  final t = tashkentNow(now);
+  return '${isoDate(t)} ${_two(t.hour)}:${_two(t.minute)}:${_two(t.second)}';
+}
+
 /// 16.12.2026
 String formatDate(DateTime d) => '${_two(d.day)}.${_two(d.month)}.${d.year}';
 

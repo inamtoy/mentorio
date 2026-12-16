@@ -1,7 +1,6 @@
 {
   "@@locale": "uz",
   "appTitle": "Mentorio",
-
   "loginTitle": "Xush kelibsiz",
   "loginSubtitle": "Oʻquv markazingiz bergan login ID va parol bilan kiring",
   "loginIdLabel": "Login ID",
@@ -12,7 +11,6 @@
   "signIn": "Kirish",
   "forgotPassword": "Parolni unutdingizmi?",
   "sessionExpired": "Sessiya muddati tugadi. Qaytadan kiring.",
-
   "errorRequired": "Bu maydonni toʻldiring",
   "errorInvalidCredentials": "Login ID yoki parol notoʻgʻri",
   "errorLockedOut": "Urinishlar juda koʻp boʻldi. 30 daqiqadan soʻng qayta urinib koʻring yoki markaz administratoriga murojaat qiling.",
@@ -23,12 +21,10 @@
   "errorServer": "Serverda xatolik yuz berdi. Birozdan soʻng qayta urinib koʻring.",
   "errorForbidden": "Bu amalni bajarishga ruxsatingiz yoʻq.",
   "errorUnknown": "Kutilmagan xatolik yuz berdi. Qayta urinib koʻring.",
-
   "unsupportedTitle": "Ilova bu rol uchun emas",
   "unsupportedBody": "Mobil ilova oʻquvchi va oʻqituvchilar uchun. Bu rol uchun mentorio.uz saytidan foydalaning.",
   "openWebsite": "mentorio.uz ni ochish",
   "useAnotherAccount": "Boshqa hisob bilan kirish",
-
   "resetTitle": "Parolni tiklash",
   "resetIntro": "Login ID ni kiriting. Kodni Telegram bot orqali olasiz.",
   "resetContinue": "Davom etish",
@@ -43,32 +39,40 @@
   "passwordTooShort": "Kamida 8 ta belgi boʻlsin",
   "resetSubmit": "Parolni oʻzgartirish",
   "resetExpiresIn": "Kod {time} dan soʻng eskiradi",
-  "@resetExpiresIn": {"placeholders": {"time": {"type": "String"}}},
+  "@resetExpiresIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "resetExpired": "Kod muddati tugadi. Qaytadan boshlang.",
   "resetStartOver": "Qaytadan boshlash",
   "resetDone": "Parol oʻzgartirildi. Yangi parol bilan kiring.",
   "resetUnavailable": "Telegram orqali tiklash hozir ishlamayapti. Markaz administratoriga murojaat qiling.",
   "telegramOpenFailed": "Telegram ochilmadi. Telegram ilovasi oʻrnatilganini tekshiring.",
-
   "changePasswordTitle": "Yangi parol oʻrnating",
   "changePasswordBody": "Bu parolni administrator bergan. Davom etish uchun oʻzingiz yangi parol oʻrnating.",
   "currentPasswordLabel": "Joriy parol",
   "currentPasswordWrong": "Joriy parol notoʻgʻri",
   "save": "Saqlash",
   "passwordChanged": "Parol saqlandi",
-
   "navHome": "Bosh sahifa",
   "navSchedule": "Jadval",
   "navHomework": "Vazifalar",
   "navGroups": "Guruhlar",
   "navProfile": "Profil",
-
   "roleStudent": "Oʻquvchi",
   "roleTeacher": "Oʻqituvchi",
   "greeting": "Salom, {name}!",
-  "@greeting": {"placeholders": {"name": {"type": "String"}}},
+  "@greeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "sectionInProgress": "Bu boʻlim keyingi bosqichda qoʻshiladi.",
-
   "settingsTitle": "Sozlamalar",
   "language": "Til",
   "languageUz": "Oʻzbekcha",
@@ -88,11 +92,249 @@
   "logoutConfirmTitle": "Hisobdan chiqasizmi?",
   "logoutConfirmBody": "Ushbu qurilmadagi maʼlumotlar oʻchiriladi.",
   "cancel": "Bekor qilish",
-
   "retry": "Qayta urinish",
   "offlineBanner": "Internet yoʻq — saqlangan maʼlumotlar koʻrsatilmoqda",
   "staleData": "{time} holatiga koʻra",
-  "@staleData": {"placeholders": {"time": {"type": "String"}}},
+  "@staleData": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "currencySum": "{amount} soʻm",
-  "@currencySum": {"placeholders": {"amount": {"type": "String"}}}
+  "@currencySum": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "loading": "Yuklanmoqda",
+  "today": "Bugun",
+  "tomorrow": "Ertaga",
+  "seeAll": "Hammasi",
+  "previousWeek": "Oldingi hafta",
+  "nextWeek": "Keyingi hafta",
+  "hasLessons": "dars bor",
+  "weekdayShortMon": "Du",
+  "weekdayShortTue": "Se",
+  "weekdayShortWed": "Ch",
+  "weekdayShortThu": "Pa",
+  "weekdayShortFri": "Ju",
+  "weekdayShortSat": "Sh",
+  "weekdayShortSun": "Ya",
+  "weekdayMon": "Dushanba",
+  "weekdayTue": "Seshanba",
+  "weekdayWed": "Chorshanba",
+  "weekdayThu": "Payshanba",
+  "weekdayFri": "Juma",
+  "weekdaySat": "Shanba",
+  "weekdaySun": "Yakshanba",
+  "lessonRoom": "Xona: {room}",
+  "@lessonRoom": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonCancelled": "Bekor qilingan",
+  "noLessonsDay": "Bu kuni dars yoʻq",
+  "homeNextLesson": "Keyingi dars",
+  "homeNoUpcoming": "Yaqin ikki hafta ichida dars yoʻq",
+  "homeProgress": "Koʻrsatkichlar",
+  "homeAttendance": "Davomat",
+  "homeOpenHomework": "Topshirilmagan vazifa",
+  "homeDueSoon": "Muddati yaqin vazifalar",
+  "homeNothingDue": "Yaqin bir hafta ichida topshiriladigan vazifa yoʻq",
+  "hwTabNew": "Yangi",
+  "hwTabSubmitted": "Topshirilgan",
+  "hwTabGraded": "Baholangan",
+  "hwNew": "Yangi",
+  "hwSubmitted": "Tekshirilmoqda",
+  "hwGraded": "Baholandi",
+  "hwOverdue": "Muddati oʻtgan",
+  "hwLate": "Kechikib topshirilgan",
+  "hwClosed": "Yopilgan",
+  "hwDue": "Muddat: {date}",
+  "@hwDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "hwMaxScore": "Maksimal ball: {score}",
+  "@hwMaxScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "hwScoreOf": "{score} ball, {max} dan",
+  "@hwScoreOf": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "hwEmptyNew": "Yangi vazifa yoʻq",
+  "hwEmptySubmitted": "Tekshirilayotgan vazifa yoʻq",
+  "hwEmptyGraded": "Hali baholangan vazifa yoʻq",
+  "hwDetailTitle": "Vazifa",
+  "hwNotFound": "Vazifa topilmadi. U oʻchirilgan yoki sizning guruhingizga tegishli emas.",
+  "hwTeacherFiles": "Oʻqituvchi fayllari",
+  "hwYourAnswer": "Sizning javobingiz",
+  "hwSubmittedAt": "Yuborilgan: {time}",
+  "@hwSubmittedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "hwGrade": "Baho",
+  "hwFeedback": "Oʻqituvchi izohi",
+  "hwSubmitAction": "Javob yuborish",
+  "hwEditAction": "Javobni oʻzgartirish",
+  "hwClosedNoSubmit": "Vazifa yopilgan, endi javob qabul qilinmaydi.",
+  "hwOfflineSubmit": "Javob yuborish uchun internetga ulaning.",
+  "hwCannotEdit": "Bu vazifaga javob yuborib yoki uni oʻzgartirib boʻlmaydi.",
+  "hwAnswerLabel": "Javob matni",
+  "hwAnswerHint": "Javobingizni yozing yoki fayl biriktiring",
+  "hwAnswerEmpty": "Javob yozing yoki kamida bitta fayl biriktiring",
+  "hwFiles": "Fayllar ({count}/{max})",
+  "@hwFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "hwSendButton": "Yuborish",
+  "hwSent": "Javob yuborildi",
+  "hwUpdated": "Javob yangilandi",
+  "hwDraftKept": "Yozganlaringiz saqlanib qoldi, qayta yuboring.",
+  "hwLeaveTitle": "Javob saqlanmaydi",
+  "hwLeaveBody": "Yuborilmagan oʻzgarishlar oʻchib ketadi.",
+  "hwLeaveConfirm": "Chiqish",
+  "fileAdd": "Fayl qoʻshish",
+  "fileRules": "JPG, PNG, HEIC, PDF, DOC, DOCX · har biri 10 MB gacha",
+  "fileRemove": "Faylni olib tashlash",
+  "fileOpenHint": "ochish",
+  "fileNoApp": "Bu faylni ochadigan ilova topilmadi",
+  "fileOpenFailed": "Faylni ochib boʻlmadi",
+  "filePickFailed": "Fayl tanlab boʻlmadi. Qayta urinib koʻring.",
+  "fileBadType": "«{name}» turi qoʻllab-quvvatlanmaydi",
+  "@fileBadType": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fileTooBig": "«{name}» 10 MB dan katta",
+  "@fileTooBig": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fileTooMany": "Koʻpi bilan {max} ta fayl biriktirish mumkin",
+  "@fileTooMany": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "fileUploading": "Yuklanmoqda… {percent}%",
+  "@fileUploading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "fileUploadFailed": "Yuklanmadi — qayta yuborishda yana urinadi",
+  "fileNotUploaded": "yuborishda yuklanadi",
+  "profileRecords": "Oʻqish",
+  "profileGroups": "Guruhlarim",
+  "profileAttendance": "Davomat tarixi",
+  "profileGrades": "Baholar",
+  "profilePayments": "Toʻlovlar",
+  "profilePhone": "Telefon",
+  "profileStudentCode": "Oʻquvchi kodi",
+  "profileBranch": "Filial",
+  "groupsEmpty": "Siz hali hech qaysi guruhda emassiz",
+  "memberActive": "Oʻqimoqda",
+  "memberCompleted": "Tugatgan",
+  "memberSuspended": "Toʻxtatilgan",
+  "memberTransferred": "Koʻchirilgan",
+  "memberDropped": "Chiqib ketgan",
+  "attPresent": "Keldi",
+  "attAbsent": "Kelmadi",
+  "attLate": "Kechikdi",
+  "attExcused": "Sababli",
+  "attEarlyLeave": "Erta ketdi",
+  "attSick": "Kasal",
+  "attendanceEmpty": "Davomat hali belgilanmagan",
+  "attendanceRate": "Umumiy davomat: {percent}%",
+  "@attendanceRate": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "gradesEmpty": "Hali baholar yoʻq",
+  "gradeFinal": "Umumiy",
+  "gradeHomework": "Vazifalar",
+  "gradeExams": "Imtihonlar",
+  "trendUp": "Oʻsmoqda",
+  "trendDown": "Pasaymoqda",
+  "trendStable": "Barqaror",
+  "paymentsEmpty": "Hali hisob-faktura yoʻq",
+  "paymentsDebt": "Toʻlanmagan qoldiq",
+  "paymentsAllPaid": "Qarzdorlik yoʻq",
+  "paymentsWebHint": "Toʻlov oʻquv markazida yoki mentorio.uz saytida qilinadi.",
+  "invPending": "Toʻlanmagan",
+  "invPartial": "Qisman toʻlangan",
+  "invPaid": "Toʻlangan",
+  "invOverdue": "Muddati oʻtgan",
+  "invCancelled": "Bekor qilingan",
+  "invRefunded": "Qaytarilgan",
+  "invDraft": "Qoralama",
+  "invPeriod": "{month}.{year} uchun",
+  "@invPeriod": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "invDue": "Muddat: {date}",
+  "@invDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "invTotal": "Summa",
+  "invPaidAmount": "Toʻlandi",
+  "invBalance": "Qoldiq"
 }

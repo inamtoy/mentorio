@@ -580,6 +580,768 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'{amount} soʻm'**
   String currencySum(String amount);
+
+  /// No description provided for @loading.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yuklanmoqda'**
+  String get loading;
+
+  /// No description provided for @today.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bugun'**
+  String get today;
+
+  /// No description provided for @tomorrow.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ertaga'**
+  String get tomorrow;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hammasi'**
+  String get seeAll;
+
+  /// No description provided for @previousWeek.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oldingi hafta'**
+  String get previousWeek;
+
+  /// No description provided for @nextWeek.
+  ///
+  /// In uz, this message translates to:
+  /// **'Keyingi hafta'**
+  String get nextWeek;
+
+  /// No description provided for @hasLessons.
+  ///
+  /// In uz, this message translates to:
+  /// **'dars bor'**
+  String get hasLessons;
+
+  /// No description provided for @weekdayShortMon.
+  ///
+  /// In uz, this message translates to:
+  /// **'Du'**
+  String get weekdayShortMon;
+
+  /// No description provided for @weekdayShortTue.
+  ///
+  /// In uz, this message translates to:
+  /// **'Se'**
+  String get weekdayShortTue;
+
+  /// No description provided for @weekdayShortWed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ch'**
+  String get weekdayShortWed;
+
+  /// No description provided for @weekdayShortThu.
+  ///
+  /// In uz, this message translates to:
+  /// **'Pa'**
+  String get weekdayShortThu;
+
+  /// No description provided for @weekdayShortFri.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ju'**
+  String get weekdayShortFri;
+
+  /// No description provided for @weekdayShortSat.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sh'**
+  String get weekdayShortSat;
+
+  /// No description provided for @weekdayShortSun.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ya'**
+  String get weekdayShortSun;
+
+  /// No description provided for @weekdayMon.
+  ///
+  /// In uz, this message translates to:
+  /// **'Dushanba'**
+  String get weekdayMon;
+
+  /// No description provided for @weekdayTue.
+  ///
+  /// In uz, this message translates to:
+  /// **'Seshanba'**
+  String get weekdayTue;
+
+  /// No description provided for @weekdayWed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Chorshanba'**
+  String get weekdayWed;
+
+  /// No description provided for @weekdayThu.
+  ///
+  /// In uz, this message translates to:
+  /// **'Payshanba'**
+  String get weekdayThu;
+
+  /// No description provided for @weekdayFri.
+  ///
+  /// In uz, this message translates to:
+  /// **'Juma'**
+  String get weekdayFri;
+
+  /// No description provided for @weekdaySat.
+  ///
+  /// In uz, this message translates to:
+  /// **'Shanba'**
+  String get weekdaySat;
+
+  /// No description provided for @weekdaySun.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yakshanba'**
+  String get weekdaySun;
+
+  /// No description provided for @lessonRoom.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xona: {room}'**
+  String lessonRoom(String room);
+
+  /// No description provided for @lessonCancelled.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bekor qilingan'**
+  String get lessonCancelled;
+
+  /// No description provided for @noLessonsDay.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu kuni dars yoʻq'**
+  String get noLessonsDay;
+
+  /// No description provided for @homeNextLesson.
+  ///
+  /// In uz, this message translates to:
+  /// **'Keyingi dars'**
+  String get homeNextLesson;
+
+  /// No description provided for @homeNoUpcoming.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yaqin ikki hafta ichida dars yoʻq'**
+  String get homeNoUpcoming;
+
+  /// No description provided for @homeProgress.
+  ///
+  /// In uz, this message translates to:
+  /// **'Koʻrsatkichlar'**
+  String get homeProgress;
+
+  /// No description provided for @homeAttendance.
+  ///
+  /// In uz, this message translates to:
+  /// **'Davomat'**
+  String get homeAttendance;
+
+  /// No description provided for @homeOpenHomework.
+  ///
+  /// In uz, this message translates to:
+  /// **'Topshirilmagan vazifa'**
+  String get homeOpenHomework;
+
+  /// No description provided for @homeDueSoon.
+  ///
+  /// In uz, this message translates to:
+  /// **'Muddati yaqin vazifalar'**
+  String get homeDueSoon;
+
+  /// No description provided for @homeNothingDue.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yaqin bir hafta ichida topshiriladigan vazifa yoʻq'**
+  String get homeNothingDue;
+
+  /// No description provided for @hwTabNew.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi'**
+  String get hwTabNew;
+
+  /// No description provided for @hwTabSubmitted.
+  ///
+  /// In uz, this message translates to:
+  /// **'Topshirilgan'**
+  String get hwTabSubmitted;
+
+  /// No description provided for @hwTabGraded.
+  ///
+  /// In uz, this message translates to:
+  /// **'Baholangan'**
+  String get hwTabGraded;
+
+  /// No description provided for @hwNew.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi'**
+  String get hwNew;
+
+  /// No description provided for @hwSubmitted.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tekshirilmoqda'**
+  String get hwSubmitted;
+
+  /// No description provided for @hwGraded.
+  ///
+  /// In uz, this message translates to:
+  /// **'Baholandi'**
+  String get hwGraded;
+
+  /// No description provided for @hwOverdue.
+  ///
+  /// In uz, this message translates to:
+  /// **'Muddati oʻtgan'**
+  String get hwOverdue;
+
+  /// No description provided for @hwLate.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kechikib topshirilgan'**
+  String get hwLate;
+
+  /// No description provided for @hwClosed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yopilgan'**
+  String get hwClosed;
+
+  /// No description provided for @hwDue.
+  ///
+  /// In uz, this message translates to:
+  /// **'Muddat: {date}'**
+  String hwDue(String date);
+
+  /// No description provided for @hwMaxScore.
+  ///
+  /// In uz, this message translates to:
+  /// **'Maksimal ball: {score}'**
+  String hwMaxScore(int score);
+
+  /// No description provided for @hwScoreOf.
+  ///
+  /// In uz, this message translates to:
+  /// **'{score} ball, {max} dan'**
+  String hwScoreOf(int score, int max);
+
+  /// No description provided for @hwEmptyNew.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi vazifa yoʻq'**
+  String get hwEmptyNew;
+
+  /// No description provided for @hwEmptySubmitted.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tekshirilayotgan vazifa yoʻq'**
+  String get hwEmptySubmitted;
+
+  /// No description provided for @hwEmptyGraded.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hali baholangan vazifa yoʻq'**
+  String get hwEmptyGraded;
+
+  /// No description provided for @hwDetailTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Vazifa'**
+  String get hwDetailTitle;
+
+  /// No description provided for @hwNotFound.
+  ///
+  /// In uz, this message translates to:
+  /// **'Vazifa topilmadi. U oʻchirilgan yoki sizning guruhingizga tegishli emas.'**
+  String get hwNotFound;
+
+  /// No description provided for @hwTeacherFiles.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻqituvchi fayllari'**
+  String get hwTeacherFiles;
+
+  /// No description provided for @hwYourAnswer.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sizning javobingiz'**
+  String get hwYourAnswer;
+
+  /// No description provided for @hwSubmittedAt.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yuborilgan: {time}'**
+  String hwSubmittedAt(String time);
+
+  /// No description provided for @hwGrade.
+  ///
+  /// In uz, this message translates to:
+  /// **'Baho'**
+  String get hwGrade;
+
+  /// No description provided for @hwFeedback.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻqituvchi izohi'**
+  String get hwFeedback;
+
+  /// No description provided for @hwSubmitAction.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javob yuborish'**
+  String get hwSubmitAction;
+
+  /// No description provided for @hwEditAction.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javobni oʻzgartirish'**
+  String get hwEditAction;
+
+  /// No description provided for @hwClosedNoSubmit.
+  ///
+  /// In uz, this message translates to:
+  /// **'Vazifa yopilgan, endi javob qabul qilinmaydi.'**
+  String get hwClosedNoSubmit;
+
+  /// No description provided for @hwOfflineSubmit.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javob yuborish uchun internetga ulaning.'**
+  String get hwOfflineSubmit;
+
+  /// No description provided for @hwCannotEdit.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu vazifaga javob yuborib yoki uni oʻzgartirib boʻlmaydi.'**
+  String get hwCannotEdit;
+
+  /// No description provided for @hwAnswerLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javob matni'**
+  String get hwAnswerLabel;
+
+  /// No description provided for @hwAnswerHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javobingizni yozing yoki fayl biriktiring'**
+  String get hwAnswerHint;
+
+  /// No description provided for @hwAnswerEmpty.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javob yozing yoki kamida bitta fayl biriktiring'**
+  String get hwAnswerEmpty;
+
+  /// No description provided for @hwFiles.
+  ///
+  /// In uz, this message translates to:
+  /// **'Fayllar ({count}/{max})'**
+  String hwFiles(int count, int max);
+
+  /// No description provided for @hwSendButton.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yuborish'**
+  String get hwSendButton;
+
+  /// No description provided for @hwSent.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javob yuborildi'**
+  String get hwSent;
+
+  /// No description provided for @hwUpdated.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javob yangilandi'**
+  String get hwUpdated;
+
+  /// No description provided for @hwDraftKept.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yozganlaringiz saqlanib qoldi, qayta yuboring.'**
+  String get hwDraftKept;
+
+  /// No description provided for @hwLeaveTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javob saqlanmaydi'**
+  String get hwLeaveTitle;
+
+  /// No description provided for @hwLeaveBody.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yuborilmagan oʻzgarishlar oʻchib ketadi.'**
+  String get hwLeaveBody;
+
+  /// No description provided for @hwLeaveConfirm.
+  ///
+  /// In uz, this message translates to:
+  /// **'Chiqish'**
+  String get hwLeaveConfirm;
+
+  /// No description provided for @fileAdd.
+  ///
+  /// In uz, this message translates to:
+  /// **'Fayl qoʻshish'**
+  String get fileAdd;
+
+  /// No description provided for @fileRules.
+  ///
+  /// In uz, this message translates to:
+  /// **'JPG, PNG, HEIC, PDF, DOC, DOCX · har biri 10 MB gacha'**
+  String get fileRules;
+
+  /// No description provided for @fileRemove.
+  ///
+  /// In uz, this message translates to:
+  /// **'Faylni olib tashlash'**
+  String get fileRemove;
+
+  /// No description provided for @fileOpenHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'ochish'**
+  String get fileOpenHint;
+
+  /// No description provided for @fileNoApp.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu faylni ochadigan ilova topilmadi'**
+  String get fileNoApp;
+
+  /// No description provided for @fileOpenFailed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Faylni ochib boʻlmadi'**
+  String get fileOpenFailed;
+
+  /// No description provided for @filePickFailed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Fayl tanlab boʻlmadi. Qayta urinib koʻring.'**
+  String get filePickFailed;
+
+  /// No description provided for @fileBadType.
+  ///
+  /// In uz, this message translates to:
+  /// **'«{name}» turi qoʻllab-quvvatlanmaydi'**
+  String fileBadType(String name);
+
+  /// No description provided for @fileTooBig.
+  ///
+  /// In uz, this message translates to:
+  /// **'«{name}» 10 MB dan katta'**
+  String fileTooBig(String name);
+
+  /// No description provided for @fileTooMany.
+  ///
+  /// In uz, this message translates to:
+  /// **'Koʻpi bilan {max} ta fayl biriktirish mumkin'**
+  String fileTooMany(int max);
+
+  /// No description provided for @fileUploading.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yuklanmoqda… {percent}%'**
+  String fileUploading(int percent);
+
+  /// No description provided for @fileUploadFailed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yuklanmadi — qayta yuborishda yana urinadi'**
+  String get fileUploadFailed;
+
+  /// No description provided for @fileNotUploaded.
+  ///
+  /// In uz, this message translates to:
+  /// **'yuborishda yuklanadi'**
+  String get fileNotUploaded;
+
+  /// No description provided for @profileRecords.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻqish'**
+  String get profileRecords;
+
+  /// No description provided for @profileGroups.
+  ///
+  /// In uz, this message translates to:
+  /// **'Guruhlarim'**
+  String get profileGroups;
+
+  /// No description provided for @profileAttendance.
+  ///
+  /// In uz, this message translates to:
+  /// **'Davomat tarixi'**
+  String get profileAttendance;
+
+  /// No description provided for @profileGrades.
+  ///
+  /// In uz, this message translates to:
+  /// **'Baholar'**
+  String get profileGrades;
+
+  /// No description provided for @profilePayments.
+  ///
+  /// In uz, this message translates to:
+  /// **'Toʻlovlar'**
+  String get profilePayments;
+
+  /// No description provided for @profilePhone.
+  ///
+  /// In uz, this message translates to:
+  /// **'Telefon'**
+  String get profilePhone;
+
+  /// No description provided for @profileStudentCode.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻquvchi kodi'**
+  String get profileStudentCode;
+
+  /// No description provided for @profileBranch.
+  ///
+  /// In uz, this message translates to:
+  /// **'Filial'**
+  String get profileBranch;
+
+  /// No description provided for @groupsEmpty.
+  ///
+  /// In uz, this message translates to:
+  /// **'Siz hali hech qaysi guruhda emassiz'**
+  String get groupsEmpty;
+
+  /// No description provided for @memberActive.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻqimoqda'**
+  String get memberActive;
+
+  /// No description provided for @memberCompleted.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tugatgan'**
+  String get memberCompleted;
+
+  /// No description provided for @memberSuspended.
+  ///
+  /// In uz, this message translates to:
+  /// **'Toʻxtatilgan'**
+  String get memberSuspended;
+
+  /// No description provided for @memberTransferred.
+  ///
+  /// In uz, this message translates to:
+  /// **'Koʻchirilgan'**
+  String get memberTransferred;
+
+  /// No description provided for @memberDropped.
+  ///
+  /// In uz, this message translates to:
+  /// **'Chiqib ketgan'**
+  String get memberDropped;
+
+  /// No description provided for @attPresent.
+  ///
+  /// In uz, this message translates to:
+  /// **'Keldi'**
+  String get attPresent;
+
+  /// No description provided for @attAbsent.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kelmadi'**
+  String get attAbsent;
+
+  /// No description provided for @attLate.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kechikdi'**
+  String get attLate;
+
+  /// No description provided for @attExcused.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sababli'**
+  String get attExcused;
+
+  /// No description provided for @attEarlyLeave.
+  ///
+  /// In uz, this message translates to:
+  /// **'Erta ketdi'**
+  String get attEarlyLeave;
+
+  /// No description provided for @attSick.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kasal'**
+  String get attSick;
+
+  /// No description provided for @attendanceEmpty.
+  ///
+  /// In uz, this message translates to:
+  /// **'Davomat hali belgilanmagan'**
+  String get attendanceEmpty;
+
+  /// No description provided for @attendanceRate.
+  ///
+  /// In uz, this message translates to:
+  /// **'Umumiy davomat: {percent}%'**
+  String attendanceRate(int percent);
+
+  /// No description provided for @gradesEmpty.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hali baholar yoʻq'**
+  String get gradesEmpty;
+
+  /// No description provided for @gradeFinal.
+  ///
+  /// In uz, this message translates to:
+  /// **'Umumiy'**
+  String get gradeFinal;
+
+  /// No description provided for @gradeHomework.
+  ///
+  /// In uz, this message translates to:
+  /// **'Vazifalar'**
+  String get gradeHomework;
+
+  /// No description provided for @gradeExams.
+  ///
+  /// In uz, this message translates to:
+  /// **'Imtihonlar'**
+  String get gradeExams;
+
+  /// No description provided for @trendUp.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻsmoqda'**
+  String get trendUp;
+
+  /// No description provided for @trendDown.
+  ///
+  /// In uz, this message translates to:
+  /// **'Pasaymoqda'**
+  String get trendDown;
+
+  /// No description provided for @trendStable.
+  ///
+  /// In uz, this message translates to:
+  /// **'Barqaror'**
+  String get trendStable;
+
+  /// No description provided for @paymentsEmpty.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hali hisob-faktura yoʻq'**
+  String get paymentsEmpty;
+
+  /// No description provided for @paymentsDebt.
+  ///
+  /// In uz, this message translates to:
+  /// **'Toʻlanmagan qoldiq'**
+  String get paymentsDebt;
+
+  /// No description provided for @paymentsAllPaid.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qarzdorlik yoʻq'**
+  String get paymentsAllPaid;
+
+  /// No description provided for @paymentsWebHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Toʻlov oʻquv markazida yoki mentorio.uz saytida qilinadi.'**
+  String get paymentsWebHint;
+
+  /// No description provided for @invPending.
+  ///
+  /// In uz, this message translates to:
+  /// **'Toʻlanmagan'**
+  String get invPending;
+
+  /// No description provided for @invPartial.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qisman toʻlangan'**
+  String get invPartial;
+
+  /// No description provided for @invPaid.
+  ///
+  /// In uz, this message translates to:
+  /// **'Toʻlangan'**
+  String get invPaid;
+
+  /// No description provided for @invOverdue.
+  ///
+  /// In uz, this message translates to:
+  /// **'Muddati oʻtgan'**
+  String get invOverdue;
+
+  /// No description provided for @invCancelled.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bekor qilingan'**
+  String get invCancelled;
+
+  /// No description provided for @invRefunded.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qaytarilgan'**
+  String get invRefunded;
+
+  /// No description provided for @invDraft.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qoralama'**
+  String get invDraft;
+
+  /// No description provided for @invPeriod.
+  ///
+  /// In uz, this message translates to:
+  /// **'{month}.{year} uchun'**
+  String invPeriod(String month, String year);
+
+  /// No description provided for @invDue.
+  ///
+  /// In uz, this message translates to:
+  /// **'Muddat: {date}'**
+  String invDue(String date);
+
+  /// No description provided for @invTotal.
+  ///
+  /// In uz, this message translates to:
+  /// **'Summa'**
+  String get invTotal;
+
+  /// No description provided for @invPaidAmount.
+  ///
+  /// In uz, this message translates to:
+  /// **'Toʻlandi'**
+  String get invPaidAmount;
+
+  /// No description provided for @invBalance.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qoldiq'**
+  String get invBalance;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

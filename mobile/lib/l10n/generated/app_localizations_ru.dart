@@ -263,4 +263,411 @@ class AppLocalizationsRu extends AppLocalizations {
   String currencySum(String amount) {
     return '$amount сум';
   }
+
+  @override
+  String get loading => 'Загрузка';
+
+  @override
+  String get today => 'Сегодня';
+
+  @override
+  String get tomorrow => 'Завтра';
+
+  @override
+  String get seeAll => 'Все';
+
+  @override
+  String get previousWeek => 'Предыдущая неделя';
+
+  @override
+  String get nextWeek => 'Следующая неделя';
+
+  @override
+  String get hasLessons => 'есть занятия';
+
+  @override
+  String get weekdayShortMon => 'Пн';
+
+  @override
+  String get weekdayShortTue => 'Вт';
+
+  @override
+  String get weekdayShortWed => 'Ср';
+
+  @override
+  String get weekdayShortThu => 'Чт';
+
+  @override
+  String get weekdayShortFri => 'Пт';
+
+  @override
+  String get weekdayShortSat => 'Сб';
+
+  @override
+  String get weekdayShortSun => 'Вс';
+
+  @override
+  String get weekdayMon => 'Понедельник';
+
+  @override
+  String get weekdayTue => 'Вторник';
+
+  @override
+  String get weekdayWed => 'Среда';
+
+  @override
+  String get weekdayThu => 'Четверг';
+
+  @override
+  String get weekdayFri => 'Пятница';
+
+  @override
+  String get weekdaySat => 'Суббота';
+
+  @override
+  String get weekdaySun => 'Воскресенье';
+
+  @override
+  String lessonRoom(String room) {
+    return 'Каб.: $room';
+  }
+
+  @override
+  String get lessonCancelled => 'Отменено';
+
+  @override
+  String get noLessonsDay => 'В этот день занятий нет';
+
+  @override
+  String get homeNextLesson => 'Следующее занятие';
+
+  @override
+  String get homeNoUpcoming => 'В ближайшие две недели занятий нет';
+
+  @override
+  String get homeProgress => 'Показатели';
+
+  @override
+  String get homeAttendance => 'Посещаемость';
+
+  @override
+  String get homeOpenHomework => 'Невыполненные задания';
+
+  @override
+  String get homeDueSoon => 'Скоро сдавать';
+
+  @override
+  String get homeNothingDue => 'На ближайшую неделю заданий нет';
+
+  @override
+  String get hwTabNew => 'Новые';
+
+  @override
+  String get hwTabSubmitted => 'Сданы';
+
+  @override
+  String get hwTabGraded => 'Оценены';
+
+  @override
+  String get hwNew => 'Новое';
+
+  @override
+  String get hwSubmitted => 'На проверке';
+
+  @override
+  String get hwGraded => 'Оценено';
+
+  @override
+  String get hwOverdue => 'Просрочено';
+
+  @override
+  String get hwLate => 'Сдано с опозданием';
+
+  @override
+  String get hwClosed => 'Закрыто';
+
+  @override
+  String hwDue(String date) {
+    return 'Срок: $date';
+  }
+
+  @override
+  String hwMaxScore(int score) {
+    return 'Максимальный балл: $score';
+  }
+
+  @override
+  String hwScoreOf(int score, int max) {
+    return '$score баллов из $max';
+  }
+
+  @override
+  String get hwEmptyNew => 'Новых заданий нет';
+
+  @override
+  String get hwEmptySubmitted => 'Нет заданий на проверке';
+
+  @override
+  String get hwEmptyGraded => 'Оценённых заданий пока нет';
+
+  @override
+  String get hwDetailTitle => 'Задание';
+
+  @override
+  String get hwNotFound => 'Задание не найдено. Возможно, оно удалено или не относится к вашей группе.';
+
+  @override
+  String get hwTeacherFiles => 'Файлы преподавателя';
+
+  @override
+  String get hwYourAnswer => 'Ваш ответ';
+
+  @override
+  String hwSubmittedAt(String time) {
+    return 'Отправлено: $time';
+  }
+
+  @override
+  String get hwGrade => 'Оценка';
+
+  @override
+  String get hwFeedback => 'Комментарий преподавателя';
+
+  @override
+  String get hwSubmitAction => 'Отправить ответ';
+
+  @override
+  String get hwEditAction => 'Изменить ответ';
+
+  @override
+  String get hwClosedNoSubmit => 'Задание закрыто, ответы больше не принимаются.';
+
+  @override
+  String get hwOfflineSubmit => 'Чтобы отправить ответ, подключитесь к интернету.';
+
+  @override
+  String get hwCannotEdit => 'Ответ на это задание нельзя отправить или изменить.';
+
+  @override
+  String get hwAnswerLabel => 'Текст ответа';
+
+  @override
+  String get hwAnswerHint => 'Напишите ответ или прикрепите файл';
+
+  @override
+  String get hwAnswerEmpty => 'Напишите ответ или прикрепите хотя бы один файл';
+
+  @override
+  String hwFiles(int count, int max) {
+    return 'Файлы ($count/$max)';
+  }
+
+  @override
+  String get hwSendButton => 'Отправить';
+
+  @override
+  String get hwSent => 'Ответ отправлен';
+
+  @override
+  String get hwUpdated => 'Ответ обновлён';
+
+  @override
+  String get hwDraftKept => 'Введённое сохранено — отправьте ещё раз.';
+
+  @override
+  String get hwLeaveTitle => 'Ответ не сохранится';
+
+  @override
+  String get hwLeaveBody => 'Неотправленные изменения будут потеряны.';
+
+  @override
+  String get hwLeaveConfirm => 'Выйти';
+
+  @override
+  String get fileAdd => 'Добавить файл';
+
+  @override
+  String get fileRules => 'JPG, PNG, HEIC, PDF, DOC, DOCX · до 10 МБ каждый';
+
+  @override
+  String get fileRemove => 'Убрать файл';
+
+  @override
+  String get fileOpenHint => 'открыть';
+
+  @override
+  String get fileNoApp => 'Нет приложения, чтобы открыть этот файл';
+
+  @override
+  String get fileOpenFailed => 'Не удалось открыть файл';
+
+  @override
+  String get filePickFailed => 'Не удалось выбрать файл. Попробуйте ещё раз.';
+
+  @override
+  String fileBadType(String name) {
+    return 'Тип файла «$name» не поддерживается';
+  }
+
+  @override
+  String fileTooBig(String name) {
+    return '«$name» больше 10 МБ';
+  }
+
+  @override
+  String fileTooMany(int max) {
+    return 'Можно прикрепить не больше $max файлов';
+  }
+
+  @override
+  String fileUploading(int percent) {
+    return 'Загрузка… $percent%';
+  }
+
+  @override
+  String get fileUploadFailed => 'Не загружен — повторим при следующей отправке';
+
+  @override
+  String get fileNotUploaded => 'загрузится при отправке';
+
+  @override
+  String get profileRecords => 'Учёба';
+
+  @override
+  String get profileGroups => 'Мои группы';
+
+  @override
+  String get profileAttendance => 'История посещаемости';
+
+  @override
+  String get profileGrades => 'Оценки';
+
+  @override
+  String get profilePayments => 'Оплаты';
+
+  @override
+  String get profilePhone => 'Телефон';
+
+  @override
+  String get profileStudentCode => 'Код ученика';
+
+  @override
+  String get profileBranch => 'Филиал';
+
+  @override
+  String get groupsEmpty => 'Вы пока не состоите ни в одной группе';
+
+  @override
+  String get memberActive => 'Учится';
+
+  @override
+  String get memberCompleted => 'Окончил(а)';
+
+  @override
+  String get memberSuspended => 'Приостановлено';
+
+  @override
+  String get memberTransferred => 'Переведён(а)';
+
+  @override
+  String get memberDropped => 'Выбыл(а)';
+
+  @override
+  String get attPresent => 'Присутствовал';
+
+  @override
+  String get attAbsent => 'Отсутствовал';
+
+  @override
+  String get attLate => 'Опоздал';
+
+  @override
+  String get attExcused => 'Уважительная причина';
+
+  @override
+  String get attEarlyLeave => 'Ушёл раньше';
+
+  @override
+  String get attSick => 'Болел';
+
+  @override
+  String get attendanceEmpty => 'Посещаемость пока не отмечалась';
+
+  @override
+  String attendanceRate(int percent) {
+    return 'Общая посещаемость: $percent%';
+  }
+
+  @override
+  String get gradesEmpty => 'Оценок пока нет';
+
+  @override
+  String get gradeFinal => 'Итог';
+
+  @override
+  String get gradeHomework => 'Задания';
+
+  @override
+  String get gradeExams => 'Экзамены';
+
+  @override
+  String get trendUp => 'Растёт';
+
+  @override
+  String get trendDown => 'Снижается';
+
+  @override
+  String get trendStable => 'Стабильно';
+
+  @override
+  String get paymentsEmpty => 'Счетов пока нет';
+
+  @override
+  String get paymentsDebt => 'К оплате';
+
+  @override
+  String get paymentsAllPaid => 'Задолженности нет';
+
+  @override
+  String get paymentsWebHint => 'Оплата — в учебном центре или на сайте mentorio.uz.';
+
+  @override
+  String get invPending => 'Не оплачен';
+
+  @override
+  String get invPartial => 'Оплачен частично';
+
+  @override
+  String get invPaid => 'Оплачен';
+
+  @override
+  String get invOverdue => 'Просрочен';
+
+  @override
+  String get invCancelled => 'Отменён';
+
+  @override
+  String get invRefunded => 'Возвращён';
+
+  @override
+  String get invDraft => 'Черновик';
+
+  @override
+  String invPeriod(String month, String year) {
+    return 'за $month.$year';
+  }
+
+  @override
+  String invDue(String date) {
+    return 'Срок: $date';
+  }
+
+  @override
+  String get invTotal => 'Сумма';
+
+  @override
+  String get invPaidAmount => 'Оплачено';
+
+  @override
+  String get invBalance => 'Остаток';
 }

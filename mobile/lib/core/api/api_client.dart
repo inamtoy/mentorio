@@ -56,6 +56,26 @@ class ApiClient {
 
   Future<dynamic> patch(String path, {Object? body}) => _send(() => dio.patch<dynamic>(path, data: body));
 
+  /// Multipart upload; [onProgress] gets (sent, total) bytes.
+  Future<dynamic> upload(String path, FormData form, {ProgressCallback? onProgress, CancelToken? cancel}) => _send(
+    () => dio.post<dynamic>(
+      path,
+      data: form,
+      onSendProgress: onProgress,
+      cancelToken: cancel,
+      options: Options(sendTimeout: const Duration(minutes: 3)),
+    ),
+  );
+
+  /// Streams a file to [savePath] (authenticated, like every other call).
+  Future<void> download(String path, String savePath, {ProgressCallback? onProgress}) async {
+    try {
+      await dio.download(path, savePath, onReceiveProgress: onProgress);
+    } on DioException catch (e) {
+      throw ApiException.fromDio(e);
+    }
+  }
+
   /// Follows the backend's page-number pagination until the last page or
   /// [maxPages], whichever comes first.
   Future<List<Map<String, dynamic>>> getAll(
@@ -149,6 +169,8 @@ class _AuthInterceptor extends Interceptor {
     }
     request.extra[_kRetried] = true;
     request.headers['Authorization'] = 'Bearer ${fresh.access}';
+    // A FormData body can be sent only once; the retry needs a fresh copy.
+    if (request.data is FormData) request.data = (request.data as FormData).clone();
     try {
       handler.resolve(await _client.dio.fetch<dynamic>(request));
     } on DioException catch (e) {

@@ -189,9 +189,6 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
-  String get sectionInProgress => 'Bu boʻlim keyingi bosqichda qoʻshiladi.';
-
-  @override
   String get settingsTitle => 'Sozlamalar';
 
   @override
@@ -670,4 +667,236 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get invBalance => 'Qoldiq';
+
+  @override
+  String get fieldGroup => 'Guruh';
+
+  @override
+  String get fieldTitle => 'Sarlavha';
+
+  @override
+  String get fieldDescription => 'Topshiriq matni';
+
+  @override
+  String get fieldDueDate => 'Topshirish muddati';
+
+  @override
+  String get fieldMaxScore => 'Maksimal ball';
+
+  @override
+  String get fieldRequired => 'Toʻldirilishi shart';
+
+  @override
+  String fieldMaxScoreError(int max) {
+    return '1 dan $max gacha butun son';
+  }
+
+  @override
+  String get gradeTitle => 'Baholash';
+
+  @override
+  String gradeScoreLabel(int max) {
+    return 'Ball (0–$max)';
+  }
+
+  @override
+  String gradeScoreError(int max) {
+    return '0 dan $max gacha butun son kiriting';
+  }
+
+  @override
+  String get gradeFeedbackLabel => 'Izoh (ixtiyoriy)';
+
+  @override
+  String get gradeSave => 'Bahoni saqlash';
+
+  @override
+  String get gradeSaved => 'Baho saqlandi';
+
+  @override
+  String get gradeNoText => 'Matnli javob yoʻq — faqat fayllar';
+
+  @override
+  String get gradeLeaveTitle => 'Baho saqlanmaydi';
+
+  @override
+  String get groupActive => 'Faol';
+
+  @override
+  String get groupForming => 'Yigʻilmoqda';
+
+  @override
+  String get groupCompleted => 'Tugagan';
+
+  @override
+  String get groupCancelled => 'Bekor qilingan';
+
+  @override
+  String get groupArchived => 'Arxivda';
+
+  @override
+  String get groupNoTimetable => 'Jadval belgilanmagan';
+
+  @override
+  String get groupRoster => 'Oʻquvchilar';
+
+  @override
+  String groupStudents(int count) {
+    return '$count oʻquvchi';
+  }
+
+  @override
+  String get groupsEmptyTeacher => 'Sizga hali guruh biriktirilmagan';
+
+  @override
+  String get profileWork => 'Ish';
+
+  @override
+  String get profileMyWeek => 'Haftalik jadval';
+
+  @override
+  String get profileSalary => 'Maosh';
+
+  @override
+  String get rcTitle => 'Davomat';
+
+  @override
+  String get rcHint => 'Kelmaganni belgilash uchun ismini bosing. Kechikkan va boshqa holatlar — oʻngdagi belgida.';
+
+  @override
+  String get rcPickStatus => 'Holatni tanlash';
+
+  @override
+  String get rcTapAbsent => 'Bosing — Kelmadi';
+
+  @override
+  String get rcTapPresent => 'Bosing — Keldi';
+
+  @override
+  String rcSaveCount(int count) {
+    return 'Saqlash · $count oʻquvchi';
+  }
+
+  @override
+  String get rcSaved => 'Davomat saqlandi';
+
+  @override
+  String get rcAlreadySaved => 'Bugungi davomat saqlangan. Oʻzgartirsangiz, qayta saqlang.';
+
+  @override
+  String get rcDraftKept => 'Belgilar telefonda saqlanib qoldi — qayta saqlang.';
+
+  @override
+  String get rcEmptyRoster => 'Guruhda faol oʻquvchi yoʻq';
+
+  @override
+  String get salaryCurrent => 'Joriy shart';
+
+  @override
+  String get salaryHistory => 'Oldingi shartlar';
+
+  @override
+  String get salaryEmpty => 'Maosh shartlari hali kiritilmagan';
+
+  @override
+  String salarySince(String date) {
+    return '$date dan beri';
+  }
+
+  @override
+  String get salaryFixed => 'Belgilangan oylik';
+
+  @override
+  String get salaryHourly => 'Soatbay';
+
+  @override
+  String get salaryPerLesson => 'Har bir dars uchun';
+
+  @override
+  String get salaryPerStudent => 'Har bir oʻquvchi uchun';
+
+  @override
+  String get salaryPercentage => 'Foizli';
+
+  @override
+  String get salaryViewOnly => 'Maosh shartlarini oʻquv markazi administratori oʻzgartiradi.';
+
+  @override
+  String get thTodayLessons => 'Bugungi darslar';
+
+  @override
+  String get thMyWeek => 'Hafta';
+
+  @override
+  String get thNoLessonsToday => 'Bugun dars yoʻq';
+
+  @override
+  String get thStatUnmarked => 'Davomatsiz dars';
+
+  @override
+  String get thStatUngraded => 'Tekshirilmagan ish';
+
+  @override
+  String get thAttendanceDone => 'Davomat qilingan';
+
+  @override
+  String get thAttendanceTodo => 'Davomat qilinmagan';
+
+  @override
+  String get thTakeAttendance => 'Davomat qilish';
+
+  @override
+  String get thEditAttendance => 'Oʻzgartirish';
+
+  @override
+  String get thwNew => 'Yangi vazifa';
+
+  @override
+  String get thwFilterToGrade => 'Tekshirish kerak';
+
+  @override
+  String get thwFilterAll => 'Hammasi';
+
+  @override
+  String get thwEmpty => 'Hali vazifa bermagansiz';
+
+  @override
+  String get thwNothingToGrade => 'Tekshiriladigan ish yoʻq';
+
+  @override
+  String thwToGrade(int count) {
+    return '$count ta tekshirilmagan';
+  }
+
+  @override
+  String get thwAllGraded => 'Hammasi tekshirilgan';
+
+  @override
+  String thwHandedIn(int count) {
+    return '$count ta javob';
+  }
+
+  @override
+  String get thwSubmissions => 'Javoblar';
+
+  @override
+  String get thwNotHandedIn => 'Topshirmagan';
+
+  @override
+  String get thwNeedsGrade => 'Tekshirish';
+
+  @override
+  String get thwNoRunningGroups => 'Vazifa berish uchun faol guruh yoʻq';
+
+  @override
+  String get thwCreateButton => 'Vazifani berish';
+
+  @override
+  String get thwCreated => 'Vazifa berildi';
+
+  @override
+  String get thwLeaveTitle => 'Vazifa saqlanmaydi';
+
+  @override
+  String get everyDay => 'Har kuni';
 }

@@ -65,6 +65,26 @@ class ProfileScreen extends ConsumerWidget {
                   ),
                 ),
               ],
+              if (user?.role == AppRole.teacher) ...[
+                const SizedBox(height: Space.xl),
+                _SectionTitle(l.profileWork),
+                Card(
+                  child: Column(
+                    children: [
+                      _NavRow(
+                        icon: Icons.calendar_month_outlined,
+                        label: l.profileMyWeek,
+                        onTap: () => context.push('/teacher/profile/schedule'),
+                      ),
+                      _NavRow(
+                        icon: Icons.account_balance_wallet_outlined,
+                        label: l.profileSalary,
+                        onTap: () => context.push('/teacher/profile/salary'),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
               const SizedBox(height: Space.xl),
               _SectionTitle(l.settingsTitle),
               _SettingTile(

@@ -72,7 +72,6 @@
       }
     }
   },
-  "sectionInProgress": "Bu boʻlim keyingi bosqichda qoʻshiladi.",
   "settingsTitle": "Sozlamalar",
   "language": "Til",
   "languageUz": "Oʻzbekcha",
@@ -336,5 +335,133 @@
   },
   "invTotal": "Summa",
   "invPaidAmount": "Toʻlandi",
-  "invBalance": "Qoldiq"
+  "invBalance": "Qoldiq",
+  "fieldGroup": "Guruh",
+  "fieldTitle": "Sarlavha",
+  "fieldDescription": "Topshiriq matni",
+  "fieldDueDate": "Topshirish muddati",
+  "fieldMaxScore": "Maksimal ball",
+  "fieldRequired": "Toʻldirilishi shart",
+  "fieldMaxScoreError": "1 dan {max} gacha butun son",
+  "@fieldMaxScoreError": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "gradeTitle": "Baholash",
+  "gradeScoreLabel": "Ball (0–{max})",
+  "@gradeScoreLabel": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "gradeScoreError": "0 dan {max} gacha butun son kiriting",
+  "@gradeScoreError": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "gradeFeedbackLabel": "Izoh (ixtiyoriy)",
+  "gradeSave": "Bahoni saqlash",
+  "gradeSaved": "Baho saqlandi",
+  "gradeNoText": "Matnli javob yoʻq — faqat fayllar",
+  "gradeLeaveTitle": "Baho saqlanmaydi",
+  "groupActive": "Faol",
+  "groupForming": "Yigʻilmoqda",
+  "groupCompleted": "Tugagan",
+  "groupCancelled": "Bekor qilingan",
+  "groupArchived": "Arxivda",
+  "groupNoTimetable": "Jadval belgilanmagan",
+  "groupRoster": "Oʻquvchilar",
+  "groupStudents": "{count} oʻquvchi",
+  "@groupStudents": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupsEmptyTeacher": "Sizga hali guruh biriktirilmagan",
+  "profileWork": "Ish",
+  "profileMyWeek": "Haftalik jadval",
+  "profileSalary": "Maosh",
+  "rcTitle": "Davomat",
+  "rcHint": "Kelmaganni belgilash uchun ismini bosing. Kechikkan va boshqa holatlar — oʻngdagi belgida.",
+  "rcPickStatus": "Holatni tanlash",
+  "rcTapAbsent": "Bosing — Kelmadi",
+  "rcTapPresent": "Bosing — Keldi",
+  "rcSaveCount": "Saqlash · {count} oʻquvchi",
+  "@rcSaveCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rcSaved": "Davomat saqlandi",
+  "rcAlreadySaved": "Bugungi davomat saqlangan. Oʻzgartirsangiz, qayta saqlang.",
+  "rcDraftKept": "Belgilar telefonda saqlanib qoldi — qayta saqlang.",
+  "rcEmptyRoster": "Guruhda faol oʻquvchi yoʻq",
+  "salaryCurrent": "Joriy shart",
+  "salaryHistory": "Oldingi shartlar",
+  "salaryEmpty": "Maosh shartlari hali kiritilmagan",
+  "salarySince": "{date} dan beri",
+  "@salarySince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "salaryFixed": "Belgilangan oylik",
+  "salaryHourly": "Soatbay",
+  "salaryPerLesson": "Har bir dars uchun",
+  "salaryPerStudent": "Har bir oʻquvchi uchun",
+  "salaryPercentage": "Foizli",
+  "salaryViewOnly": "Maosh shartlarini oʻquv markazi administratori oʻzgartiradi.",
+  "thTodayLessons": "Bugungi darslar",
+  "thMyWeek": "Hafta",
+  "thNoLessonsToday": "Bugun dars yoʻq",
+  "thStatUnmarked": "Davomatsiz dars",
+  "thStatUngraded": "Tekshirilmagan ish",
+  "thAttendanceDone": "Davomat qilingan",
+  "thAttendanceTodo": "Davomat qilinmagan",
+  "thTakeAttendance": "Davomat qilish",
+  "thEditAttendance": "Oʻzgartirish",
+  "thwNew": "Yangi vazifa",
+  "thwFilterToGrade": "Tekshirish kerak",
+  "thwFilterAll": "Hammasi",
+  "thwEmpty": "Hali vazifa bermagansiz",
+  "thwNothingToGrade": "Tekshiriladigan ish yoʻq",
+  "thwToGrade": "{count} ta tekshirilmagan",
+  "@thwToGrade": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "thwAllGraded": "Hammasi tekshirilgan",
+  "thwHandedIn": "{count} ta javob",
+  "@thwHandedIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "thwSubmissions": "Javoblar",
+  "thwNotHandedIn": "Topshirmagan",
+  "thwNeedsGrade": "Tekshirish",
+  "thwNoRunningGroups": "Vazifa berish uchun faol guruh yoʻq",
+  "thwCreateButton": "Vazifani berish",
+  "thwCreated": "Vazifa berildi",
+  "thwLeaveTitle": "Vazifa saqlanmaydi",
+  "everyDay": "Har kuni"
 }

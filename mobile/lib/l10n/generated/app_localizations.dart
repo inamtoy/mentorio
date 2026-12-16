@@ -437,12 +437,6 @@ abstract class AppLocalizations {
   /// **'Salom, {name}!'**
   String greeting(String name);
 
-  /// No description provided for @sectionInProgress.
-  ///
-  /// In uz, this message translates to:
-  /// **'Bu boʻlim keyingi bosqichda qoʻshiladi.'**
-  String get sectionInProgress;
-
   /// No description provided for @settingsTitle.
   ///
   /// In uz, this message translates to:
@@ -1342,6 +1336,438 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Qoldiq'**
   String get invBalance;
+
+  /// No description provided for @fieldGroup.
+  ///
+  /// In uz, this message translates to:
+  /// **'Guruh'**
+  String get fieldGroup;
+
+  /// No description provided for @fieldTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sarlavha'**
+  String get fieldTitle;
+
+  /// No description provided for @fieldDescription.
+  ///
+  /// In uz, this message translates to:
+  /// **'Topshiriq matni'**
+  String get fieldDescription;
+
+  /// No description provided for @fieldDueDate.
+  ///
+  /// In uz, this message translates to:
+  /// **'Topshirish muddati'**
+  String get fieldDueDate;
+
+  /// No description provided for @fieldMaxScore.
+  ///
+  /// In uz, this message translates to:
+  /// **'Maksimal ball'**
+  String get fieldMaxScore;
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In uz, this message translates to:
+  /// **'Toʻldirilishi shart'**
+  String get fieldRequired;
+
+  /// No description provided for @fieldMaxScoreError.
+  ///
+  /// In uz, this message translates to:
+  /// **'1 dan {max} gacha butun son'**
+  String fieldMaxScoreError(int max);
+
+  /// No description provided for @gradeTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Baholash'**
+  String get gradeTitle;
+
+  /// No description provided for @gradeScoreLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ball (0–{max})'**
+  String gradeScoreLabel(int max);
+
+  /// No description provided for @gradeScoreError.
+  ///
+  /// In uz, this message translates to:
+  /// **'0 dan {max} gacha butun son kiriting'**
+  String gradeScoreError(int max);
+
+  /// No description provided for @gradeFeedbackLabel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Izoh (ixtiyoriy)'**
+  String get gradeFeedbackLabel;
+
+  /// No description provided for @gradeSave.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bahoni saqlash'**
+  String get gradeSave;
+
+  /// No description provided for @gradeSaved.
+  ///
+  /// In uz, this message translates to:
+  /// **'Baho saqlandi'**
+  String get gradeSaved;
+
+  /// No description provided for @gradeNoText.
+  ///
+  /// In uz, this message translates to:
+  /// **'Matnli javob yoʻq — faqat fayllar'**
+  String get gradeNoText;
+
+  /// No description provided for @gradeLeaveTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Baho saqlanmaydi'**
+  String get gradeLeaveTitle;
+
+  /// No description provided for @groupActive.
+  ///
+  /// In uz, this message translates to:
+  /// **'Faol'**
+  String get groupActive;
+
+  /// No description provided for @groupForming.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yigʻilmoqda'**
+  String get groupForming;
+
+  /// No description provided for @groupCompleted.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tugagan'**
+  String get groupCompleted;
+
+  /// No description provided for @groupCancelled.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bekor qilingan'**
+  String get groupCancelled;
+
+  /// No description provided for @groupArchived.
+  ///
+  /// In uz, this message translates to:
+  /// **'Arxivda'**
+  String get groupArchived;
+
+  /// No description provided for @groupNoTimetable.
+  ///
+  /// In uz, this message translates to:
+  /// **'Jadval belgilanmagan'**
+  String get groupNoTimetable;
+
+  /// No description provided for @groupRoster.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻquvchilar'**
+  String get groupRoster;
+
+  /// No description provided for @groupStudents.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} oʻquvchi'**
+  String groupStudents(int count);
+
+  /// No description provided for @groupsEmptyTeacher.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sizga hali guruh biriktirilmagan'**
+  String get groupsEmptyTeacher;
+
+  /// No description provided for @profileWork.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ish'**
+  String get profileWork;
+
+  /// No description provided for @profileMyWeek.
+  ///
+  /// In uz, this message translates to:
+  /// **'Haftalik jadval'**
+  String get profileMyWeek;
+
+  /// No description provided for @profileSalary.
+  ///
+  /// In uz, this message translates to:
+  /// **'Maosh'**
+  String get profileSalary;
+
+  /// No description provided for @rcTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Davomat'**
+  String get rcTitle;
+
+  /// No description provided for @rcHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kelmaganni belgilash uchun ismini bosing. Kechikkan va boshqa holatlar — oʻngdagi belgida.'**
+  String get rcHint;
+
+  /// No description provided for @rcPickStatus.
+  ///
+  /// In uz, this message translates to:
+  /// **'Holatni tanlash'**
+  String get rcPickStatus;
+
+  /// No description provided for @rcTapAbsent.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bosing — Kelmadi'**
+  String get rcTapAbsent;
+
+  /// No description provided for @rcTapPresent.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bosing — Keldi'**
+  String get rcTapPresent;
+
+  /// No description provided for @rcSaveCount.
+  ///
+  /// In uz, this message translates to:
+  /// **'Saqlash · {count} oʻquvchi'**
+  String rcSaveCount(int count);
+
+  /// No description provided for @rcSaved.
+  ///
+  /// In uz, this message translates to:
+  /// **'Davomat saqlandi'**
+  String get rcSaved;
+
+  /// No description provided for @rcAlreadySaved.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bugungi davomat saqlangan. Oʻzgartirsangiz, qayta saqlang.'**
+  String get rcAlreadySaved;
+
+  /// No description provided for @rcDraftKept.
+  ///
+  /// In uz, this message translates to:
+  /// **'Belgilar telefonda saqlanib qoldi — qayta saqlang.'**
+  String get rcDraftKept;
+
+  /// No description provided for @rcEmptyRoster.
+  ///
+  /// In uz, this message translates to:
+  /// **'Guruhda faol oʻquvchi yoʻq'**
+  String get rcEmptyRoster;
+
+  /// No description provided for @salaryCurrent.
+  ///
+  /// In uz, this message translates to:
+  /// **'Joriy shart'**
+  String get salaryCurrent;
+
+  /// No description provided for @salaryHistory.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oldingi shartlar'**
+  String get salaryHistory;
+
+  /// No description provided for @salaryEmpty.
+  ///
+  /// In uz, this message translates to:
+  /// **'Maosh shartlari hali kiritilmagan'**
+  String get salaryEmpty;
+
+  /// No description provided for @salarySince.
+  ///
+  /// In uz, this message translates to:
+  /// **'{date} dan beri'**
+  String salarySince(String date);
+
+  /// No description provided for @salaryFixed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Belgilangan oylik'**
+  String get salaryFixed;
+
+  /// No description provided for @salaryHourly.
+  ///
+  /// In uz, this message translates to:
+  /// **'Soatbay'**
+  String get salaryHourly;
+
+  /// No description provided for @salaryPerLesson.
+  ///
+  /// In uz, this message translates to:
+  /// **'Har bir dars uchun'**
+  String get salaryPerLesson;
+
+  /// No description provided for @salaryPerStudent.
+  ///
+  /// In uz, this message translates to:
+  /// **'Har bir oʻquvchi uchun'**
+  String get salaryPerStudent;
+
+  /// No description provided for @salaryPercentage.
+  ///
+  /// In uz, this message translates to:
+  /// **'Foizli'**
+  String get salaryPercentage;
+
+  /// No description provided for @salaryViewOnly.
+  ///
+  /// In uz, this message translates to:
+  /// **'Maosh shartlarini oʻquv markazi administratori oʻzgartiradi.'**
+  String get salaryViewOnly;
+
+  /// No description provided for @thTodayLessons.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bugungi darslar'**
+  String get thTodayLessons;
+
+  /// No description provided for @thMyWeek.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hafta'**
+  String get thMyWeek;
+
+  /// No description provided for @thNoLessonsToday.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bugun dars yoʻq'**
+  String get thNoLessonsToday;
+
+  /// No description provided for @thStatUnmarked.
+  ///
+  /// In uz, this message translates to:
+  /// **'Davomatsiz dars'**
+  String get thStatUnmarked;
+
+  /// No description provided for @thStatUngraded.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tekshirilmagan ish'**
+  String get thStatUngraded;
+
+  /// No description provided for @thAttendanceDone.
+  ///
+  /// In uz, this message translates to:
+  /// **'Davomat qilingan'**
+  String get thAttendanceDone;
+
+  /// No description provided for @thAttendanceTodo.
+  ///
+  /// In uz, this message translates to:
+  /// **'Davomat qilinmagan'**
+  String get thAttendanceTodo;
+
+  /// No description provided for @thTakeAttendance.
+  ///
+  /// In uz, this message translates to:
+  /// **'Davomat qilish'**
+  String get thTakeAttendance;
+
+  /// No description provided for @thEditAttendance.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻzgartirish'**
+  String get thEditAttendance;
+
+  /// No description provided for @thwNew.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi vazifa'**
+  String get thwNew;
+
+  /// No description provided for @thwFilterToGrade.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tekshirish kerak'**
+  String get thwFilterToGrade;
+
+  /// No description provided for @thwFilterAll.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hammasi'**
+  String get thwFilterAll;
+
+  /// No description provided for @thwEmpty.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hali vazifa bermagansiz'**
+  String get thwEmpty;
+
+  /// No description provided for @thwNothingToGrade.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tekshiriladigan ish yoʻq'**
+  String get thwNothingToGrade;
+
+  /// No description provided for @thwToGrade.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} ta tekshirilmagan'**
+  String thwToGrade(int count);
+
+  /// No description provided for @thwAllGraded.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hammasi tekshirilgan'**
+  String get thwAllGraded;
+
+  /// No description provided for @thwHandedIn.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} ta javob'**
+  String thwHandedIn(int count);
+
+  /// No description provided for @thwSubmissions.
+  ///
+  /// In uz, this message translates to:
+  /// **'Javoblar'**
+  String get thwSubmissions;
+
+  /// No description provided for @thwNotHandedIn.
+  ///
+  /// In uz, this message translates to:
+  /// **'Topshirmagan'**
+  String get thwNotHandedIn;
+
+  /// No description provided for @thwNeedsGrade.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tekshirish'**
+  String get thwNeedsGrade;
+
+  /// No description provided for @thwNoRunningGroups.
+  ///
+  /// In uz, this message translates to:
+  /// **'Vazifa berish uchun faol guruh yoʻq'**
+  String get thwNoRunningGroups;
+
+  /// No description provided for @thwCreateButton.
+  ///
+  /// In uz, this message translates to:
+  /// **'Vazifani berish'**
+  String get thwCreateButton;
+
+  /// No description provided for @thwCreated.
+  ///
+  /// In uz, this message translates to:
+  /// **'Vazifa berildi'**
+  String get thwCreated;
+
+  /// No description provided for @thwLeaveTitle.
+  ///
+  /// In uz, this message translates to:
+  /// **'Vazifa saqlanmaydi'**
+  String get thwLeaveTitle;
+
+  /// No description provided for @everyDay.
+  ///
+  /// In uz, this message translates to:
+  /// **'Har kuni'**
+  String get everyDay;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

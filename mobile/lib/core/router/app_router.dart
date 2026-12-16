@@ -12,10 +12,14 @@ import '../../features/homework/presentation/submission_editor_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/schedule/presentation/schedule_screen.dart';
 import '../../features/shell/role_shell.dart';
-import '../../features/shell/stage_placeholder.dart';
 import '../../features/shell/startup_screen.dart';
 import '../../features/student/presentation/student_home_screen.dart';
 import '../../features/student/presentation/student_records_screens.dart';
+import '../../features/teacher/presentation/roll_call_screen.dart';
+import '../../features/teacher/presentation/teacher_groups_screens.dart';
+import '../../features/teacher/presentation/teacher_home_screen.dart';
+import '../../features/teacher/presentation/teacher_homework_screens.dart';
+import '../../features/teacher/presentation/teacher_profile_screens.dart';
 import '../auth/auth_controller.dart';
 import '../auth/session.dart';
 
@@ -74,7 +78,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _, shell) => RoleShell(role: AppRole.student, shell: shell),
         branches: [
           _branch('/student/home', const StudentHomeScreen()),
-          _branch('/student/schedule', const ScheduleScreen()),
+          _branch('/student/schedule', const ScheduleScreen.student()),
           _branch(
             '/student/homework',
             const HomeworkScreen(),
@@ -106,10 +110,61 @@ final routerProvider = Provider<GoRouter>((ref) {
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => RoleShell(role: AppRole.teacher, shell: shell),
         branches: [
-          _branch('/teacher/home', const StagePlaceholder(kind: PlaceholderKind.home)),
-          _branch('/teacher/groups', const StagePlaceholder(kind: PlaceholderKind.groups)),
-          _branch('/teacher/homework', const StagePlaceholder(kind: PlaceholderKind.homework)),
-          _branch('/teacher/profile', const ProfileScreen()),
+          _branch(
+            '/teacher/home',
+            const TeacherHomeScreen(),
+            routes: [
+              GoRoute(
+                path: 'attendance/:groupId',
+                builder: (_, state) => RollCallScreen(groupId: state.pathParameters['groupId']!),
+              ),
+            ],
+          ),
+          _branch(
+            '/teacher/groups',
+            const TeacherGroupsScreen(),
+            routes: [
+              GoRoute(
+                path: ':groupId',
+                builder: (_, state) => TeacherGroupScreen(groupId: state.pathParameters['groupId']!),
+                routes: [
+                  GoRoute(
+                    path: 'attendance',
+                    builder: (_, state) => RollCallScreen(groupId: state.pathParameters['groupId']!),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          _branch(
+            '/teacher/homework',
+            const TeacherHomeworkScreen(),
+            routes: [
+              // Before ':id', so "new" isn't read as an assignment id.
+              GoRoute(path: 'new', builder: (_, _) => const AssignmentCreateScreen()),
+              GoRoute(
+                path: ':id',
+                builder: (_, state) => TeacherAssignmentScreen(assignmentId: state.pathParameters['id']!),
+                routes: [
+                  GoRoute(
+                    path: 'grade/:submissionId',
+                    builder: (_, state) => GradeScreen(
+                      assignmentId: state.pathParameters['id']!,
+                      submissionId: state.pathParameters['submissionId']!,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          _branch(
+            '/teacher/profile',
+            const ProfileScreen(),
+            routes: [
+              GoRoute(path: 'schedule', builder: (_, _) => const TeacherWeekScreen()),
+              GoRoute(path: 'salary', builder: (_, _) => const SalaryScreen()),
+            ],
+          ),
         ],
       ),
     ],

@@ -189,9 +189,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get sectionInProgress => 'Этот раздел появится на следующем этапе.';
-
-  @override
   String get settingsTitle => 'Настройки';
 
   @override
@@ -670,4 +667,257 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get invBalance => 'Остаток';
+
+  @override
+  String get fieldGroup => 'Группа';
+
+  @override
+  String get fieldTitle => 'Название';
+
+  @override
+  String get fieldDescription => 'Текст задания';
+
+  @override
+  String get fieldDueDate => 'Срок сдачи';
+
+  @override
+  String get fieldMaxScore => 'Макс. балл';
+
+  @override
+  String get fieldRequired => 'Обязательное поле';
+
+  @override
+  String fieldMaxScoreError(int max) {
+    return 'Целое число от 1 до $max';
+  }
+
+  @override
+  String get gradeTitle => 'Оценка работы';
+
+  @override
+  String gradeScoreLabel(int max) {
+    return 'Балл (0–$max)';
+  }
+
+  @override
+  String gradeScoreError(int max) {
+    return 'Введите целое число от 0 до $max';
+  }
+
+  @override
+  String get gradeFeedbackLabel => 'Комментарий (необязательно)';
+
+  @override
+  String get gradeSave => 'Сохранить оценку';
+
+  @override
+  String get gradeSaved => 'Оценка сохранена';
+
+  @override
+  String get gradeNoText => 'Текста нет — только файлы';
+
+  @override
+  String get gradeLeaveTitle => 'Оценка не сохранится';
+
+  @override
+  String get groupActive => 'Активна';
+
+  @override
+  String get groupForming => 'Набор';
+
+  @override
+  String get groupCompleted => 'Завершена';
+
+  @override
+  String get groupCancelled => 'Отменена';
+
+  @override
+  String get groupArchived => 'В архиве';
+
+  @override
+  String get groupNoTimetable => 'Расписание не задано';
+
+  @override
+  String get groupRoster => 'Ученики';
+
+  @override
+  String groupStudents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count учеников',
+      few: '$count ученика',
+      one: '$count ученик',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get groupsEmptyTeacher => 'Вам пока не назначены группы';
+
+  @override
+  String get profileWork => 'Работа';
+
+  @override
+  String get profileMyWeek => 'Расписание на неделю';
+
+  @override
+  String get profileSalary => 'Зарплата';
+
+  @override
+  String get rcTitle => 'Посещаемость';
+
+  @override
+  String get rcHint => 'Нажмите на имя, чтобы отметить отсутствие. Опоздание и другие статусы — справа.';
+
+  @override
+  String get rcPickStatus => 'Выбрать статус';
+
+  @override
+  String get rcTapAbsent => 'Нажмите — Отсутствовал';
+
+  @override
+  String get rcTapPresent => 'Нажмите — Присутствовал';
+
+  @override
+  String rcSaveCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Сохранить · $count учеников',
+      few: 'Сохранить · $count ученика',
+      one: 'Сохранить · $count ученик',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rcSaved => 'Посещаемость сохранена';
+
+  @override
+  String get rcAlreadySaved => 'Сегодня уже сохранено. Если что-то измените — сохраните снова.';
+
+  @override
+  String get rcDraftKept => 'Отметки сохранены на телефоне — сохраните ещё раз.';
+
+  @override
+  String get rcEmptyRoster => 'В группе нет активных учеников';
+
+  @override
+  String get salaryCurrent => 'Текущие условия';
+
+  @override
+  String get salaryHistory => 'Прежние условия';
+
+  @override
+  String get salaryEmpty => 'Условия оплаты пока не внесены';
+
+  @override
+  String salarySince(String date) {
+    return 'С $date';
+  }
+
+  @override
+  String get salaryFixed => 'Фиксированный оклад';
+
+  @override
+  String get salaryHourly => 'Почасовая';
+
+  @override
+  String get salaryPerLesson => 'За урок';
+
+  @override
+  String get salaryPerStudent => 'За ученика';
+
+  @override
+  String get salaryPercentage => 'Процент';
+
+  @override
+  String get salaryViewOnly => 'Условия оплаты меняет администратор центра.';
+
+  @override
+  String get thTodayLessons => 'Занятия сегодня';
+
+  @override
+  String get thMyWeek => 'Неделя';
+
+  @override
+  String get thNoLessonsToday => 'Сегодня занятий нет';
+
+  @override
+  String get thStatUnmarked => 'Без отметки';
+
+  @override
+  String get thStatUngraded => 'Не проверено';
+
+  @override
+  String get thAttendanceDone => 'Отмечено';
+
+  @override
+  String get thAttendanceTodo => 'Не отмечено';
+
+  @override
+  String get thTakeAttendance => 'Отметить';
+
+  @override
+  String get thEditAttendance => 'Изменить';
+
+  @override
+  String get thwNew => 'Новое задание';
+
+  @override
+  String get thwFilterToGrade => 'Проверить';
+
+  @override
+  String get thwFilterAll => 'Все';
+
+  @override
+  String get thwEmpty => 'Вы ещё не давали заданий';
+
+  @override
+  String get thwNothingToGrade => 'Нечего проверять';
+
+  @override
+  String thwToGrade(int count) {
+    return '$count не проверено';
+  }
+
+  @override
+  String get thwAllGraded => 'Всё проверено';
+
+  @override
+  String thwHandedIn(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ответов',
+      few: '$count ответа',
+      one: '$count ответ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get thwSubmissions => 'Ответы';
+
+  @override
+  String get thwNotHandedIn => 'Не сдал(а)';
+
+  @override
+  String get thwNeedsGrade => 'Проверить';
+
+  @override
+  String get thwNoRunningGroups => 'Нет активных групп для задания';
+
+  @override
+  String get thwCreateButton => 'Дать задание';
+
+  @override
+  String get thwCreated => 'Задание отправлено';
+
+  @override
+  String get thwLeaveTitle => 'Задание не сохранится';
+
+  @override
+  String get everyDay => 'Ежедневно';
 }

@@ -150,10 +150,32 @@ identifier.
 Organizations and Branches keep their own `email` field — that's org/branch
 contact info, unrelated to how an individual user logs in.
 
+## Mobile app API
+
+The Flutter app (`mobile/`) has no cookie jar, so it uses three endpoints
+next to the web's cookie flow — same lockout, sessions, RBAC and RLS:
+
+- `POST /api/v1/auth/mobile/login/` — tokens in the body, plus the
+  caller's `student_profile_id` / `teacher_profile_id` (there is no `/me`).
+- `POST /api/v1/auth/mobile/refresh/` with `{"refresh": "..."}` — single-use
+  rotation, same Session row.
+- `POST /api/v1/auth/logout/` with `Authorization: Bearer` and
+  `{"refresh": "..."}` — ends the session and revokes that refresh token.
+
+Attendance for one group and day is saved in one transaction by
+`POST /api/v1/attendance/bulk/` (`{"group", "date", "records": [{"student_profile", "status", "notes"?}]}`);
+`GET /api/v1/attendance/statuses/` lists the allowed status values.
+
+nginx keys signed-in rate limits on the Bearer token's signature as well as
+the refresh cookie (deploy/nginx-mentorio-limits.conf) — after changing it,
+re-install configs on the server (`deploy.sh` doesn't).
+
 ## Verifying the setup
 
-1. `POST /api/v1/auth/login/` with `{"login_id": "EDU100001", "password": "..."}`
-   → should return `{"success": true, "data": {"access": "...", "refresh": "...", "user": {...}}}`.
+1. `POST /api/v1/auth/mobile/login/` with `{"login_id": "EDU100001", "password": "..."}`
+   → should return `{"success": true, "data": {"user": {...}, "tokens": {"access": "...", "refresh": "...", "access_expires_in": 900}}}`.
+   (The web's `POST /api/v1/auth/login/` does the same login but returns the
+   tokens only as httpOnly cookies.)
 2. `GET /api/v1/organizations/` with `Authorization: Bearer <access>` → should
    list organizations, scoped by RLS to the caller's own org unless they
    hold a system-level role (super_admin), in which case they see all of them.

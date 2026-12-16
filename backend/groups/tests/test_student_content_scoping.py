@@ -1,5 +1,5 @@
-"""A student lists lessons and assignments of their own groups only;
-teachers and admins are unaffected. See groups/scoping.py. DB setup as in
+"""Students and teachers list lessons and assignments of their own groups
+only; admins see the whole center. See groups/scoping.py. DB setup as in
 attendance/tests/test_attendance_authorization.py (its docstring explains
 transaction=True and the BYPASS alias).
 """
@@ -17,6 +17,7 @@ from course.models import Course
 from groups.models import Group, GroupMember
 from homework.models import Assignment
 from schedule.models import Lesson
+from student.models import StudentProfile
 
 pytestmark = pytest.mark.django_db(databases=["default", "auth_bypass_rls"], transaction=True)
 
@@ -29,8 +30,9 @@ def world():
     mine = Group.objects.using(BYPASS_ALIAS).create(
         organization=org, course=course, teacher=teacher, code="GRP-M", name="Mine", start_date="2026-09-01"
     )
+    other_teacher_user, other_teacher = _make_teacher_login(org, "+998900000303")
     other = Group.objects.using(BYPASS_ALIAS).create(
-        organization=org, course=course, teacher=teacher, code="GRP-O", name="Other", start_date="2026-09-01"
+        organization=org, course=course, teacher=other_teacher, code="GRP-O", name="Other", start_date="2026-09-01"
     )
     student_user, student = _make_student_login(org, "+998900000302")
     GroupMember.objects.using(BYPASS_ALIAS).create(organization=org, group=mine, student_profile=student)
@@ -43,7 +45,14 @@ def world():
         assignments[key] = Assignment.objects.using(BYPASS_ALIAS).create(
             organization=org, group=group, title=f"HW {key}", due_date="2026-12-20"
         )
-    return {"teacher_user": teacher_user, "student_user": student_user, "lessons": lessons, "assignments": assignments}
+    return {
+        "org": org,
+        "teacher_user": teacher_user,
+        "other_teacher_user": other_teacher_user,
+        "student_user": student_user,
+        "lessons": lessons,
+        "assignments": assignments,
+    }
 
 
 def _client(user):
@@ -73,8 +82,46 @@ def test_student_cannot_open_another_groups_lesson_or_assignment(world):
     assert client.get(f"/api/v1/homework/assignments/{world['assignments']['other'].id}/").status_code == 404
 
 
-def test_teacher_listing_is_unchanged(world):
+@pytest.mark.parametrize("who,expected", [("teacher_user", "mine"), ("other_teacher_user", "other")])
+def test_teacher_lists_only_groups_they_teach(world, who, expected):
+    client = _client(world[who])
+
+    assert _ids(client.get("/api/v1/schedule/lessons/")) == {str(world["lessons"][expected].id)}
+    assert _ids(client.get("/api/v1/homework/assignments/")) == {str(world["assignments"][expected].id)}
+
+
+def test_teacher_cannot_open_another_teachers_lesson_or_assignment(world):
     client = _client(world["teacher_user"])
+
+    assert client.get(f"/api/v1/schedule/lessons/{world['lessons']['other'].id}/").status_code == 404
+    assert client.get(f"/api/v1/homework/assignments/{world['assignments']['other'].id}/").status_code == 404
+
+
+def test_teacher_who_is_also_a_student_sees_both_sets(world):
+    teacher_user = world["teacher_user"]
+    profile = StudentProfile.objects.using(BYPASS_ALIAS).create(
+        organization=world["org"], user=teacher_user, student_code="STU-DUAL"
+    )
+    other_group = world["lessons"]["other"].group
+    GroupMember.objects.using(BYPASS_ALIAS).create(organization=world["org"], group=other_group, student_profile=profile)
+
+    client = _client(teacher_user)
+
+    assert len(_ids(client.get("/api/v1/schedule/lessons/"))) == 2
+    assert len(_ids(client.get("/api/v1/homework/assignments/"))) == 2
+
+
+def test_center_admin_sees_every_group(world):
+    from foundation.models import Role, User, UserRole
+
+    admin = User.objects.db_manager(BYPASS_ALIAS).create_user(
+        organization=world["org"], first_name="A", last_name="Dmin", password="pw123456", phone="+998900000309",
+        status="active",
+    )
+    role = Role.objects.using(BYPASS_ALIAS).get(organization=world["org"], slug="center_admin")
+    UserRole.objects.using(BYPASS_ALIAS).create(user=admin, role=role, organization=world["org"])
+
+    client = _client(admin)
 
     assert len(_ids(client.get("/api/v1/schedule/lessons/"))) == 2
     assert len(_ids(client.get("/api/v1/homework/assignments/"))) == 2

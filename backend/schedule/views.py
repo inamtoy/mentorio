@@ -4,7 +4,7 @@ from rest_framework.exceptions import PermissionDenied
 from common.audit import audited
 from common.permissions import HasModulePermission
 from foundation.views import SoftDeleteDestroyMixin
-from groups.scoping import restrict_to_student_groups
+from groups.scoping import restrict_to_own_groups
 from schedule.filters import LessonFilter
 from schedule.models import Lesson
 from schedule.serializers import LessonSerializer
@@ -32,7 +32,7 @@ class LessonViewSet(SoftDeleteDestroyMixin, viewsets.ModelViewSet):
     permission_map = LESSON_PERMISSION_MAP
 
     def get_queryset(self):
-        return restrict_to_student_groups(super().get_queryset(), self.request.user)
+        return restrict_to_own_groups(super().get_queryset(), self.request.user)
 
     def _check_owns_group(self, group):
         """Same ownership gap as AttendanceViewSet._check_owns_group — a

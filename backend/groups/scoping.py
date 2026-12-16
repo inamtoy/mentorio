@@ -1,29 +1,36 @@
-"""Row scoping for group-owned content a student must only see for their
-own groups (lessons, assignments).
+"""Row scoping for group-owned content (lessons, assignments) that a
+student or teacher must only see for their own groups.
 
 `schedule:view` and `assignments:view` are module-wide grants, so without
-this any student could list every group's timetable and homework in their
-center. Same idea as student/views.py::visible_student_profiles.
+this any student or teacher could list every group's timetable and
+homework in their center. Same idea as student/views.py::
+visible_student_profiles.
 """
 
 from __future__ import annotations
 
+from django.db.models import Q
+
 from common.permissions import user_has_permission
 
 
-def restrict_to_student_groups(qs, user, *, group_field: str = "group"):
-    """Narrows `qs` to the groups `user` is (or was) enrolled in when the
-    caller is only a student. Admins, and anyone who also teaches, keep the
-    queryset unchanged — a dual-role teacher's portal needs other groups
-    too. Past memberships still count, so a student keeps the history of a
-    group they finished or left.
+def restrict_to_own_groups(qs, user, *, group_field: str = "group"):
+    """Admins (anyone holding `groups:create`) keep `qs` unchanged.
+    Everyone else sees rows of the groups they teach plus the groups they
+    are or were enrolled in — both, for a user holding a TeacherProfile and
+    a StudentProfile. Past memberships still count, so a student keeps the
+    history of a group they finished or left.
     """
     from groups.models import GroupMember  # local import: avoids app-loading cycle
 
+    if user_has_permission(user, "groups", "create"):
+        return qs
+    q = Q(pk__in=[])
+    teacher_profile = getattr(user, "teacher_profile", None)
+    if teacher_profile is not None:
+        q |= Q(**{f"{group_field}__teacher": teacher_profile})
     student_profile = getattr(user, "student_profile", None)
-    if student_profile is None:
-        return qs
-    if getattr(user, "teacher_profile", None) is not None or user_has_permission(user, "groups", "create"):
-        return qs
-    my_groups = GroupMember.objects.filter(student_profile=student_profile).values("group_id")
-    return qs.filter(**{f"{group_field}__in": my_groups})
+    if student_profile is not None:
+        my_groups = GroupMember.objects.filter(student_profile=student_profile).values("group_id")
+        q |= Q(**{f"{group_field}__in": my_groups})
+    return qs.filter(q)

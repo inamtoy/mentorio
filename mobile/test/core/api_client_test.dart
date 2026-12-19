@@ -86,6 +86,24 @@ void main() {
     expect(adapter.count('GET groups/'), 1);
   });
 
+  for (final status in [200, 401]) {
+    test('a refresh answered $status after switching accounts leaves the new session alone', () async {
+      final adapter = FakeAdapter({
+        'GET groups/': (_) => FakeResponse(401, envelope(null, success: false)),
+        'POST auth/mobile/refresh/': (_) {
+          // Meanwhile the user signed out and into another account.
+          store.save(const AuthTokens(access: 'access-other', refresh: 'refresh-other'));
+          return FakeResponse(status, envelope({'tokens': tokensJson('late')}));
+        },
+      });
+
+      await expectLater(client(adapter).get('groups/'), throwsA(isA<ApiException>()));
+      expect(store.current?.refresh, 'refresh-other');
+      expect(expiredCalls, 0);
+      expect(adapter.count('GET groups/'), 1);
+    });
+  }
+
   test('a still-401 retry does not refresh a second time', () async {
     final adapter = FakeAdapter({
       'GET groups/': (_) => FakeResponse(401, envelope(null, success: false)),

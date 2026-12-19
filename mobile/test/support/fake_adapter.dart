@@ -19,6 +19,9 @@ class FakeAdapter implements HttpClientAdapter {
   final Map<String, FakeHandler> handlers;
   final List<RequestOptions> requests = [];
 
+  /// How long the server takes to answer, per "METHOD path".
+  final Map<String, Duration> delays = {};
+
   int count(String key) => requests.where((r) => '${r.method} ${r.path}' == key).length;
 
   @override
@@ -30,6 +33,7 @@ class FakeAdapter implements HttpClientAdapter {
     requests.add(options);
     final key = '${options.method} ${options.path}';
     final handler = handlers[key];
+    if (delays[key] case final delay?) await Future<void>.delayed(delay);
     if (handler == null) {
       return ResponseBody.fromString(
         jsonEncode({'success': false, 'message': 'No fake for $key', 'data': null}),

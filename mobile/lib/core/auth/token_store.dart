@@ -12,6 +12,9 @@ abstract class TokenStore {
   Future<SessionUser?> readUser();
   Future<void> save(AuthTokens tokens, {SessionUser? user});
   Future<void> saveUser(SessionUser user);
+
+  /// [current] is null as soon as this is called; the future completes when
+  /// the keystore is empty too.
   Future<void> clear();
 
   /// Synchronous view of the last known tokens (null until [readTokens]).
@@ -33,13 +36,20 @@ class SecureTokenStore implements TokenStore {
   final FlutterSecureStorage _storage;
   AuthTokens? _tokens;
 
+  /// Memory is the truth from the first read, save or clear on. Without
+  /// this, a request finishing right after sign-out could read the old
+  /// tokens back before the keystore has deleted them.
+  bool _loaded = false;
+
   @override
   AuthTokens? get current => _tokens;
 
   @override
   Future<AuthTokens?> readTokens() async {
-    if (_tokens != null) return _tokens;
+    if (_loaded) return _tokens;
     final raw = await _storage.read(key: _tokensKey);
+    if (_loaded) return _tokens; // Saved or cleared meanwhile.
+    _loaded = true;
     if (raw == null) return null;
     try {
       _tokens = AuthTokens.fromJson(jsonDecode(raw) as Map<String, dynamic>);
@@ -63,6 +73,7 @@ class SecureTokenStore implements TokenStore {
 
   @override
   Future<void> save(AuthTokens tokens, {SessionUser? user}) async {
+    _loaded = true;
     _tokens = tokens;
     await _storage.write(key: _tokensKey, value: jsonEncode(tokens.toJson()));
     if (user != null) await saveUser(user);
@@ -73,6 +84,7 @@ class SecureTokenStore implements TokenStore {
 
   @override
   Future<void> clear() async {
+    _loaded = true;
     _tokens = null;
     await _storage.delete(key: _tokensKey);
     await _storage.delete(key: _userKey);

@@ -147,6 +147,54 @@ void main() {
     expect(cache.entries, isEmpty);
   });
 
+  test('logout changes the state before anything is awaited, and sends the old tokens', () async {
+    store = MemoryTokenStore(
+      tokens: const AuthTokens(access: 'a', refresh: 'r'),
+      user: SessionUser.fromJson(userJson()),
+    );
+    final adapter = FakeAdapter({'POST auth/logout/': (_) => FakeResponse(200, envelope(null))});
+    final c = containerWith(adapter);
+    await settled(c);
+
+    final done = c.read(authControllerProvider.notifier).logout();
+    expect(c.read(authControllerProvider), isA<SignedOut>());
+    expect(store.current, isNull);
+
+    await done;
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(adapter.requests.single.headers['Authorization'], 'Bearer a');
+    expect(adapter.requests.single.data, {'refresh': 'r'});
+  });
+
+  test('logout with an expired access token still ends the server session, without touching a new sign-in', () async {
+    store = MemoryTokenStore(
+      tokens: const AuthTokens(access: 'old', refresh: 'r'),
+      user: SessionUser.fromJson(userJson()),
+    );
+    final adapter = FakeAdapter({
+      'POST auth/logout/': (r) => r.headers['Authorization'] == 'Bearer access-2'
+          ? FakeResponse(200, envelope(null))
+          : FakeResponse(401, envelope(null, success: false)),
+      'POST auth/mobile/refresh/': (r) {
+        expect(r.data, {'refresh': 'r'});
+        return FakeResponse(200, envelope({'tokens': tokensJson('2')}));
+      },
+      'POST auth/mobile/login/': (_) =>
+          FakeResponse(200, envelope({'user': userJson(role: 'teacher'), 'tokens': tokensJson('new')})),
+    });
+    final c = containerWith(adapter);
+    await settled(c);
+    final auth = c.read(authControllerProvider.notifier);
+
+    await auth.logout();
+    await auth.login('x', 'y');
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+
+    expect(adapter.count('POST auth/logout/'), 2);
+    expect(store.current?.refresh, 'refresh-new');
+    expect(c.read(authControllerProvider), isA<SignedIn>());
+  });
+
   test('logout still signs out locally when offline', () async {
     store = MemoryTokenStore(
       tokens: const AuthTokens(access: 'a', refresh: 'r'),

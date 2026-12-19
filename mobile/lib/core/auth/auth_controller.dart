@@ -103,32 +103,38 @@ class AuthController extends Notifier<AuthState> {
     final result = await _repo.login(loginId, password);
     if (result.user.role == AppRole.other) {
       // Close the session we just opened: this app won't use it.
-      await _tokens.save(result.tokens);
-      try {
-        await _repo.logout(result.tokens.refresh);
-      } on ApiException catch (e) {
-        debugPrint('Closing unsupported-role session failed: $e');
-      }
-      await _clearLocal();
+      await _endServerSession(result.tokens);
       state = UnsupportedRole(result.user.roleSlug);
       return;
     }
+    // A sign-out just before may still be deleting the old tokens.
+    await _clearing;
     await _tokens.save(result.tokens, user: result.user);
     _pendingCurrentPassword = result.user.mustChangePassword ? password : null;
     state = SignedIn(result.user);
   }
 
-  Future<void> logout() async {
-    final refresh = _tokens.current?.refresh;
+  /// Signs out at once: the tokens leave memory and [state] changes (which
+  /// resets the data providers and makes the router show the login screen)
+  /// before this returns. The server is told in the background. The future
+  /// only tells when the phone's storage is clean.
+  Future<void> logout() {
+    if (state is! SignedIn) return Future.value();
+    final tokens = _tokens.current;
+    final cleared = _clearLocal();
+    state = const SignedOut();
+    if (tokens != null) unawaited(_endServerSession(tokens));
+    return cleared;
+  }
+
+  /// Best effort: if it fails, the session dies at refresh-token expiry or
+  /// from the Active Sessions list on the web.
+  Future<void> _endServerSession(AuthTokens tokens) async {
     try {
-      await _repo.logout(refresh);
-    } on ApiException catch (e) {
-      // Still sign out locally: the session dies at refresh-token expiry or
-      // from the Active Sessions list on the web.
+      await _repo.logout(tokens);
+    } on Object catch (e) {
       debugPrint('Server logout failed: $e');
     }
-    await _clearLocal();
-    state = const SignedOut();
   }
 
   void sessionExpired() {
@@ -150,9 +156,13 @@ class AuthController extends Notifier<AuthState> {
   /// From the unsupported-role screen back to the login form.
   void backToLogin() => state = const SignedOut();
 
-  Future<void> _clearLocal() async {
+  Future<void>? _clearing;
+
+  /// Memory is cleared before this returns, storage when it completes.
+  Future<void> _clearLocal() {
     _pendingCurrentPassword = null;
-    await _tokens.clear();
-    await ref.read(cacheStoreProvider).clearAll();
+    Future<void> logged(Future<void> work) =>
+        work.catchError((Object e) => debugPrint('Clearing local data failed: $e'));
+    return _clearing = Future.wait([logged(_tokens.clear()), logged(ref.read(cacheStoreProvider).clearAll())]);
   }
 }

@@ -111,6 +111,26 @@ class ApiClient {
   static Map<String, dynamic>? _clean(Map<String, dynamic>? query) =>
       query == null ? null : (Map.of(query)..removeWhere((_, v) => v == null || v == ''));
 
+  /// Ends the server session of [tokens]. They are passed in, not read from
+  /// the store: by now the app may have forgotten them, or hold the tokens
+  /// of another account, which this must never touch.
+  Future<void> endSession(AuthTokens tokens) => _send(() async {
+    Future<Response<dynamic>> logout(AuthTokens t) => _refreshDio.post<dynamic>(
+      'auth/logout/',
+      data: {'refresh': t.refresh},
+      options: Options(headers: {'Authorization': 'Bearer ${t.access}'}),
+    );
+    try {
+      return await logout(tokens);
+    } on DioException catch (e) {
+      if (e.response?.statusCode != 401) rethrow;
+      // The access token had expired; the endpoint needs a valid one.
+      final response = await _refreshDio.post<dynamic>('auth/mobile/refresh/', data: {'refresh': tokens.refresh});
+      final data = (response.data as Map)['data'] as Map<String, dynamic>;
+      return logout(AuthTokens.fromJson(data['tokens'] as Map<String, dynamic>));
+    }
+  });
+
   /// One refresh at a time: concurrent 401s all wait on the same call.
   /// Returns null when the server refused the refresh token (signed out);
   /// throws [ApiException] when the refresh couldn't be attempted (offline).
@@ -125,13 +145,22 @@ class ApiClient {
       final response = await _refreshDio.post<dynamic>('auth/mobile/refresh/', data: {'refresh': current.refresh});
       final data = (response.data as Map)['data'] as Map<String, dynamic>;
       final tokens = AuthTokens.fromJson(data['tokens'] as Map<String, dynamic>);
+      _ensureSameSession(current);
       await _tokens.save(tokens);
       return tokens;
     } on DioException catch (e) {
+      _ensureSameSession(current);
       final error = ApiException.fromDio(e);
       if (error.kind == ApiErrorKind.unauthorized || error.kind == ApiErrorKind.forbidden) return null;
       throw error;
     }
+  }
+
+  /// The user may sign out, or into another account, while a refresh is in
+  /// flight. Its answer belongs to the old session: it must neither
+  /// overwrite the new account's tokens nor sign that account out.
+  void _ensureSameSession(AuthTokens used) {
+    if (_tokens.current?.refresh != used.refresh) throw const ApiException(ApiErrorKind.unauthorized);
   }
 }
 

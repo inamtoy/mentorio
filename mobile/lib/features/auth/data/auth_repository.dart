@@ -29,11 +29,9 @@ class AuthRepository {
     );
   }
 
-  /// Ends the server session and revokes [refreshToken]. Callers sign out
+  /// Ends the server session of [tokens] and revokes them. Callers sign out
   /// locally whatever happens here.
-  Future<void> logout(String? refreshToken) async {
-    await _api.post('auth/logout/', body: {'refresh': ?refreshToken});
-  }
+  Future<void> logout(AuthTokens tokens) => _api.endSession(tokens);
 
   Future<PasswordResetTicket> startPasswordReset(String loginId) async {
     final data =

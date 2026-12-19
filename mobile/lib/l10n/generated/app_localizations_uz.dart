@@ -15,13 +15,10 @@ class AppLocalizationsUz extends AppLocalizations {
   String get loginTitle => 'Xush kelibsiz';
 
   @override
-  String get loginSubtitle => 'Oʻquv markazingiz bergan login ID va parol bilan kiring';
+  String get loginSubtitle => 'Oʻquv markazingiz bergan maʼlumotlar bilan kiring';
 
   @override
   String get loginIdLabel => 'Login ID';
-
-  @override
-  String get loginIdHint => 'Login ID ni kiriting';
 
   @override
   String get passwordLabel => 'Parol';
@@ -204,34 +201,13 @@ class AppLocalizationsUz extends AppLocalizations {
   String get theme => 'Mavzu';
 
   @override
-  String get themeSystem => 'Tizim boʻyicha';
+  String get themeSystem => 'Tizim';
 
   @override
   String get themeLight => 'Yorugʻ';
 
   @override
   String get themeDark => 'Qorongʻi';
-
-  @override
-  String get glassEffect => 'Shisha effekti';
-
-  @override
-  String get glassAuto => 'Avtomatik';
-
-  @override
-  String get glassFull => 'Toʻliq';
-
-  @override
-  String get glassSimple => 'Oddiy';
-
-  @override
-  String get glassOff => 'Oʻchiq';
-
-  @override
-  String get glassAutoHint => 'Qurilma sekinlashsa, oddiy rejimga oʻtadi';
-
-  @override
-  String get glassHighContrast => 'Tizimda yuqori kontrast yoqilgan: shisha oʻchirilgan';
 
   @override
   String get logout => 'Chiqish';
@@ -348,7 +324,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get homeAttendance => 'Davomat';
 
   @override
-  String get homeOpenHomework => 'Topshirilmagan vazifa';
+  String get homeOpenHomework => 'Vazifa qoldi';
 
   @override
   String get homeDueSoon => 'Muddati yaqin vazifalar';
@@ -899,4 +875,28 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get everyDay => 'Har kuni';
+
+  @override
+  String groupsCount(int count) {
+    return '$count ta guruh';
+  }
+
+  @override
+  String get hwEmptyNewHint => 'Oʻqituvchi vazifa bersa, shu yerda chiqadi.';
+
+  @override
+  String get hwEmptySubmittedHint => 'Yuborgan javoblaringiz tekshirilguncha shu yerda turadi.';
+
+  @override
+  String get hwEmptyGradedHint => 'Oʻqituvchi baho qoʻygach, natija shu yerda koʻrinadi.';
+
+  @override
+  String get forgotPasswordHelp =>
+      'Parolni Telegram orqali oʻzingiz tiklang yoki oʻquv markazingiz administratoriga murojaat qiling';
+
+  @override
+  String get understood => 'Tushunarli';
+
+  @override
+  String get resetViaTelegram => 'Telegram orqali tiklash';
 }

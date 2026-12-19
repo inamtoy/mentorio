@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/glass/glass_container.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/format/formats.dart';
@@ -27,7 +28,7 @@ Future<void> _refreshQuietly(Future<Object?> Function() load) async {
 }
 
 Widget _list<T>(List<T> items, Widget Function(T) row) => SliverPadding(
-  padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+  padding: const EdgeInsets.symmetric(horizontal: Space.page),
   sliver: SliverList.separated(
     itemCount: items.length,
     separatorBuilder: (_, _) => const SizedBox(height: Space.md),
@@ -86,7 +87,7 @@ class _GroupRow extends StatelessWidget {
       'transferred' => (l.memberTransferred, status.neutral),
       _ => (l.memberDropped, status.neutral),
     };
-    return Card(
+    return GlassCard(
       child: Padding(
         padding: const EdgeInsets.all(Space.lg),
         child: Row(
@@ -141,12 +142,12 @@ class AttendanceHistoryScreen extends ConsumerWidget {
         if (summary != null)
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.md),
+              padding: const EdgeInsets.fromLTRB(Space.page, 0, Space.page, Space.md),
               child: Text(l.attendanceRate(summary), style: context.text.titleMedium),
             ),
           ),
         SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+          padding: const EdgeInsets.symmetric(horizontal: Space.page),
           sliver: SliverList.separated(
             itemCount: state.items.length + 1,
             separatorBuilder: (_, _) => const SizedBox(height: Space.sm),
@@ -198,7 +199,7 @@ class _AttendanceRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final color = attendanceColor(context, record.status);
-    return Card(
+    return GlassCard(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.md),
         child: Row(
@@ -267,7 +268,7 @@ class _GradeCard extends StatelessWidget {
       'stable' => (Icons.trending_flat_rounded, muted, l.trendStable),
       _ => null,
     };
-    return Card(
+    return GlassCard(
       child: Padding(
         padding: const EdgeInsets.all(Space.lg),
         child: Column(
@@ -279,12 +280,19 @@ class _GradeCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(row.subject.isNotEmpty ? row.subject : row.groupName, style: context.text.titleMedium),
+                      Text(
+                        row.subject.isNotEmpty ? row.subject : row.groupName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.text.titleMedium,
+                      ),
                       Text(
                         [
                           if (row.subject.isNotEmpty) row.groupName,
                           row.teacherName,
                         ].where((s) => s.isNotEmpty).join(' · '),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                         style: context.text.bodyMedium?.copyWith(color: muted),
                       ),
                     ],
@@ -369,7 +377,7 @@ class PaymentsScreen extends ConsumerWidget {
             final debt = invoices.where((i) => i.isOpen).fold<num>(0, (sum, i) => sum + i.balance);
             return [
               SliverPadding(
-                padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.md),
+                padding: const EdgeInsets.fromLTRB(Space.page, 0, Space.page, Space.md),
                 sliver: SliverToBoxAdapter(child: _BalanceCard(debt: debt)),
               ),
               _list(invoices, (i) => _InvoiceRow(invoice: i)),
@@ -400,7 +408,7 @@ class _BalanceCard extends StatelessWidget {
     final l = context.l10n;
     final owes = debt > 0;
     final color = owes ? context.status.danger : context.status.success;
-    return Card(
+    return GlassCard(
       child: Padding(
         padding: const EdgeInsets.all(Space.lg),
         child: Row(
@@ -444,7 +452,7 @@ class _InvoiceRow extends StatelessWidget {
     };
     final period = invoice.billingPeriod;
     final title = invoice.groupName ?? invoice.number;
-    return Card(
+    return GlassCard(
       child: Padding(
         padding: const EdgeInsets.all(Space.lg),
         child: Column(
@@ -456,7 +464,7 @@ class _InvoiceRow extends StatelessWidget {
                 StatusChip(label: label, color: color),
               ],
             ),
-            const SizedBox(height: 2),
+            const SizedBox(height: Space.xs),
             Text(
               [
                 if (period != null && period.length >= 7) l.invPeriod(period.substring(5, 7), period.substring(0, 4)),

@@ -167,7 +167,7 @@ class _DayCell extends StatelessWidget {
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: Space.xs),
                 Text('${d.day}', style: context.text.titleMedium?.copyWith(color: fg)),
                 const SizedBox(height: 4),
                 Container(

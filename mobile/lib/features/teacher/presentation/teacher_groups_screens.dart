@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/glass/glass_container.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,6 +10,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/async_states.dart';
 import '../../../core/widgets/glass_page.dart';
+import '../../../core/widgets/section_header.dart';
 import '../../schedule/presentation/week_strip.dart';
 import '../data/teacher_providers.dart';
 import '../domain/roster.dart';
@@ -76,7 +78,7 @@ class TeacherGroupsScreen extends ConsumerWidget {
               ]
             : [
                 SliverPadding(
-                  padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+                  padding: const EdgeInsets.symmetric(horizontal: Space.page),
                   sliver: SliverList.separated(
                     itemCount: groups.length,
                     separatorBuilder: (_, _) => const SizedBox(height: Space.md),
@@ -101,8 +103,7 @@ class _GroupCard extends StatelessWidget {
     final muted = context.colors.onSurfaceVariant;
     final (label, color) = groupStatus(context, group.status);
     final timetable = groupTimetable(l, group);
-    return Card(
-      clipBehavior: Clip.antiAlias,
+    return GlassCard(
       child: InkWell(
         onTap: onTap,
         child: Padding(
@@ -156,9 +157,9 @@ class TeacherGroupScreen extends ConsumerWidget {
         slivers: [
           if (group != null)
             SliverPadding(
-              padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+              padding: const EdgeInsets.symmetric(horizontal: Space.page),
               sliver: SliverToBoxAdapter(
-                child: Card(
+                child: GlassCard(
                   child: Padding(
                     padding: const EdgeInsets.all(Space.lg),
                     child: Column(
@@ -172,7 +173,7 @@ class TeacherGroupScreen extends ConsumerWidget {
                           (Icons.people_outline_rounded, l.groupStudents(group.enrolledCount)),
                         ])
                           Padding(
-                            padding: const EdgeInsets.only(top: 2),
+                            padding: const EdgeInsets.only(top: Space.xs),
                             child: Row(
                               children: [
                                 Icon(icon, size: 18, color: muted),
@@ -209,7 +210,7 @@ class TeacherGroupScreen extends ConsumerWidget {
                   ]
                 : [
                     SliverPadding(
-                      padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+                      padding: const EdgeInsets.symmetric(horizontal: Space.page),
                       sliver: SliverList.separated(
                         itemCount: members.length,
                         separatorBuilder: (_, _) => const SizedBox(height: Space.sm),
@@ -232,7 +233,7 @@ class _MemberRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final muted = context.colors.onSurfaceVariant;
-    return Card(
+    return GlassCard(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.md),
         child: Row(

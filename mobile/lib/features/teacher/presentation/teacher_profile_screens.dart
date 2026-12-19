@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/glass/glass_container.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/data/cached_fetch.dart';
@@ -9,6 +10,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/async_states.dart';
 import '../../../core/widgets/glass_page.dart';
+import '../../../core/widgets/section_header.dart';
 import '../../schedule/domain/lesson.dart';
 import '../../schedule/presentation/schedule_screen.dart';
 import '../data/teacher_providers.dart';
@@ -91,9 +93,9 @@ class SalaryScreen extends ConsumerWidget {
               if (current != null) ...[
                 SliverToBoxAdapter(child: SectionHeader(l.salaryCurrent)),
                 SliverPadding(
-                  padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+                  padding: const EdgeInsets.symmetric(horizontal: Space.page),
                   sliver: SliverToBoxAdapter(
-                    child: Card(
+                    child: GlassCard(
                       child: Padding(
                         padding: const EdgeInsets.all(Space.lg),
                         child: Column(
@@ -120,13 +122,13 @@ class SalaryScreen extends ConsumerWidget {
               if (history.isNotEmpty) ...[
                 SliverToBoxAdapter(child: SectionHeader(l.salaryHistory)),
                 SliverPadding(
-                  padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+                  padding: const EdgeInsets.symmetric(horizontal: Space.page),
                   sliver: SliverList.separated(
                     itemCount: history.length,
                     separatorBuilder: (_, _) => const SizedBox(height: Space.sm),
                     itemBuilder: (context, i) {
                       final r = history[i];
-                      return Card(
+                      return GlassCard(
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.md),
                           child: Column(

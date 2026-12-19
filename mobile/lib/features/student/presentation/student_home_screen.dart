@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/glass/glass_container.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,6 +10,8 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/async_states.dart';
 import '../../../core/widgets/glass_page.dart';
+import '../../../core/widgets/section_header.dart';
+import '../../../core/widgets/stat_card.dart';
 import '../../../core/widgets/home_widgets.dart';
 import '../../homework/domain/homework.dart';
 import '../../homework/presentation/homework_tile.dart';
@@ -56,7 +59,7 @@ class StudentHomeScreen extends ConsumerWidget {
         if (stale && staleAt != null) SliverToBoxAdapter(child: StaleNotice(savedAt: staleAt)),
         SliverToBoxAdapter(child: SectionHeader(l.homeNextLesson)),
         SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+          padding: const EdgeInsets.symmetric(horizontal: Space.page),
           sliver: SliverToBoxAdapter(
             child: asyncSection(
               context,
@@ -73,36 +76,30 @@ class StudentHomeScreen extends ConsumerWidget {
         ),
         SliverToBoxAdapter(child: SectionHeader(l.homeProgress)),
         SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+          padding: const EdgeInsets.symmetric(horizontal: Space.page),
           sliver: SliverToBoxAdapter(
-            child: Row(
-              children: [
-                Expanded(
-                  child: StatCard(
-                    icon: Icons.fact_check_outlined,
-                    label: l.homeAttendance,
-                    value: attendance.when(
-                      data: (s) => s.data == null ? '—' : '${s.data}%',
-                      loading: () => null,
-                      error: (_, _) => '—',
-                    ),
-                    onTap: () => context.go('/student/profile/attendance'),
-                  ),
+            child: StatRow(
+              left: StatCard(
+                icon: Icons.fact_check_outlined,
+                label: l.homeAttendance,
+                percent: attendance.value?.data,
+                value: attendance.when(
+                  data: (s) => s.data == null ? '—' : '${s.data}%',
+                  loading: () => null,
+                  error: (_, _) => '—',
                 ),
-                const SizedBox(width: Space.md),
-                Expanded(
-                  child: StatCard(
-                    icon: Icons.assignment_late_outlined,
-                    label: l.homeOpenHomework,
-                    value: homework.when(
-                      data: (s) => '${s.data.where((i) => i.status == HomeworkStatus.fresh && i.canEdit).length}',
-                      loading: () => null,
-                      error: (_, _) => '—',
-                    ),
-                    onTap: () => context.go('/student/homework'),
-                  ),
+                onTap: () => context.go('/student/profile/attendance'),
+              ),
+              right: StatCard(
+                icon: Icons.assignment_late_outlined,
+                label: l.homeOpenHomework,
+                value: homework.when(
+                  data: (s) => '${s.data.where((i) => i.status == HomeworkStatus.fresh && i.canEdit).length}',
+                  loading: () => null,
+                  error: (_, _) => '—',
                 ),
-              ],
+                onTap: () => context.go('/student/homework'),
+              ),
             ),
           ),
         ),
@@ -113,7 +110,7 @@ class StudentHomeScreen extends ConsumerWidget {
           ),
         ),
         SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+          padding: const EdgeInsets.symmetric(horizontal: Space.page),
           sliver: SliverToBoxAdapter(
             child: asyncSection(
               context,
@@ -155,47 +152,65 @@ class _NextLessonCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final muted = context.colors.onSurfaceVariant;
-    final rows = <(IconData, String)>[
-      if (lesson.room != null) (Icons.meeting_room_outlined, l.lessonRoom(lesson.room!)),
+    final date = DateTime.parse(lesson.date);
+    final facts = [
+      if (lesson.room != null) (Icons.meeting_room_outlined, lesson.room!),
       if (lesson.teacherName.isNotEmpty) (Icons.person_outline_rounded, lesson.teacherName),
     ];
-    return Card(
-      child: InkWell(
-        borderRadius: BorderRadius.circular(Radii.lg),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(Space.lg),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    return GlassCard(
+      onTap: onTap,
+      padding: const EdgeInsets.all(Space.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: Space.sm,
+            runSpacing: Space.xs,
             children: [
-              Text(
-                relativeDay(l, lesson.date, today),
-                style: context.text.labelLarge?.copyWith(color: context.colors.primary),
+              if (lesson.date == today) StatusChip(label: l.today, color: context.status.success),
+              StatusChip(
+                label: '${weekdayLong(l, date.weekday)}, ${formatDate(date)}',
+                color: context.colors.primary,
+                icon: Icons.event_rounded,
               ),
-              const SizedBox(height: Space.xs),
-              Text(
-                '${formatTime(lesson.startTime)} – ${formatTime(lesson.endTime)}',
-                style: context.text.headlineSmall,
-              ),
-              const SizedBox(height: Space.xs),
-              Text(lesson.title, style: context.text.titleMedium),
-              if (lesson.courseName != null && lesson.courseName != lesson.groupName)
-                Text(lesson.groupName, style: context.text.bodyMedium?.copyWith(color: muted)),
-              if (rows.isNotEmpty) const SizedBox(height: Space.sm),
-              for (final (icon, text) in rows)
-                Padding(
-                  padding: const EdgeInsets.only(top: 2),
-                  child: Row(
-                    children: [
-                      Icon(icon, size: 18, color: muted),
-                      const SizedBox(width: Space.sm),
-                      Expanded(child: Text(text, style: context.text.bodyMedium)),
-                    ],
-                  ),
-                ),
             ],
           ),
-        ),
+          const SizedBox(height: Space.md),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              '${formatTime(lesson.startTime)} – ${formatTime(lesson.endTime)}',
+              maxLines: 1,
+              style: context.text.headlineSmall,
+            ),
+          ),
+          const SizedBox(height: Space.sm),
+          Text(lesson.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.titleMedium),
+          if (lesson.courseName != null && lesson.courseName != lesson.groupName) ...[
+            const SizedBox(height: Space.xs),
+            Text(
+              lesson.groupName,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: context.text.bodyMedium?.copyWith(color: muted),
+            ),
+          ],
+          if (facts.isNotEmpty) ...[
+            const SizedBox(height: Space.md),
+            Row(
+              children: [
+                for (final (i, (icon, text)) in facts.indexed) ...[
+                  if (i > 0) const SizedBox(width: Space.lg),
+                  Icon(icon, size: 20, color: muted),
+                  const SizedBox(width: Space.xs),
+                  Flexible(
+                    child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.text.bodyMedium),
+                  ),
+                ],
+              ],
+            ),
+          ],
+        ],
       ),
     );
   }

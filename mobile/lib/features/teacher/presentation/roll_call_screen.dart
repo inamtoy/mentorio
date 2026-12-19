@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../../../core/glass/glass_container.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,13 +8,14 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/data/cached_fetch.dart';
 import '../../../core/format/formats.dart';
 import '../../../core/glass/glass_backdrop.dart';
-import '../../../core/glass/glass_surface.dart';
 import '../../../core/l10n.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/async_states.dart';
 import '../../../core/widgets/form_widgets.dart';
+import '../../../core/widgets/glass_dialog.dart';
 import '../../../core/widgets/glass_page.dart';
+import '../../../core/widgets/glass_sheet.dart';
 import '../../attendance/domain/attendance_record.dart';
 import '../../attendance/presentation/attendance_labels.dart';
 import '../data/teacher_providers.dart';
@@ -79,35 +81,27 @@ class _RollCallScreenState extends ConsumerState<RollCallScreen> {
   Future<void> _pickStatus(RosterMember m, List<AttendanceStatusOption> options) async {
     final l = context.l10n;
     final current = _controller.call!.statusOf(m.studentProfile);
-    final picked = await showModalBottomSheet<String>(
-      context: context,
-      // Over the tab bar, not under it; scrolls if the list is long.
-      useRootNavigator: true,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (context) => SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(Space.xl, 0, Space.xl, Space.sm),
-                child: Text(m.name, style: context.text.titleMedium),
-              ),
-              for (final o in options)
-                ListTile(
-                  minTileHeight: 56,
-                  leading: Icon(attendanceIcon(o.value), color: attendanceColor(context, o.value)),
-                  title: Text(attendanceLabel(l, o.value, fallback: o.label)),
-                  trailing: o.value == current ? Icon(Icons.check_rounded, color: context.colors.primary) : null,
-                  selected: o.value == current,
-                  onTap: () => Navigator.pop(context, o.value),
-                ),
-              const SizedBox(height: Space.sm),
-            ],
+    final picked = await showGlassSheet<String>(
+      context,
+      builder: (context) => Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.sm),
+            child: Text(m.name, style: context.text.titleMedium),
           ),
-        ),
+          for (final o in options)
+            ListTile(
+              minTileHeight: 56,
+              leading: Icon(attendanceIcon(o.value), color: attendanceColor(context, o.value)),
+              title: Text(attendanceLabel(l, o.value, fallback: o.label)),
+              trailing: o.value == current ? Icon(Icons.check_rounded, color: context.colors.primary) : null,
+              selected: o.value == current,
+              onTap: () => closeModal(context, o.value),
+            ),
+          const SizedBox(height: Space.sm),
+        ],
       ),
     );
     if (picked != null) _controller.set(m.studentProfile, picked);
@@ -153,7 +147,7 @@ class _RollCallScreenState extends ConsumerState<RollCallScreen> {
                 slivers: [
                   SliverToBoxAdapter(
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.md),
+                      padding: const EdgeInsets.fromLTRB(Space.page, 0, Space.page, Space.md),
                       child: Text(
                         '${l.today}, ${formatIsoDate(_today)}',
                         style: context.text.titleSmall?.copyWith(color: context.colors.onSurfaceVariant),
@@ -180,7 +174,7 @@ class _RollCallScreenState extends ConsumerState<RollCallScreen> {
                       child: _Summary(call: call, options: options),
                     ),
                     SliverPadding(
-                      padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+                      padding: const EdgeInsets.symmetric(horizontal: Space.page),
                       sliver: SliverList.separated(
                         itemCount: call.roster.length,
                         separatorBuilder: (_, _) => const SizedBox(height: Space.sm),
@@ -209,8 +203,8 @@ class _RollCallScreenState extends ConsumerState<RollCallScreen> {
               ),
               if (call != null && call.roster.isNotEmpty)
                 Positioned(
-                  left: Space.lg,
-                  right: Space.lg,
+                  left: Space.page,
+                  right: Space.page,
                   bottom: bottomInset + Space.sm,
                   child: _SaveBar(controller: _controller, onSave: _save),
                 ),
@@ -233,7 +227,7 @@ class _Summary extends StatelessWidget {
     final counts = call.counts();
     final order = [for (final o in options) o.value, ...counts.keys.where((k) => !options.any((o) => o.value == k))];
     return Padding(
-      padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.md),
+      padding: const EdgeInsets.fromLTRB(Space.page, 0, Space.page, Space.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -281,10 +275,9 @@ class _StudentRow extends StatelessWidget {
     final l = context.l10n;
     final color = attendanceColor(context, status);
     final isPresent = status == RollCall.present;
-    return Card(
-      clipBehavior: Clip.antiAlias,
+    return GlassCard(
       // An exception is tinted so absentees stand out when scrolling back.
-      color: isPresent ? null : Color.alphaBlend(color.withValues(alpha: 0.08), context.colors.surface),
+      tint: isPresent ? null : color.withValues(alpha: 0.08),
       child: Row(
         children: [
           Expanded(
@@ -364,8 +357,7 @@ class _SaveBar extends StatelessWidget {
         : (call.wasSaved && !call.hasUnsavedChanges)
         ? l.rcAlreadySaved
         : null;
-    return GlassSurface(
-      borderRadius: Radii.lg,
+    return GlassContainer(
       padding: const EdgeInsets.all(Space.md),
       child: Column(
         mainAxisSize: MainAxisSize.min,

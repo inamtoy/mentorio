@@ -7,12 +7,12 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/api/api_exception.dart';
 import '../../../core/auth/auth_controller.dart';
-import '../../../core/glass/glass_backdrop.dart';
 import '../../../core/l10n.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/form_widgets.dart';
 import '../data/auth_repository.dart';
+import 'auth_page.dart';
 
 /// The existing Telegram reset: login ID → open the bot → type the 6-digit
 /// code and a new password. Same backend flow as the web's
@@ -134,94 +134,80 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     final expired = _ticket != null && _left == Duration.zero;
     String? required(String? v) => (v == null || v.trim().isEmpty) ? l.errorRequired : null;
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l.resetTitle)),
-      extendBodyBehindAppBar: true,
-      body: GlassBackdrop(
-        child: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(Space.xl),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 440),
-                child: Form(
-                  key: _formKey,
-                  child: FormCard(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (_ticket == null) ...[
-                          Text(l.resetIntro, style: context.text.bodyLarge),
-                          const SizedBox(height: Space.xl),
-                          TextFormField(
-                            controller: _loginId,
-                            autofillHints: const [AutofillHints.username],
-                            textInputAction: TextInputAction.done,
-                            onFieldSubmitted: (_) => _start(),
-                            validator: required,
-                            decoration: InputDecoration(labelText: l.loginIdLabel, hintText: l.loginIdHint),
-                          ),
-                          if (_error != null) ...[const SizedBox(height: Space.lg), FormErrorBanner(_error!)],
-                          const SizedBox(height: Space.xl),
-                          BusyButton(label: l.resetContinue, busy: _busy, onPressed: _start),
-                        ] else if (expired) ...[
-                          FormErrorBanner(l.resetExpired),
-                          const SizedBox(height: Space.xl),
-                          FilledButton(onPressed: _startOver, child: Text(l.resetStartOver)),
-                        ] else ...[
-                          Text(l.resetBotHint, style: context.text.bodyLarge),
-                          const SizedBox(height: Space.lg),
-                          OutlinedButton.icon(
-                            onPressed: _openBot,
-                            icon: const Icon(Icons.send_rounded),
-                            label: Text(l.resetOpenTelegram),
-                          ),
-                          const SizedBox(height: Space.sm),
-                          Text(
-                            l.resetExpiresIn(_mmss(_left)),
-                            textAlign: TextAlign.center,
-                            style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
-                          ),
-                          const SizedBox(height: Space.xl),
-                          TextFormField(
-                            controller: _code,
-                            keyboardType: TextInputType.number,
-                            // Numeric keyboards show no "next" key unless asked.
-                            textInputAction: TextInputAction.next,
-                            autofillHints: const [AutofillHints.oneTimeCode],
-                            maxLength: 6,
-                            validator: (v) => RegExp(r'^\d{6}$').hasMatch(v?.trim() ?? '') ? null : l.resetCodeInvalid,
-                            decoration: InputDecoration(labelText: l.resetCodeLabel, counterText: ''),
-                          ),
-                          const SizedBox(height: Space.lg),
-                          PasswordField(
-                            controller: _password,
-                            label: l.newPasswordLabel,
-                            autofillHints: const [AutofillHints.newPassword],
-                            errorText: _passwordError,
-                            validator: (v) => (v ?? '').length < 8 ? l.passwordTooShort : null,
-                          ),
-                          const SizedBox(height: Space.lg),
-                          PasswordField(
-                            controller: _confirm,
-                            label: l.confirmPasswordLabel,
-                            autofillHints: const [AutofillHints.newPassword],
-                            textInputAction: TextInputAction.done,
-                            onSubmitted: (_) => _confirmReset(),
-                            validator: (v) => v != _password.text ? l.passwordsDontMatch : null,
-                          ),
-                          if (_error != null) ...[const SizedBox(height: Space.lg), FormErrorBanner(_error!)],
-                          const SizedBox(height: Space.xl),
-                          BusyButton(label: l.resetSubmit, busy: _busy, onPressed: _confirmReset),
-                          TextButton(onPressed: _busy ? null : _startOver, child: Text(l.resetStartOver)),
-                        ],
-                      ],
-                    ),
-                  ),
-                ),
+    return AuthPage(
+      title: l.resetTitle,
+      showBack: true,
+      child: Form(
+        key: _formKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (_ticket == null) ...[
+              Text(l.resetIntro, style: context.text.bodyLarge),
+              const SizedBox(height: Space.xl),
+              TextFormField(
+                controller: _loginId,
+                autofillHints: const [AutofillHints.username],
+                textInputAction: TextInputAction.done,
+                onFieldSubmitted: (_) => _start(),
+                validator: required,
+                decoration: InputDecoration(labelText: l.loginIdLabel),
               ),
-            ),
-          ),
+              if (_error != null) ...[const SizedBox(height: Space.lg), FormErrorBanner(_error!)],
+              const SizedBox(height: Space.xl),
+              BusyButton(label: l.resetContinue, busy: _busy, onPressed: _start),
+            ] else if (expired) ...[
+              FormErrorBanner(l.resetExpired),
+              const SizedBox(height: Space.xl),
+              FilledButton(onPressed: _startOver, child: Text(l.resetStartOver)),
+            ] else ...[
+              Text(l.resetBotHint, style: context.text.bodyLarge),
+              const SizedBox(height: Space.lg),
+              OutlinedButton.icon(
+                onPressed: _openBot,
+                icon: const Icon(Icons.send_rounded),
+                label: Text(l.resetOpenTelegram),
+              ),
+              const SizedBox(height: Space.sm),
+              Text(
+                l.resetExpiresIn(_mmss(_left)),
+                textAlign: TextAlign.center,
+                style: context.text.bodySmall?.copyWith(color: context.colors.onSurfaceVariant),
+              ),
+              const SizedBox(height: Space.xl),
+              TextFormField(
+                controller: _code,
+                keyboardType: TextInputType.number,
+                // Numeric keyboards show no "next" key unless asked.
+                textInputAction: TextInputAction.next,
+                autofillHints: const [AutofillHints.oneTimeCode],
+                maxLength: 6,
+                validator: (v) => RegExp(r'^\d{6}$').hasMatch(v?.trim() ?? '') ? null : l.resetCodeInvalid,
+                decoration: InputDecoration(labelText: l.resetCodeLabel, counterText: ''),
+              ),
+              const SizedBox(height: Space.lg),
+              PasswordField(
+                controller: _password,
+                label: l.newPasswordLabel,
+                autofillHints: const [AutofillHints.newPassword],
+                errorText: _passwordError,
+                validator: (v) => (v ?? '').length < 8 ? l.passwordTooShort : null,
+              ),
+              const SizedBox(height: Space.lg),
+              PasswordField(
+                controller: _confirm,
+                label: l.confirmPasswordLabel,
+                autofillHints: const [AutofillHints.newPassword],
+                textInputAction: TextInputAction.done,
+                onSubmitted: (_) => _confirmReset(),
+                validator: (v) => v != _password.text ? l.passwordsDontMatch : null,
+              ),
+              if (_error != null) ...[const SizedBox(height: Space.lg), FormErrorBanner(_error!)],
+              const SizedBox(height: Space.xl),
+              BusyButton(label: l.resetSubmit, busy: _busy, onPressed: _confirmReset),
+              TextButton(onPressed: _busy ? null : _startOver, child: Text(l.resetStartOver)),
+            ],
+          ],
         ),
       ),
     );

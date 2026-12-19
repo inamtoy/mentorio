@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import '../api/api_exception.dart';
 import '../data/cached_fetch.dart';
 import '../format/formats.dart';
-import '../glass/glass_mode.dart';
 import '../l10n.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
@@ -56,7 +55,7 @@ class SkeletonList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SliverPadding(
-      padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+      padding: const EdgeInsets.symmetric(horizontal: Space.page),
       sliver: SliverList.separated(
         itemCount: count,
         separatorBuilder: (_, _) => const SizedBox(height: Space.md),
@@ -85,7 +84,7 @@ class _SkeletonBoxState extends State<SkeletonBox> with SingleTickerProviderStat
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final still = GlassScope.of(context).reduceMotion || MediaQuery.disableAnimationsOf(context);
+    final still = MediaQuery.disableAnimationsOf(context);
     if (still) {
       _pulse.value = 0.7;
       _pulse.stop();
@@ -183,14 +182,13 @@ class ErrorState extends StatelessWidget {
   }
 }
 
-/// Shown above cached data: offline, and how old the data is.
 /// A refresh failed while earlier data is still on screen.
 class RefreshFailedNotice extends StatelessWidget {
   const RefreshFailedNotice({
     super.key,
     required this.error,
     required this.onRetry,
-    this.padding = const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.md),
+    this.padding = const EdgeInsets.fromLTRB(Space.page, 0, Space.page, Space.md),
   });
   final Object error;
   final VoidCallback onRetry;
@@ -230,6 +228,7 @@ class RefreshFailedNotice extends StatelessWidget {
   }
 }
 
+/// Shown above cached data: offline, and how old the data is.
 class StaleNotice extends StatelessWidget {
   const StaleNotice({super.key, required this.savedAt});
   final DateTime savedAt;
@@ -239,7 +238,7 @@ class StaleNotice extends StatelessWidget {
     final l = context.l10n;
     final warning = context.status.warning;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.md),
+      padding: const EdgeInsets.fromLTRB(Space.page, 0, Space.page, Space.md),
       child: Semantics(
         liveRegion: true,
         child: Container(
@@ -277,41 +276,22 @@ class StatusChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: Space.sm, vertical: 3),
+      padding: const EdgeInsets.symmetric(horizontal: Space.sm, vertical: Space.xs),
       decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(Radii.pill)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           if (icon != null) ...[Icon(icon, size: 14, color: color), const SizedBox(width: 4)],
-          Text(
-            label,
-            style: context.text.labelMedium?.copyWith(color: color, fontWeight: FontWeight.w600),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: context.text.labelMedium?.copyWith(color: color, fontWeight: FontWeight.w600),
+            ),
           ),
         ],
       ),
     );
   }
-}
-
-/// Section heading inside a page.
-class SectionHeader extends StatelessWidget {
-  const SectionHeader(this.text, {super.key, this.trailing});
-  final String text;
-  final Widget? trailing;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(Space.lg + Space.xs, Space.lg, Space.lg, Space.sm),
-    child: Row(
-      children: [
-        Expanded(
-          child: Semantics(
-            header: true,
-            child: Text(text, style: context.text.titleSmall?.copyWith(color: context.colors.onSurfaceVariant)),
-          ),
-        ),
-        ?trailing,
-      ],
-    ),
-  );
 }

@@ -104,7 +104,7 @@ abstract class AppLocalizations {
   /// No description provided for @loginSubtitle.
   ///
   /// In uz, this message translates to:
-  /// **'Oʻquv markazingiz bergan login ID va parol bilan kiring'**
+  /// **'Oʻquv markazingiz bergan maʼlumotlar bilan kiring'**
   String get loginSubtitle;
 
   /// No description provided for @loginIdLabel.
@@ -112,12 +112,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Login ID'**
   String get loginIdLabel;
-
-  /// No description provided for @loginIdHint.
-  ///
-  /// In uz, this message translates to:
-  /// **'Login ID ni kiriting'**
-  String get loginIdHint;
 
   /// No description provided for @passwordLabel.
   ///
@@ -470,7 +464,7 @@ abstract class AppLocalizations {
   /// No description provided for @themeSystem.
   ///
   /// In uz, this message translates to:
-  /// **'Tizim boʻyicha'**
+  /// **'Tizim'**
   String get themeSystem;
 
   /// No description provided for @themeLight.
@@ -484,48 +478,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Qorongʻi'**
   String get themeDark;
-
-  /// No description provided for @glassEffect.
-  ///
-  /// In uz, this message translates to:
-  /// **'Shisha effekti'**
-  String get glassEffect;
-
-  /// No description provided for @glassAuto.
-  ///
-  /// In uz, this message translates to:
-  /// **'Avtomatik'**
-  String get glassAuto;
-
-  /// No description provided for @glassFull.
-  ///
-  /// In uz, this message translates to:
-  /// **'Toʻliq'**
-  String get glassFull;
-
-  /// No description provided for @glassSimple.
-  ///
-  /// In uz, this message translates to:
-  /// **'Oddiy'**
-  String get glassSimple;
-
-  /// No description provided for @glassOff.
-  ///
-  /// In uz, this message translates to:
-  /// **'Oʻchiq'**
-  String get glassOff;
-
-  /// No description provided for @glassAutoHint.
-  ///
-  /// In uz, this message translates to:
-  /// **'Qurilma sekinlashsa, oddiy rejimga oʻtadi'**
-  String get glassAutoHint;
-
-  /// No description provided for @glassHighContrast.
-  ///
-  /// In uz, this message translates to:
-  /// **'Tizimda yuqori kontrast yoqilgan: shisha oʻchirilgan'**
-  String get glassHighContrast;
 
   /// No description provided for @logout.
   ///
@@ -746,7 +698,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeOpenHomework.
   ///
   /// In uz, this message translates to:
-  /// **'Topshirilmagan vazifa'**
+  /// **'Vazifa qoldi'**
   String get homeOpenHomework;
 
   /// No description provided for @homeDueSoon.
@@ -1768,6 +1720,48 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Har kuni'**
   String get everyDay;
+
+  /// No description provided for @groupsCount.
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} ta guruh'**
+  String groupsCount(int count);
+
+  /// No description provided for @hwEmptyNewHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻqituvchi vazifa bersa, shu yerda chiqadi.'**
+  String get hwEmptyNewHint;
+
+  /// No description provided for @hwEmptySubmittedHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yuborgan javoblaringiz tekshirilguncha shu yerda turadi.'**
+  String get hwEmptySubmittedHint;
+
+  /// No description provided for @hwEmptyGradedHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oʻqituvchi baho qoʻygach, natija shu yerda koʻrinadi.'**
+  String get hwEmptyGradedHint;
+
+  /// No description provided for @forgotPasswordHelp.
+  ///
+  /// In uz, this message translates to:
+  /// **'Parolni Telegram orqali oʻzingiz tiklang yoki oʻquv markazingiz administratoriga murojaat qiling'**
+  String get forgotPasswordHelp;
+
+  /// No description provided for @understood.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tushunarli'**
+  String get understood;
+
+  /// No description provided for @resetViaTelegram.
+  ///
+  /// In uz, this message translates to:
+  /// **'Telegram orqali tiklash'**
+  String get resetViaTelegram;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

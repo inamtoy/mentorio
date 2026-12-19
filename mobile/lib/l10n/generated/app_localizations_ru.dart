@@ -15,13 +15,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get loginTitle => 'Добро пожаловать';
 
   @override
-  String get loginSubtitle => 'Войдите с логином и паролем, которые выдал ваш учебный центр';
+  String get loginSubtitle => 'Войдите с данными от учебного центра';
 
   @override
   String get loginIdLabel => 'Логин';
-
-  @override
-  String get loginIdHint => 'Введите логин ID';
 
   @override
   String get passwordLabel => 'Пароль';
@@ -204,34 +201,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get theme => 'Тема';
 
   @override
-  String get themeSystem => 'Как в системе';
+  String get themeSystem => 'Система';
 
   @override
   String get themeLight => 'Светлая';
 
   @override
   String get themeDark => 'Тёмная';
-
-  @override
-  String get glassEffect => 'Эффект стекла';
-
-  @override
-  String get glassAuto => 'Авто';
-
-  @override
-  String get glassFull => 'Полный';
-
-  @override
-  String get glassSimple => 'Простой';
-
-  @override
-  String get glassOff => 'Выключен';
-
-  @override
-  String get glassAutoHint => 'Переключится на простой режим, если устройство тормозит';
-
-  @override
-  String get glassHighContrast => 'В системе включён высокий контраст: стекло выключено';
 
   @override
   String get logout => 'Выйти';
@@ -348,7 +324,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get homeAttendance => 'Посещаемость';
 
   @override
-  String get homeOpenHomework => 'Невыполненные задания';
+  String get homeOpenHomework => 'Осталось сдать';
 
   @override
   String get homeDueSoon => 'Скоро сдавать';
@@ -920,4 +896,34 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get everyDay => 'Ежедневно';
+
+  @override
+  String groupsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count групп',
+      few: '$count группы',
+      one: '$count группа',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hwEmptyNewHint => 'Когда учитель задаст работу, она появится здесь.';
+
+  @override
+  String get hwEmptySubmittedHint => 'Отправленные ответы ждут проверки здесь.';
+
+  @override
+  String get hwEmptyGradedHint => 'Когда учитель поставит оценку, она появится здесь.';
+
+  @override
+  String get forgotPasswordHelp => 'Восстановите пароль через Telegram или обратитесь к администратору учебного центра';
+
+  @override
+  String get understood => 'Понятно';
+
+  @override
+  String get resetViaTelegram => 'Восстановить через Telegram';
 }

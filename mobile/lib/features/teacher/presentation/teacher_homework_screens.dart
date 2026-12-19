@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../../../core/glass/glass_container.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -11,10 +12,13 @@ import '../../../core/glass/glass_backdrop.dart';
 import '../../../core/l10n.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/tokens.dart';
+import '../../../core/widgets/app_segmented_control.dart';
 import '../../../core/widgets/async_states.dart';
 import '../../../core/widgets/form_widgets.dart';
 import '../../../core/widgets/glass_dialog.dart';
 import '../../../core/widgets/glass_page.dart';
+import '../../../core/widgets/section_header.dart';
+import '../../../core/widgets/task_card.dart';
 import '../../homework/data/homework_repository.dart';
 import '../../homework/domain/homework.dart';
 import '../../homework/presentation/attachment_tile.dart';
@@ -73,20 +77,15 @@ class _TeacherHomeworkScreenState extends ConsumerState<TeacherHomeworkScreen> {
       ],
       slivers: [
         SliverPadding(
-          padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.md),
+          padding: const EdgeInsets.fromLTRB(Space.page, 0, Space.page, Space.md),
           sliver: SliverToBoxAdapter(
-            child: SegmentedButton<_Filter>(
-              showSelectedIcon: false,
-              expandedInsets: EdgeInsets.zero,
+            child: AppSegmentedControl<_Filter>(
               segments: [
-                ButtonSegment(
-                  value: _Filter.toGrade,
-                  label: Text(toGrade == 0 ? l.thwFilterToGrade : '${l.thwFilterToGrade} · $toGrade'),
-                ),
-                ButtonSegment(value: _Filter.all, label: Text(l.thwFilterAll)),
+                AppSegment(_Filter.toGrade, l.thwFilterToGrade, count: toGrade),
+                AppSegment(_Filter.all, l.thwFilterAll),
               ],
-              selected: {_filter},
-              onSelectionChanged: (v) => setState(() => _filter = v.first),
+              selected: _filter,
+              onChanged: (v) => setState(() => _filter = v),
             ),
           ),
         ),
@@ -116,7 +115,7 @@ class _TeacherHomeworkScreenState extends ConsumerState<TeacherHomeworkScreen> {
             }
             return [
               SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+                padding: const EdgeInsets.symmetric(horizontal: Space.page),
                 sliver: SliverList.separated(
                   itemCount: shown.length,
                   separatorBuilder: (_, _) => const SizedBox(height: Space.md),
@@ -143,50 +142,23 @@ class _AssignmentCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final a = item.assignment;
-    final muted = context.colors.onSurfaceVariant;
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(Space.lg),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(a.title, style: context.text.titleMedium, maxLines: 2, overflow: TextOverflow.ellipsis),
-                    Text(a.groupName, style: context.text.bodyMedium?.copyWith(color: muted)),
-                    const SizedBox(height: Space.sm),
-                    Wrap(
-                      spacing: Space.sm,
-                      runSpacing: Space.xs,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        if (item.ungraded > 0)
-                          StatusChip(
-                            label: l.thwToGrade(item.ungraded),
-                            color: context.status.warning,
-                            icon: Icons.rate_review_outlined,
-                          )
-                        else if (item.submissions.isNotEmpty)
-                          StatusChip(label: l.thwAllGraded, color: context.status.success, icon: Icons.check_rounded),
-                        if (!a.isActive) StatusChip(label: l.hwClosed, color: context.status.neutral),
-                        Text(
-                          '${l.hwDue(formatIsoDate(a.dueDate))} · ${l.thwHandedIn(item.submissions.length)}',
-                          style: context.text.bodySmall?.copyWith(color: muted),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              Icon(Icons.chevron_right_rounded, color: muted),
-            ],
-          ),
-        ),
-      ),
+    return TaskCard(
+      title: a.title,
+      group: a.groupName,
+      chips: [
+        if (item.ungraded > 0)
+          StatusChip(
+            label: l.thwToGrade(item.ungraded),
+            color: context.status.warning,
+            icon: Icons.rate_review_outlined,
+          )
+        else if (item.submissions.isNotEmpty)
+          StatusChip(label: l.thwAllGraded, color: context.status.success, icon: Icons.check_rounded),
+        if (!a.isActive) StatusChip(label: l.hwClosed, color: context.status.neutral),
+      ],
+      due: '${l.hwDue(formatIsoDate(a.dueDate))} · ${l.thwHandedIn(item.submissions.length)}',
+      hasFiles: a.attachments.isNotEmpty,
+      onTap: onTap,
     );
   }
 }
@@ -248,7 +220,7 @@ class TeacherAssignmentScreen extends ConsumerWidget {
 
             return [
               SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+                padding: const EdgeInsets.symmetric(horizontal: Space.page),
                 sliver: SliverToBoxAdapter(
                   child: InfoPanel(
                     children: [
@@ -286,7 +258,7 @@ class TeacherAssignmentScreen extends ConsumerWidget {
                 const SkeletonList(count: 4, itemHeight: 64)
               else
                 SliverPadding(
-                  padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+                  padding: const EdgeInsets.symmetric(horizontal: Space.page),
                   sliver: SliverList.separated(
                     itemCount: rows.length,
                     separatorBuilder: (_, _) => const SizedBox(height: Space.sm),
@@ -325,8 +297,7 @@ class _SubmissionRow extends StatelessWidget {
         : s.isGraded
         ? Text('${s.score} / $maxScore', style: context.text.titleMedium?.copyWith(color: context.status.success))
         : StatusChip(label: l.thwNeedsGrade, color: context.status.warning);
-    return Card(
-      clipBehavior: Clip.antiAlias,
+    return GlassCard(
       child: InkWell(
         onTap: onTap,
         child: ConstrainedBox(
@@ -487,7 +458,7 @@ class _GradeScreenState extends ConsumerState<GradeScreen> {
           showBack: true,
           slivers: [
             SliverPadding(
-              padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+              padding: const EdgeInsets.symmetric(horizontal: Space.page),
               sliver: SliverList.list(
                 children: [
                   InfoPanel(
@@ -589,6 +560,7 @@ class _AssignmentCreateScreenState extends ConsumerState<AssignmentCreateScreen>
       initialDate: current,
       firstDate: today,
       lastDate: today.add(const Duration(days: 365)),
+      barrierColor: kModalBarrierColor,
     );
     if (picked != null) _draft.update((d) => d.dueDate = isoDate(picked));
   }
@@ -659,7 +631,7 @@ class _AssignmentCreateScreenState extends ConsumerState<AssignmentCreateScreen>
                   )
                 else
                   SliverPadding(
-                    padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+                    padding: const EdgeInsets.symmetric(horizontal: Space.page),
                     sliver: SliverList.list(
                       children: [
                         DropdownButtonFormField<String>(

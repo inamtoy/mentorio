@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/format/formats.dart';
 import '../../../core/l10n.dart';
 import '../../../core/theme/tokens.dart';
+import '../../../core/widgets/app_segmented_control.dart';
 import '../../../core/widgets/async_states.dart';
 import '../../../core/widgets/glass_page.dart';
 import '../../student/data/student_providers.dart';
@@ -41,31 +42,21 @@ class _HomeworkScreenState extends ConsumerState<HomeworkScreen> {
     final items = homework.value?.data ?? const <HomeworkItem>[];
     int count(HomeworkStatus s) => items.where((i) => i.status == s).length;
 
-    String label(HomeworkStatus s, String text) {
-      final n = count(s);
-      return n == 0 ? text : '$text · $n';
-    }
-
     return GlassPage(
       title: l.navHomework,
       onRefresh: _refresh,
       slivers: [
         SliverPadding(
-          padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.md),
+          padding: const EdgeInsets.fromLTRB(Space.page, 0, Space.page, Space.md),
           sliver: SliverToBoxAdapter(
-            child: SegmentedButton<HomeworkStatus>(
-              showSelectedIcon: false,
-              expandedInsets: EdgeInsets.zero,
+            child: AppSegmentedControl<HomeworkStatus>(
               segments: [
-                ButtonSegment(value: HomeworkStatus.fresh, label: Text(label(HomeworkStatus.fresh, l.hwTabNew))),
-                ButtonSegment(
-                  value: HomeworkStatus.submitted,
-                  label: Text(label(HomeworkStatus.submitted, l.hwTabSubmitted)),
-                ),
-                ButtonSegment(value: HomeworkStatus.graded, label: Text(label(HomeworkStatus.graded, l.hwTabGraded))),
+                AppSegment(HomeworkStatus.fresh, l.hwTabNew, count: count(HomeworkStatus.fresh)),
+                AppSegment(HomeworkStatus.submitted, l.hwTabSubmitted, count: count(HomeworkStatus.submitted)),
+                AppSegment(HomeworkStatus.graded, l.hwTabGraded, count: count(HomeworkStatus.graded)),
               ],
-              selected: {_tab},
-              onSelectionChanged: (v) => setState(() => _tab = v.first),
+              selected: _tab,
+              onChanged: (v) => setState(() => _tab = v),
             ),
           ),
         ),
@@ -87,6 +78,11 @@ class _HomeworkScreenState extends ConsumerState<HomeworkScreen> {
                         HomeworkStatus.submitted => l.hwEmptySubmitted,
                         HomeworkStatus.graded => l.hwEmptyGraded,
                       },
+                      body: switch (_tab) {
+                        HomeworkStatus.fresh => l.hwEmptyNewHint,
+                        HomeworkStatus.submitted => l.hwEmptySubmittedHint,
+                        HomeworkStatus.graded => l.hwEmptyGradedHint,
+                      },
                     ),
                   ),
                 ),
@@ -94,7 +90,7 @@ class _HomeworkScreenState extends ConsumerState<HomeworkScreen> {
             }
             return [
               SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+                padding: const EdgeInsets.symmetric(horizontal: Space.page),
                 sliver: SliverList.separated(
                   itemCount: shown.length,
                   separatorBuilder: (_, _) => const SizedBox(height: Space.md),

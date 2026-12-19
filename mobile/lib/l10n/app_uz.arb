@@ -2,9 +2,8 @@
   "@@locale": "uz",
   "appTitle": "Mentorio",
   "loginTitle": "Xush kelibsiz",
-  "loginSubtitle": "Oʻquv markazingiz bergan login ID va parol bilan kiring",
+  "loginSubtitle": "Oʻquv markazingiz bergan maʼlumotlar bilan kiring",
   "loginIdLabel": "Login ID",
-  "loginIdHint": "Login ID ni kiriting",
   "passwordLabel": "Parol",
   "showPassword": "Parolni koʻrsatish",
   "hidePassword": "Parolni yashirish",
@@ -77,16 +76,9 @@
   "languageUz": "Oʻzbekcha",
   "languageRu": "Русский",
   "theme": "Mavzu",
-  "themeSystem": "Tizim boʻyicha",
+  "themeSystem": "Tizim",
   "themeLight": "Yorugʻ",
   "themeDark": "Qorongʻi",
-  "glassEffect": "Shisha effekti",
-  "glassAuto": "Avtomatik",
-  "glassFull": "Toʻliq",
-  "glassSimple": "Oddiy",
-  "glassOff": "Oʻchiq",
-  "glassAutoHint": "Qurilma sekinlashsa, oddiy rejimga oʻtadi",
-  "glassHighContrast": "Tizimda yuqori kontrast yoqilgan: shisha oʻchirilgan",
   "logout": "Chiqish",
   "logoutConfirmTitle": "Hisobdan chiqasizmi?",
   "logoutConfirmBody": "Ushbu qurilmadagi maʼlumotlar oʻchiriladi.",
@@ -144,7 +136,7 @@
   "homeNoUpcoming": "Yaqin ikki hafta ichida dars yoʻq",
   "homeProgress": "Koʻrsatkichlar",
   "homeAttendance": "Davomat",
-  "homeOpenHomework": "Topshirilmagan vazifa",
+  "homeOpenHomework": "Vazifa qoldi",
   "homeDueSoon": "Muddati yaqin vazifalar",
   "homeNothingDue": "Yaqin bir hafta ichida topshiriladigan vazifa yoʻq",
   "hwTabNew": "Yangi",
@@ -463,5 +455,19 @@
   "thwCreateButton": "Vazifani berish",
   "thwCreated": "Vazifa berildi",
   "thwLeaveTitle": "Vazifa saqlanmaydi",
-  "everyDay": "Har kuni"
+  "everyDay": "Har kuni",
+  "groupsCount": "{count} ta guruh",
+  "hwEmptyNewHint": "Oʻqituvchi vazifa bersa, shu yerda chiqadi.",
+  "hwEmptySubmittedHint": "Yuborgan javoblaringiz tekshirilguncha shu yerda turadi.",
+  "hwEmptyGradedHint": "Oʻqituvchi baho qoʻygach, natija shu yerda koʻrinadi.",
+  "@groupsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "forgotPasswordHelp": "Parolni Telegram orqali oʻzingiz tiklang yoki oʻquv markazingiz administratoriga murojaat qiling",
+  "understood": "Tushunarli",
+  "resetViaTelegram": "Telegram orqali tiklash"
 }

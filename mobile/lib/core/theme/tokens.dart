@@ -29,9 +29,12 @@ abstract final class LightPalette {
   static const outline = Color(0xFFE2E8F0);
   static const primary = BrandColors.indigo; // 6.6:1 on white
   static const onPrimary = Color(0xFFFFFFFF);
-  static const success = Color(0xFF15803D); // 5.0:1
-  static const danger = Color(0xFFDC2626); // 4.8:1
-  static const warning = Color(0xFFB45309); // 5.0:1
+  // Dark enough for text on a chip tinted with the same color.
+  static const success = Color(0xFF166534); // 7.1:1
+  static const danger = Color(0xFFB91C1C); // 6.5:1
+  static const warning = Color(0xFF9A3412); // 7.3:1
+  static const amber = Color(0xFFD97706); // 3.2:1, graphics only
+  static const field = Color(0xFFF5F5F8);
 }
 
 abstract final class DarkPalette {
@@ -45,7 +48,8 @@ abstract final class DarkPalette {
   static const onPrimary = Color(0xFF160B45); // 7.6:1 on primary
   static const success = Color(0xFF4ADE80); // 9.8:1
   static const danger = Color(0xFFF87171); // 6.2:1
-  static const warning = Color(0xFFFBBF24); // 10.2:1
+  static const warning = Color(0xFFFDBA74); // 10:1
+  static const amber = Color(0xFFFBBF24); // 10.2:1
 }
 
 /// Spacing scale (dp) — use these, not ad-hoc numbers.
@@ -56,15 +60,27 @@ abstract final class Space {
   static const lg = 16.0;
   static const xl = 24.0;
   static const xxl = 32.0;
+
+  /// Side margin of every page.
+  static const page = 20.0;
 }
 
 abstract final class Radii {
+  /// The indicator inside a segmented control.
   static const sm = 10.0;
+
+  /// Buttons, inputs, segmented controls.
   static const md = 14.0;
+
+  /// Cards and dialogs.
   static const lg = 20.0;
-  static const xl = 28.0;
+
+  /// Chips, badges, the tab bar.
   static const pill = 999.0;
 }
 
 /// Minimum touch target (Material / accessibility guidance).
 const double kMinTouchTarget = 48;
+
+/// Behind every dialog and bottom sheet: black, 35%.
+const kModalBarrierColor = Color(0x59000000);

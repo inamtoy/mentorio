@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/glass/glass_container.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -59,7 +60,7 @@ class HomeworkDetailScreen extends ConsumerWidget {
             }
             return [
               SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+                padding: const EdgeInsets.symmetric(horizontal: Space.page),
                 sliver: SliverList.list(
                   children: _sections(context, item, today, offline: homework.value!.isStale || homework.hasError),
                 ),
@@ -174,7 +175,7 @@ class InfoPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: Space.md),
-    child: Card(
+    child: GlassCard(
       child: Padding(
         padding: const EdgeInsets.all(Space.lg),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
@@ -212,11 +213,8 @@ class _GradePanel extends StatelessWidget {
     final success = context.status.success;
     return Padding(
       padding: const EdgeInsets.only(bottom: Space.md),
-      child: Card(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Radii.lg),
-          side: BorderSide(color: success.withValues(alpha: 0.5)),
-        ),
+      child: GlassCard(
+        borderColor: success.withValues(alpha: 0.5),
         child: Padding(
           padding: const EdgeInsets.all(Space.lg),
           child: Column(

@@ -13,8 +13,11 @@ class PasswordField extends StatefulWidget {
     this.validator,
     this.textInputAction = TextInputAction.next,
     this.onSubmitted,
+    this.onChanged,
     this.autofillHints = const [AutofillHints.password],
     this.errorText,
+    this.enabled = true,
+    this.scrollPadding = const EdgeInsets.all(20),
   });
 
   final TextEditingController controller;
@@ -22,8 +25,13 @@ class PasswordField extends StatefulWidget {
   final FormFieldValidator<String>? validator;
   final TextInputAction textInputAction;
   final ValueChanged<String>? onSubmitted;
+  final ValueChanged<String>? onChanged;
   final Iterable<String> autofillHints;
   final String? errorText;
+  final bool enabled;
+
+  /// Room kept around the caret when the keyboard opens.
+  final EdgeInsets scrollPadding;
 
   @override
   State<PasswordField> createState() => _PasswordFieldState();
@@ -37,17 +45,19 @@ class _PasswordFieldState extends State<PasswordField> {
     final l = context.l10n;
     return TextFormField(
       controller: widget.controller,
+      enabled: widget.enabled,
+      scrollPadding: widget.scrollPadding,
       obscureText: _obscure,
       enableSuggestions: false,
       autocorrect: false,
       autofillHints: widget.autofillHints,
       textInputAction: widget.textInputAction,
       onFieldSubmitted: widget.onSubmitted,
+      onChanged: widget.onChanged,
       validator: widget.validator,
       decoration: InputDecoration(
         labelText: widget.label,
         errorText: widget.errorText,
-        errorMaxLines: 3,
         // Out of the focus order, so the keyboard's "next" key moves on to
         // the next field instead of landing on this button (where a second
         // press toggled visibility). Still tappable and read by TalkBack.
@@ -106,36 +116,14 @@ class BusyButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
     return FilledButton(
+      // Busy is not "unavailable": keep the primary color behind the spinner.
+      style: busy ? FilledButton.styleFrom(disabledBackgroundColor: colors.primary) : null,
       onPressed: busy ? null : onPressed,
       child: busy
-          ? SizedBox.square(
-              dimension: 22,
-              child: CircularProgressIndicator(strokeWidth: 2.4, color: context.colors.onPrimary),
-            )
+          ? SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.4, color: colors.onPrimary))
           : Text(label),
-    );
-  }
-}
-
-/// Opaque card used for forms (glass is for floating layers only).
-class FormCard extends StatelessWidget {
-  const FormCard({super.key, required this.child});
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(Space.xl),
-      decoration: BoxDecoration(
-        color: context.colors.surface,
-        borderRadius: BorderRadius.circular(Radii.xl),
-        border: Border.all(color: context.colors.outlineVariant),
-        boxShadow: [
-          BoxShadow(color: context.glassTokens.shadow, blurRadius: 30, spreadRadius: -12, offset: const Offset(0, 14)),
-        ],
-      ),
-      child: child,
     );
   }
 }

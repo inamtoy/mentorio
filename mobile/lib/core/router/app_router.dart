@@ -69,7 +69,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.startup, builder: (_, _) => const StartupScreen()),
       GoRoute(
         path: Routes.login,
-        builder: (_, state) => LoginScreen(notice: state.extra is String ? state.extra! as String : null),
+        // A short fade: RoleShell is already blank by the time this runs.
+        pageBuilder: (_, state) => CustomTransitionPage(
+          key: state.pageKey,
+          transitionDuration: const Duration(milliseconds: 200),
+          reverseTransitionDuration: const Duration(milliseconds: 200),
+          transitionsBuilder: (_, animation, _, child) => FadeTransition(opacity: animation, child: child),
+          child: LoginScreen(notice: state.extra is String ? state.extra! as String : null),
+        ),
       ),
       GoRoute(path: Routes.forgotPassword, builder: (_, _) => const ForgotPasswordScreen()),
       GoRoute(path: Routes.unsupported, builder: (_, _) => const UnsupportedRoleScreen()),

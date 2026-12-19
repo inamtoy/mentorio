@@ -1,8 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/physics.dart';
 
-import 'glass_mode.dart';
-
 /// Shrinks slightly on press and springs back. Still when the system asks
 /// for reduced motion.
 class Pressable extends StatefulWidget {
@@ -22,7 +20,7 @@ class _PressableState extends State<Pressable> with SingleTickerProviderStateMix
   late final AnimationController _c = AnimationController.unbounded(vsync: this, value: 1);
 
   void _animateTo(double target) {
-    if (GlassScope.of(context).reduceMotion || MediaQuery.disableAnimationsOf(context)) {
+    if (MediaQuery.disableAnimationsOf(context)) {
       _c.value = 1;
       return;
     }

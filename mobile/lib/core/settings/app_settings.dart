@@ -4,20 +4,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// The user's "Glass effect" choice in Profile. [auto] lets the app pick
-/// [full] or [simple] from how the device copes (see GlassController).
-enum GlassPreference { auto, full, simple, off }
-
 class AppSettings {
-  const AppSettings({this.locale, this.themeMode = ThemeMode.system, this.glass = GlassPreference.auto});
+  const AppSettings({this.locale, this.themeMode = ThemeMode.system});
 
   /// null until chosen: then the signed-in user's server language, then uz.
   final Locale? locale;
   final ThemeMode themeMode;
-  final GlassPreference glass;
 
-  AppSettings copyWith({Locale? locale, ThemeMode? themeMode, GlassPreference? glass}) =>
-      AppSettings(locale: locale ?? this.locale, themeMode: themeMode ?? this.themeMode, glass: glass ?? this.glass);
+  AppSettings copyWith({Locale? locale, ThemeMode? themeMode}) =>
+      AppSettings(locale: locale ?? this.locale, themeMode: themeMode ?? this.themeMode);
 }
 
 const supportedLanguageCodes = ['uz', 'ru'];
@@ -31,7 +26,6 @@ final appSettingsProvider = NotifierProvider<AppSettingsController, AppSettings>
 class AppSettingsController extends Notifier<AppSettings> {
   static const _localeKey = 'settings.locale';
   static const _themeKey = 'settings.theme';
-  static const _glassKey = 'settings.glass';
 
   SharedPreferencesAsync get _prefs => ref.read(settingsPrefsProvider);
 
@@ -42,13 +36,13 @@ class AppSettingsController extends Notifier<AppSettings> {
   }
 
   Future<void> _load() async {
+    // Left over from versions with a choice of glass effect.
+    await _prefs.clear(allowList: {'settings.glass', 'glass.autoDemoted'});
     final code = await _prefs.getString(_localeKey);
     final theme = await _prefs.getString(_themeKey);
-    final glass = await _prefs.getString(_glassKey);
     state = AppSettings(
       locale: supportedLanguageCodes.contains(code) ? Locale(code!) : null,
       themeMode: ThemeMode.values.firstWhere((m) => m.name == theme, orElse: () => ThemeMode.system),
-      glass: GlassPreference.values.firstWhere((g) => g.name == glass, orElse: () => GlassPreference.auto),
     );
   }
 
@@ -66,10 +60,5 @@ class AppSettingsController extends Notifier<AppSettings> {
   Future<void> setThemeMode(ThemeMode mode) async {
     state = state.copyWith(themeMode: mode);
     await _prefs.setString(_themeKey, mode.name);
-  }
-
-  Future<void> setGlass(GlassPreference glass) async {
-    state = state.copyWith(glass: glass);
-    await _prefs.setString(_glassKey, glass.name);
   }
 }

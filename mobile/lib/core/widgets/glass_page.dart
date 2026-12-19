@@ -1,14 +1,18 @@
+import 'dart:ui' show lerpDouble;
+
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../glass/glass_mode.dart';
-import '../glass/glass_surface.dart';
+import '../glass/glass_container.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
 import 'brand.dart';
 
-/// A tab page: a pinned title bar that turns into a floating glass panel
-/// only once content scrolls under it, then the page's slivers. Content
-/// itself stays on opaque surfaces; bottom padding clears the glass tab bar.
+/// Every scrolling page: a pinned header whose large title shrinks as
+/// scrolling starts, while a glass background fades in under it (status bar
+/// included), then the page's slivers. The bottom padding clears the
+/// floating tab bar: with `extendBody`, the shell's Scaffold reports the
+/// bar's height plus the system inset as bottom padding.
 class GlassPage extends StatelessWidget {
   const GlassPage({
     super.key,
@@ -20,7 +24,7 @@ class GlassPage extends StatelessWidget {
     this.showBack = false,
   });
 
-  /// A back button before the title, for pages pushed inside a tab.
+  /// A back button above the title, for pages pushed inside a tab.
   final bool showBack;
   final String title;
   final List<Widget> slivers;
@@ -28,107 +32,141 @@ class GlassPage extends StatelessWidget {
   final List<Widget> actions;
   final RefreshCallback? onRefresh;
 
+  static const double barHeight = 56;
+
+  double get _expandedHeight => showBack ? barHeight + 48 : barHeight + Space.lg;
+
   @override
   Widget build(BuildContext context) {
-    final top = MediaQuery.paddingOf(context).top;
-    final bottom = MediaQuery.paddingOf(context).bottom;
+    final padding = MediaQuery.paddingOf(context);
+    final dark = context.theme.brightness == Brightness.dark;
     final scroll = CustomScrollView(
       physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
       slivers: [
-        SliverPersistentHeader(
+        SliverAppBar(
           pinned: true,
-          delegate: _GlassHeaderDelegate(
-            topInset: top,
-            title: title,
-            showMark: showMark,
-            showBack: showBack,
-            actions: actions,
-            reduceMotion: GlassScope.of(context).reduceMotion,
-            // Resolved here, not in the delegate: a pinned header with an
-            // unchanged delegate isn't rebuilt on theme changes, which left
-            // a light-theme title on the dark background.
-            titleStyle: context.text.titleLarge,
-            glassMode: GlassScope.of(context).mode,
-          ),
+          automaticallyImplyLeading: false,
+          forceMaterialTransparency: true,
+          systemOverlayStyle: dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+          toolbarHeight: barHeight,
+          collapsedHeight: barHeight,
+          expandedHeight: _expandedHeight,
+          flexibleSpace: _Header(title: title, showMark: showMark, showBack: showBack, actions: actions),
         ),
-        ...slivers,
-        SliverToBoxAdapter(child: SizedBox(height: bottom + Space.lg)),
+        const SliverToBoxAdapter(child: SizedBox(height: Space.sm)),
+        for (final sliver in slivers)
+          // Landscape: keep content clear of a camera cut-out.
+          SliverPadding(
+            padding: EdgeInsets.only(left: padding.left, right: padding.right),
+            sliver: sliver,
+          ),
+        SliverToBoxAdapter(child: SizedBox(height: padding.bottom + Space.xl)),
       ],
     );
     if (onRefresh == null) return scroll;
-    return RefreshIndicator(edgeOffset: top + _GlassHeaderDelegate.barHeight, onRefresh: onRefresh!, child: scroll);
+    return RefreshIndicator(edgeOffset: padding.top + _expandedHeight, onRefresh: onRefresh!, child: scroll);
   }
 }
 
-class _GlassHeaderDelegate extends SliverPersistentHeaderDelegate {
-  _GlassHeaderDelegate({
-    required this.topInset,
-    required this.title,
-    required this.showMark,
-    required this.showBack,
-    required this.actions,
-    required this.reduceMotion,
-    required this.titleStyle,
-    required this.glassMode,
-  });
+class _Header extends StatelessWidget {
+  const _Header({required this.title, required this.showMark, required this.showBack, required this.actions});
 
-  static const barHeight = 60.0;
-
-  final double topInset;
   final String title;
   final bool showMark;
   final bool showBack;
   final List<Widget> actions;
-  final bool reduceMotion;
-  final TextStyle? titleStyle;
-  final GlassMode glassMode;
+
+  static const _largeSize = 28.0;
+  static const _smallSize = 18.0;
 
   @override
-  double get minExtent => topInset + barHeight + Space.sm;
+  Widget build(BuildContext context) {
+    final s = context.dependOnInheritedWidgetOfExactType<FlexibleSpaceBarSettings>()!;
+    // 0 = expanded, 1 = collapsed. Content first passes under the header at 1.
+    final t = ((s.maxExtent - s.currentExtent) / (s.maxExtent - s.minExtent)).clamp(0.0, 1.0);
+    final safe = MediaQuery.paddingOf(context);
+    const bar = GlassPage.barHeight;
+    final text = _Title(title, size: lerpDouble(_largeSize, _smallSize, t)!);
 
-  @override
-  double get maxExtent => minExtent;
-
-  @override
-  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
-    final row = SizedBox(
-      height: barHeight,
-      child: Padding(
-        padding: EdgeInsets.only(left: showBack ? Space.xs : Space.lg, right: Space.lg),
-        child: Row(
-          children: [
-            if (showBack) const BackButton(),
-            if (showMark) ...[const BrandMark(height: 22), const SizedBox(width: Space.md)],
-            Expanded(
-              child: Semantics(
-                header: true,
-                child: Text(title, style: titleStyle, maxLines: 1, overflow: TextOverflow.ellipsis),
-              ),
-            ),
-            ...actions,
-          ],
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        if (t > 0) GlassContainer(radius: 0, strength: t, child: const SizedBox.expand()),
+        Padding(
+          padding: EdgeInsets.only(top: safe.top, left: safe.left, right: safe.right),
+          child: MediaQuery.withClampedTextScaling(
+            // The header's height is fixed; its text is already the largest.
+            maxScaleFactor: 1.3,
+            child: showBack
+                ? Stack(
+                    children: [
+                      Positioned(
+                        left: Space.xs,
+                        right: Space.md,
+                        top: 0,
+                        height: bar,
+                        child: Row(children: [const BackButton(), const Spacer(), ...actions]),
+                      ),
+                      Positioned(
+                        // Clears the back button before rising next to it.
+                        left: lerpDouble(Space.page, Space.sm + kMinTouchTarget, (t * 2).clamp(0, 1)),
+                        right: lerpDouble(Space.page, actions.isEmpty ? Space.page : 96, t),
+                        top: lerpDouble(bar, 0, t),
+                        height: lerpDouble(48, bar, t),
+                        child: text,
+                      ),
+                    ],
+                  )
+                : Padding(
+                    padding: EdgeInsets.only(left: Space.page, right: actions.isEmpty ? Space.page : Space.md),
+                    child: Row(
+                      children: [
+                        if (showMark) ...[BrandMark(height: lerpDouble(28, 22, t)!), const SizedBox(width: Space.md)],
+                        Expanded(child: text),
+                        ...actions,
+                      ],
+                    ),
+                  ),
+          ),
         ),
-      ),
-    );
-    return Padding(
-      padding: EdgeInsets.fromLTRB(Space.sm, topInset + Space.xs, Space.sm, Space.xs),
-      child: AnimatedSwitcher(
-        duration: reduceMotion ? Duration.zero : const Duration(milliseconds: 180),
-        child: overlapsContent
-            ? GlassSurface(key: const ValueKey('glass'), borderRadius: Radii.lg, mode: glassMode, child: row)
-            : KeyedSubtree(key: const ValueKey('flat'), child: row),
-      ),
+      ],
     );
   }
+}
+
+/// One line. A long title first gets smaller (never below the collapsed
+/// size), and only then ends in "…".
+class _Title extends StatelessWidget {
+  const _Title(this.text, {required this.size});
+  final String text;
+  final double size;
 
   @override
-  bool shouldRebuild(_GlassHeaderDelegate old) =>
-      old.topInset != topInset ||
-      old.title != title ||
-      old.showMark != showMark ||
-      old.showBack != showBack ||
-      old.actions != actions ||
-      old.reduceMotion != reduceMotion ||
-      old.titleStyle != titleStyle ||
-      old.glassMode != glassMode;
+  Widget build(BuildContext context) {
+    final style = context.text.headlineSmall!.copyWith(fontSize: size);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final painter = TextPainter(
+          text: TextSpan(text: text, style: style),
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+          maxLines: 1,
+        )..layout();
+        final fitted = painter.width <= box.maxWidth ? size : size * box.maxWidth / painter.width * 0.98;
+        painter.dispose();
+        return Align(
+          alignment: Alignment.centerLeft,
+          child: Semantics(
+            header: true,
+            child: Text(
+              text,
+              style: style.copyWith(fontSize: fitted.clamp(_Header._smallSize, _Header._largeSize)),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        );
+      },
+    );
+  }
 }

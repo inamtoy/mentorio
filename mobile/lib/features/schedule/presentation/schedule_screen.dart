@@ -7,6 +7,7 @@ import '../../../core/l10n.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/async_states.dart';
 import '../../../core/widgets/glass_page.dart';
+import '../../../core/widgets/section_header.dart';
 import '../../student/data/student_providers.dart';
 import '../domain/lesson.dart';
 import 'lesson_tile.dart';
@@ -112,7 +113,7 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
               )
             else
               SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+                padding: const EdgeInsets.symmetric(horizontal: Space.page),
                 sliver: SliverList.separated(
                   itemCount: dayLessons.length,
                   separatorBuilder: (_, _) => const SizedBox(height: Space.md),

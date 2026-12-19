@@ -122,7 +122,7 @@ class _SubmissionEditorScreenState extends ConsumerState<SubmissionEditorScreen>
             showBack: true,
             slivers: [
               SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+                padding: const EdgeInsets.symmetric(horizontal: Space.page),
                 sliver: SliverList.list(
                   children: [
                     Text(item.assignment.title, style: context.text.titleMedium),

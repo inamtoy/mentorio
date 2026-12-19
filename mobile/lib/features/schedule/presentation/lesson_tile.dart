@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/glass/glass_container.dart';
 import '../../../core/format/formats.dart';
 import '../../../core/l10n.dart';
 import '../../../core/theme/app_theme.dart';
@@ -8,7 +9,7 @@ import '../../../core/widgets/async_states.dart';
 import '../domain/lesson.dart';
 
 /// One lesson in a day's list: times on the left, what/where/who on the
-/// right. Opaque card — list rows never get glass.
+/// right.
 class LessonTile extends StatelessWidget {
   const LessonTile({super.key, required this.lesson, this.showTeacher = true, this.highlight = false, this.footer});
 
@@ -38,14 +39,8 @@ class LessonTile extends StatelessWidget {
         lesson.title,
         if (cancelled) l.lessonCancelled,
       ].join(', '),
-      child: Card(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Radii.lg),
-          side: BorderSide(
-            color: highlight ? context.colors.primary : context.colors.outlineVariant,
-            width: highlight ? 1.5 : 1,
-          ),
-        ),
+      child: GlassCard(
+        borderColor: highlight ? context.colors.primary : null,
         // No Opacity on the card: it would push the chip's text below
         // 4.5:1 contrast. A cancelled lesson is muted through its colors.
         child: Padding(
@@ -54,7 +49,8 @@ class LessonTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
-                width: 56,
+                // Grows with the system text size, so times stay on one line.
+                width: MediaQuery.textScalerOf(context).scale(48),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -81,16 +77,23 @@ class LessonTile extends StatelessWidget {
                   children: [
                     Text(
                       lesson.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: context.text.titleMedium?.copyWith(
                         decoration: cancelled ? TextDecoration.lineThrough : null,
                         color: cancelled ? muted : null,
                       ),
                     ),
                     if (lesson.courseName != null && lesson.courseName != lesson.groupName)
-                      Text(lesson.groupName, style: context.text.bodyMedium?.copyWith(color: muted)),
+                      Text(
+                        lesson.groupName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: context.text.bodyMedium?.copyWith(color: muted),
+                      ),
                     if (details.isNotEmpty)
                       Padding(
-                        padding: const EdgeInsets.only(top: 2),
+                        padding: const EdgeInsets.only(top: Space.xs),
                         child: Text(details.join(' · '), style: context.text.bodyMedium?.copyWith(color: muted)),
                       ),
                     if (lesson.topic != null)

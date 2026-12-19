@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../theme/app_theme.dart';
 import '../theme/tokens.dart';
 
-/// The page background: the scaffold color plus three very faint blobs in
+/// The page background: the scaffold color plus three soft blobs in
 /// the logo's colors. Glass needs something behind it to blur, otherwise
 /// it reads as flat grey. Static gradients only — no blur, no animation —
 /// so it costs a few draw calls.
@@ -22,35 +22,37 @@ class GlassBackdrop extends StatelessWidget {
         children: [
           if (opacity > 0)
             IgnorePointer(
-              child: LayoutBuilder(
-                builder: (context, box) {
-                  final w = box.maxWidth;
-                  return Stack(
-                    children: [
-                      _Blob(
-                        color: BrandColors.violet,
-                        opacity: opacity,
-                        size: w * 0.95,
-                        left: -w * 0.35,
-                        top: -w * 0.25,
-                      ),
-                      _Blob(
-                        color: BrandColors.cyan,
-                        opacity: opacity,
-                        size: w * 0.8,
-                        right: -w * 0.35,
-                        top: box.maxHeight * 0.32,
-                      ),
-                      _Blob(
-                        color: BrandColors.blue,
-                        opacity: opacity * 0.8,
-                        size: w * 0.9,
-                        left: -w * 0.2,
-                        bottom: -w * 0.35,
-                      ),
-                    ],
-                  );
-                },
+              child: RepaintBoundary(
+                child: LayoutBuilder(
+                  builder: (context, box) {
+                    final w = box.maxWidth;
+                    return Stack(
+                      children: [
+                        _Blob(
+                          color: BrandColors.violet,
+                          opacity: opacity,
+                          size: w * 0.95,
+                          left: -w * 0.35,
+                          top: -w * 0.25,
+                        ),
+                        _Blob(
+                          color: BrandColors.cyan,
+                          opacity: opacity,
+                          size: w * 0.8,
+                          right: -w * 0.35,
+                          top: box.maxHeight * 0.32,
+                        ),
+                        _Blob(
+                          color: BrandColors.blue,
+                          opacity: opacity * 0.8,
+                          size: w * 0.9,
+                          left: -w * 0.2,
+                          bottom: -w * 0.35,
+                        ),
+                      ],
+                    );
+                  },
+                ),
               ),
             ),
           child,
@@ -91,8 +93,11 @@ class _Blob extends StatelessWidget {
           gradient: RadialGradient(
             colors: [
               color.withValues(alpha: opacity),
+              // Falls off early and ends gently, so no edge shows.
+              color.withValues(alpha: opacity * 0.35),
               color.withValues(alpha: 0),
             ],
+            stops: const [0, 0.5, 1],
           ),
         ),
       ),

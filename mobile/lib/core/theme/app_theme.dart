@@ -1,3 +1,4 @@
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoPageTransitionsBuilder;
 import 'package:material_ui/material_ui.dart';
 
 import 'tokens.dart';
@@ -6,19 +7,31 @@ import 'tokens.dart';
 /// ColorScheme has no slot for.
 @immutable
 class StatusColors extends ThemeExtension<StatusColors> {
-  const StatusColors({required this.success, required this.danger, required this.warning, required this.neutral});
+  const StatusColors({
+    required this.success,
+    required this.danger,
+    required this.warning,
+    required this.neutral,
+    required this.amber,
+  });
 
   final Color success;
   final Color danger;
+
+  /// Orange, readable as text.
   final Color warning;
   final Color neutral;
 
+  /// Yellow for graphics (progress rings), too light for text.
+  final Color amber;
+
   @override
-  StatusColors copyWith({Color? success, Color? danger, Color? warning, Color? neutral}) => StatusColors(
+  StatusColors copyWith({Color? success, Color? danger, Color? warning, Color? neutral, Color? amber}) => StatusColors(
     success: success ?? this.success,
     danger: danger ?? this.danger,
     warning: warning ?? this.warning,
     neutral: neutral ?? this.neutral,
+    amber: amber ?? this.amber,
   );
 
   @override
@@ -29,88 +42,52 @@ class StatusColors extends ThemeExtension<StatusColors> {
       danger: Color.lerp(danger, other.danger, t)!,
       warning: Color.lerp(warning, other.warning, t)!,
       neutral: Color.lerp(neutral, other.neutral, t)!,
+      amber: Color.lerp(amber, other.amber, t)!,
     );
   }
 }
 
-/// Tokens for GlassSurface: tint over the blurred backdrop, the thin
-/// light rim, the solid fallback, and the faint background blobs.
+/// What glass is made of (see GlassContainer), and how strong the colored
+/// blobs behind it are.
 @immutable
 class GlassTokens extends ThemeExtension<GlassTokens> {
-  const GlassTokens({
-    required this.tint,
-    required this.rimLight,
-    required this.rimShade,
-    required this.solid,
-    required this.shadow,
-    required this.blobOpacity,
-    required this.highlight,
-  });
+  const GlassTokens({required this.fill, required this.border, required this.shadow, required this.blobOpacity});
 
-  final Color tint;
-  final Color rimLight;
-  final Color rimShade;
-  final Color solid;
+  final Color fill;
+  final Color border;
   final Color shadow;
   final double blobOpacity;
-  final Color highlight;
 
-  static const light = GlassTokens(
-    tint: Color(0x99FFFFFF),
-    rimLight: Color(0xCCFFFFFF),
-    rimShade: Color(0x1A0F172A),
-    solid: Color(0xFFFFFFFF),
-    shadow: Color(0x1F1E1B4B),
-    blobOpacity: 0.16,
-    highlight: Color(0x59FFFFFF),
+  static final light = GlassTokens(
+    fill: Colors.white.withValues(alpha: 0.65),
+    border: Colors.white.withValues(alpha: 0.5),
+    shadow: Colors.black.withValues(alpha: 0.06),
+    blobOpacity: 0.35,
   );
 
-  static const dark = GlassTokens(
-    tint: Color(0x99161C30),
-    rimLight: Color(0x40FFFFFF),
-    rimShade: Color(0x33000000),
-    solid: Color(0xFF1E2538),
-    shadow: Color(0x66000000),
-    blobOpacity: 0.22,
-    highlight: Color(0x1FFFFFFF),
-  );
-
-  /// System high-contrast: opaque, strongly outlined.
-  GlassTokens highContrast(Brightness brightness) => copyWith(
-    solid: brightness == Brightness.light ? Colors.white : Colors.black,
-    rimShade: brightness == Brightness.light ? Colors.black : Colors.white,
+  static final dark = GlassTokens(
+    fill: const Color(0xFF1A1A2E).withValues(alpha: 0.55),
+    border: Colors.white.withValues(alpha: 0.08),
+    shadow: Colors.black.withValues(alpha: 0.06),
+    blobOpacity: 0.35,
   );
 
   @override
-  GlassTokens copyWith({
-    Color? tint,
-    Color? rimLight,
-    Color? rimShade,
-    Color? solid,
-    Color? shadow,
-    double? blobOpacity,
-    Color? highlight,
-  }) => GlassTokens(
-    tint: tint ?? this.tint,
-    rimLight: rimLight ?? this.rimLight,
-    rimShade: rimShade ?? this.rimShade,
-    solid: solid ?? this.solid,
+  GlassTokens copyWith({Color? fill, Color? border, Color? shadow, double? blobOpacity}) => GlassTokens(
+    fill: fill ?? this.fill,
+    border: border ?? this.border,
     shadow: shadow ?? this.shadow,
     blobOpacity: blobOpacity ?? this.blobOpacity,
-    highlight: highlight ?? this.highlight,
   );
 
   @override
   GlassTokens lerp(GlassTokens? other, double t) {
     if (other == null) return this;
     return GlassTokens(
-      tint: Color.lerp(tint, other.tint, t)!,
-      rimLight: Color.lerp(rimLight, other.rimLight, t)!,
-      rimShade: Color.lerp(rimShade, other.rimShade, t)!,
-      solid: Color.lerp(solid, other.solid, t)!,
+      fill: Color.lerp(fill, other.fill, t)!,
+      border: Color.lerp(border, other.border, t)!,
       shadow: Color.lerp(shadow, other.shadow, t)!,
       blobOpacity: blobOpacity + (other.blobOpacity - blobOpacity) * t,
-      highlight: Color.lerp(highlight, other.highlight, t)!,
     );
   }
 }
@@ -141,6 +118,7 @@ abstract final class AppTheme {
       danger: LightPalette.danger,
       warning: LightPalette.warning,
       neutral: LightPalette.onSurfaceMuted,
+      amber: LightPalette.amber,
     ),
     glass: GlassTokens.light,
   );
@@ -170,9 +148,33 @@ abstract final class AppTheme {
       danger: DarkPalette.danger,
       warning: DarkPalette.warning,
       neutral: DarkPalette.onSurfaceMuted,
+      amber: DarkPalette.amber,
     ),
     glass: GlassTokens.dark,
   );
+
+  /// Sign-in and password screens: always light, on plain white.
+  static ThemeData auth() {
+    final base = light();
+    _FilledFieldBorder border(Color color, [double width = 1]) => _FilledFieldBorder(
+      borderRadius: BorderRadius.circular(Radii.md),
+      borderSide: BorderSide(color: color, width: width),
+    );
+    final scheme = base.colorScheme;
+    return base.copyWith(
+      scaffoldBackgroundColor: LightPalette.surface,
+      inputDecorationTheme: base.inputDecorationTheme.copyWith(
+        fillColor: LightPalette.field,
+        contentPadding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.sm),
+        border: border(LightPalette.field),
+        enabledBorder: border(LightPalette.field),
+        disabledBorder: border(LightPalette.field),
+        focusedBorder: border(scheme.primary, 1.5),
+        errorBorder: border(scheme.error),
+        focusedErrorBorder: border(scheme.error, 1.5),
+      ),
+    );
+  }
 
   static ThemeData _build({
     required Brightness brightness,
@@ -182,15 +184,7 @@ abstract final class AppTheme {
     required GlassTokens glass,
   }) {
     final base = ThemeData(brightness: brightness, colorScheme: scheme, useMaterial3: true);
-    final plain = base.textTheme.apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface);
-    // Built once so component themes (app bar, segmented buttons) use the
-    // same weights as the screens instead of Material's unstyled defaults.
-    final text = plain.copyWith(
-      headlineSmall: plain.headlineSmall?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -0.3),
-      titleLarge: plain.titleLarge?.copyWith(fontWeight: FontWeight.w700, letterSpacing: -0.2),
-      titleMedium: plain.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-      labelLarge: plain.labelLarge?.copyWith(fontWeight: FontWeight.w600),
-    );
+    final text = _textTheme(base.textTheme, scheme.onSurface);
     final inputBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(Radii.md),
       borderSide: BorderSide(color: scheme.outlineVariant),
@@ -199,6 +193,18 @@ abstract final class AppTheme {
       scaffoldBackgroundColor: background,
       textTheme: text,
       extensions: [status, glass],
+      // Not Flutter's default on Android (PredictiveBackPageTransitionsBuilder).
+      // There, a page takes the "back" swipe for itself when it is on top of
+      // its OWN navigator. Our pages live in per-tab navigators, dialogs and
+      // sheets in the root one, so a swipe popped the page underneath and
+      // left the sheet open. This is the same animation without that: every
+      // "back" goes through the router, which closes the topmost route.
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+        },
+      ),
       materialTapTargetSize: MaterialTapTargetSize.padded,
       visualDensity: VisualDensity.standard,
       appBarTheme: AppBarTheme(
@@ -210,31 +216,22 @@ abstract final class AppTheme {
         centerTitle: false,
         titleTextStyle: text.titleLarge,
       ),
-      cardTheme: CardThemeData(
-        color: scheme.surface,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(Radii.lg),
-          side: BorderSide(color: scheme.outlineVariant),
-        ),
-      ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: scheme.surface,
-        contentPadding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: 14),
+        contentPadding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.lg),
         border: inputBorder,
         enabledBorder: inputBorder,
-        focusedBorder: inputBorder.copyWith(borderSide: BorderSide(color: scheme.primary, width: 2)),
+        focusedBorder: inputBorder.copyWith(borderSide: BorderSide(color: scheme.primary, width: 1.5)),
+        errorMaxLines: 3,
         errorBorder: inputBorder.copyWith(borderSide: BorderSide(color: scheme.error)),
-        focusedErrorBorder: inputBorder.copyWith(borderSide: BorderSide(color: scheme.error, width: 2)),
+        focusedErrorBorder: inputBorder.copyWith(borderSide: BorderSide(color: scheme.error, width: 1.5)),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size.fromHeight(52),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.md)),
-          textStyle: text.labelLarge?.copyWith(fontSize: 16),
+          textStyle: text.titleMedium,
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -252,25 +249,75 @@ abstract final class AppTheme {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.md)),
       ),
       dividerTheme: DividerThemeData(color: scheme.outlineVariant, space: 1, thickness: 1),
-      // Selected segment in the brand primary: Material's default
-      // secondary-container blue gave white text only 4.2:1.
-      segmentedButtonTheme: SegmentedButtonThemeData(
-        style: ButtonStyle(
-          minimumSize: const WidgetStatePropertyAll(Size(kMinTouchTarget, kMinTouchTarget)),
-          padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: Space.sm)),
-          side: WidgetStatePropertyAll(BorderSide(color: scheme.outlineVariant)),
-          textStyle: WidgetStatePropertyAll(text.labelLarge),
-          backgroundColor: WidgetStateProperty.resolveWith(
-            (states) => states.contains(WidgetState.selected) ? scheme.primary : scheme.surface,
-          ),
-          foregroundColor: WidgetStateProperty.resolveWith((states) {
-            if (states.contains(WidgetState.disabled)) return scheme.onSurfaceVariant;
-            return states.contains(WidgetState.selected) ? scheme.onPrimary : scheme.onSurface;
-          }),
-        ),
-      ),
     );
   }
+
+  /// The whole scale: 28/700, 20/600, 16/600, 15/400 and 13/500. Every
+  /// Material role maps to one of these, so no widget brings its own size.
+  static TextTheme _textTheme(TextTheme base, Color color) {
+    TextStyle style(double size, FontWeight weight, double height) =>
+        base.bodyLarge!.copyWith(fontSize: size, fontWeight: weight, height: height, letterSpacing: 0, color: color);
+    final h1 = style(28, FontWeight.w700, 1.2);
+    final h2 = style(20, FontWeight.w600, 1.3);
+    final title = style(16, FontWeight.w600, 1.35);
+    final body = style(15, FontWeight.w400, 1.35);
+    final caption = style(13, FontWeight.w500, 1.35);
+    return TextTheme(
+      displayLarge: h1,
+      displayMedium: h1,
+      displaySmall: h1,
+      headlineLarge: h1,
+      headlineMedium: h1,
+      headlineSmall: h1,
+      titleLarge: h2,
+      titleMedium: title,
+      titleSmall: title,
+      bodyLarge: body,
+      bodyMedium: body,
+      bodySmall: caption,
+      labelLarge: body.copyWith(fontWeight: FontWeight.w600),
+      labelMedium: caption,
+      labelSmall: caption,
+    );
+  }
+}
+
+/// A rounded field border that keeps the floating label inside the fill.
+/// OutlineInputBorder would put it on the top edge, half out of the field.
+class _FilledFieldBorder extends OutlineInputBorder {
+  const _FilledFieldBorder({super.borderSide, super.borderRadius});
+
+  @override
+  bool get isOutline => false;
+
+  @override
+  _FilledFieldBorder copyWith({BorderSide? borderSide, BorderRadius? borderRadius, double? gapPadding}) =>
+      _FilledFieldBorder(borderSide: borderSide ?? this.borderSide, borderRadius: borderRadius ?? this.borderRadius);
+
+  @override
+  _FilledFieldBorder scale(double t) =>
+      _FilledFieldBorder(borderSide: borderSide.scale(t), borderRadius: borderRadius * t);
+
+  @override
+  ShapeBorder? lerpFrom(ShapeBorder? a, double t) => a is _FilledFieldBorder ? _lerp(a, this, t) : super.lerpFrom(a, t);
+
+  @override
+  ShapeBorder? lerpTo(ShapeBorder? b, double t) => b is _FilledFieldBorder ? _lerp(this, b, t) : super.lerpTo(b, t);
+
+  static _FilledFieldBorder _lerp(_FilledFieldBorder a, _FilledFieldBorder b, double t) => _FilledFieldBorder(
+    borderSide: BorderSide.lerp(a.borderSide, b.borderSide, t),
+    borderRadius: BorderRadius.lerp(a.borderRadius, b.borderRadius, t)!,
+  );
+
+  @override
+  void paint(
+    Canvas canvas,
+    Rect rect, {
+    double? gapStart,
+    double gapExtent = 0,
+    double gapPercentage = 0,
+    TextDirection? textDirection,
+  }) => super.paint(canvas, rect, textDirection: textDirection); // No gap: the label is not on the line.
 }
 
 extension ThemeX on BuildContext {

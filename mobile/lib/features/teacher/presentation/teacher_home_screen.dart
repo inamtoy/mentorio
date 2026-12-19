@@ -9,6 +9,8 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/async_states.dart';
 import '../../../core/widgets/glass_page.dart';
+import '../../../core/widgets/section_header.dart';
+import '../../../core/widgets/stat_card.dart';
 import '../../../core/widgets/home_widgets.dart';
 import '../../schedule/domain/lesson.dart';
 import '../../schedule/presentation/lesson_tile.dart';
@@ -70,47 +72,37 @@ class TeacherHomeScreen extends ConsumerWidget {
       slivers: [
         if (staleAt != null) SliverToBoxAdapter(child: StaleNotice(savedAt: staleAt)),
         SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+          padding: const EdgeInsets.symmetric(horizontal: Space.page),
           sliver: SliverToBoxAdapter(
-            child: IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(
-                    child: StatCard(
-                      icon: Icons.fact_check_outlined,
-                      label: l.thStatUnmarked,
-                      value: week.value == null || marks.value == null
-                          ? (week.hasError || marks.hasError ? '—' : null)
-                          : '${unmarked(week.value!.data)}',
-                    ),
-                  ),
-                  const SizedBox(width: Space.md),
-                  Expanded(
-                    child: StatCard(
-                      icon: Icons.rate_review_outlined,
-                      label: l.thStatUngraded,
-                      value: homework.when(
-                        data: (s) => '${s.data.fold<int>(0, (n, a) => n + a.ungraded)}',
-                        loading: () => null,
-                        error: (_, _) => '—',
-                      ),
-                      onTap: () => context.go('/teacher/homework'),
-                    ),
-                  ),
-                ],
+            child: StatRow(
+              left: StatCard(
+                icon: Icons.fact_check_outlined,
+                label: l.thStatUnmarked,
+                value: week.value == null || marks.value == null
+                    ? (week.hasError || marks.hasError ? '—' : null)
+                    : '${unmarked(week.value!.data)}',
+              ),
+              right: StatCard(
+                icon: Icons.rate_review_outlined,
+                label: l.thStatUngraded,
+                value: homework.when(
+                  data: (s) => '${s.data.fold<int>(0, (n, a) => n + a.ungraded)}',
+                  loading: () => null,
+                  error: (_, _) => '—',
+                ),
+                onTap: () => context.go('/teacher/homework'),
               ),
             ),
           ),
         ),
         SliverToBoxAdapter(
           child: SectionHeader(
-            '${l.thTodayLessons} · ${formatIsoDate(today)}',
+            l.thTodayLessons,
             trailing: TextButton(onPressed: () => context.push('/teacher/profile/schedule'), child: Text(l.thMyWeek)),
           ),
         ),
         SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+          padding: const EdgeInsets.symmetric(horizontal: Space.page),
           sliver: SliverToBoxAdapter(
             child: asyncSection(
               context,

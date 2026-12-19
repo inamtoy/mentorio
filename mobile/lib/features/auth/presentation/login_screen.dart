@@ -1,15 +1,18 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/auth/auth_controller.dart';
-import '../../../core/glass/glass_backdrop.dart';
 import '../../../core/l10n.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/tokens.dart';
-import '../../../core/widgets/brand.dart';
 import '../../../core/widgets/form_widgets.dart';
+import '../../../core/widgets/glass_dialog.dart';
+import '../../../core/widgets/glass_sheet.dart';
+import 'auth_page.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key, this.notice});
@@ -22,11 +25,12 @@ class LoginScreen extends ConsumerStatefulWidget {
 }
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
-  final _formKey = GlobalKey<FormState>();
   final _loginId = TextEditingController();
   final _password = TextEditingController();
   bool _busy = false;
   String? _error;
+
+  bool get _complete => _loginId.text.trim().isNotEmpty && _password.text.isNotEmpty;
 
   @override
   void dispose() {
@@ -36,7 +40,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   Future<void> _submit() async {
-    if (_busy || !_formKey.currentState!.validate()) return;
+    if (_busy || !_complete) return;
     FocusScope.of(context).unfocus();
     setState(() {
       _busy = true;
@@ -52,79 +56,99 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     }
   }
 
+  void _clearError(String _) {
+    if (_error != null) setState(() => _error = null);
+  }
+
+  Future<void> _forgotPassword() async {
+    FocusScope.of(context).unfocus();
+    final viaTelegram = await showGlassSheet<bool>(
+      context,
+      builder: (context) => Padding(
+        padding: const EdgeInsets.fromLTRB(Space.xl, Space.sm, Space.xl, Space.xl),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(context.l10n.forgotPasswordHelp, style: context.text.bodyLarge),
+            const SizedBox(height: Space.xl),
+            FilledButton.icon(
+              onPressed: () => closeModal(context, true),
+              icon: const Icon(Icons.send_rounded),
+              label: Text(context.l10n.resetViaTelegram),
+            ),
+            const SizedBox(height: Space.sm),
+            TextButton(onPressed: () => closeModal(context, false), child: Text(context.l10n.understood)),
+          ],
+        ),
+      ),
+    );
+    if ((viaTelegram ?? false) && mounted) unawaited(context.push('/forgot-password'));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final auth = ref.watch(authControllerProvider);
     final expired = auth is SignedOut && auth.sessionExpired;
-    String? required(String? v) => (v == null || v.trim().isEmpty) ? l.errorRequired : null;
 
-    return Scaffold(
-      body: GlassBackdrop(
-        child: SafeArea(
-          child: Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: Space.xl, vertical: Space.xxl),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 440),
-                child: AutofillGroup(
-                  child: Form(
-                    key: _formKey,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        const Center(child: BrandLogo(height: 44)),
-                        const SizedBox(height: Space.xxl),
-                        FormCard(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              Text(l.loginTitle, style: context.text.headlineSmall),
-                              const SizedBox(height: Space.xs),
-                              Text(
-                                l.loginSubtitle,
-                                style: context.text.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
-                              ),
-                              const SizedBox(height: Space.xl),
-                              if (widget.notice != null || expired) ...[
-                                _Notice(widget.notice ?? l.sessionExpired),
-                                const SizedBox(height: Space.lg),
-                              ],
-                              TextFormField(
-                                controller: _loginId,
-                                autofillHints: const [AutofillHints.username],
-                                textInputAction: TextInputAction.next,
-                                autocorrect: false,
-                                enableSuggestions: false,
-                                validator: required,
-                                decoration: InputDecoration(labelText: l.loginIdLabel, hintText: l.loginIdHint),
-                              ),
-                              const SizedBox(height: Space.lg),
-                              PasswordField(
-                                controller: _password,
-                                label: l.passwordLabel,
-                                validator: required,
-                                textInputAction: TextInputAction.done,
-                                onSubmitted: (_) => _submit(),
-                              ),
-                              if (_error != null) ...[const SizedBox(height: Space.lg), FormErrorBanner(_error!)],
-                              const SizedBox(height: Space.xl),
-                              BusyButton(label: l.signIn, busy: _busy, onPressed: _submit),
-                              const SizedBox(height: Space.sm),
-                              TextButton(
-                                onPressed: _busy ? null : () => context.push('/forgot-password'),
-                                child: Text(l.forgotPassword),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+    return AuthPage(
+      logo: true,
+      title: l.loginTitle,
+      subtitle: l.loginSubtitle,
+      child: AutofillGroup(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (widget.notice != null || expired) ...[
+              _Notice(widget.notice ?? l.sessionExpired),
+              const SizedBox(height: Space.md),
+            ],
+            TextField(
+              controller: _loginId,
+              enabled: !_busy,
+              autofillHints: const [AutofillHints.username],
+              textInputAction: TextInputAction.next,
+              autocorrect: false,
+              enableSuggestions: false,
+              onChanged: _clearError,
+              // Scrolls far enough for the button to clear the keyboard too.
+              scrollPadding: const EdgeInsets.only(top: Space.xl, bottom: 196),
+              decoration: InputDecoration(labelText: l.loginIdLabel),
+            ),
+            const SizedBox(height: Space.md),
+            PasswordField(
+              controller: _password,
+              label: l.passwordLabel,
+              enabled: !_busy,
+              textInputAction: TextInputAction.done,
+              onChanged: _clearError,
+              onSubmitted: (_) => _submit(),
+              scrollPadding: const EdgeInsets.only(top: Space.xl, bottom: 128),
+            ),
+            if (_error != null) ...[
+              const SizedBox(height: Space.md),
+              Semantics(
+                liveRegion: true,
+                child: Text(_error!, style: context.text.bodyMedium?.copyWith(color: context.status.danger)),
+              ),
+            ],
+            const SizedBox(height: Space.xl),
+            ListenableBuilder(
+              listenable: Listenable.merge([_loginId, _password]),
+              builder: (_, _) => BusyButton(label: l.signIn, busy: _busy, onPressed: _complete ? _submit : null),
+            ),
+            // The button is 48 high around a 20 high text: 16 to the text.
+            const SizedBox(height: 2),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                onPressed: _busy ? null : _forgotPassword,
+                child: Text(l.forgotPassword),
               ),
             ),
-          ),
+          ],
         ),
       ),
     );

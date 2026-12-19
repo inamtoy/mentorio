@@ -62,6 +62,48 @@ recolour, redraw or change their proportions.
 - The Android build needs NDK 28.2.13676358 (install it with `sdkmanager`
   using `--package_file`, because `cmd` splits `ndk;28.2...` at the `;`).
 
-## Release signing
+## Tests
 
-Keystores and `android/key.properties` are git-ignored. Never commit them.
+- `test/core`, `test/features`: API client, session, offline cache, domain rules.
+- `test/screens`: the whole app over a fake API (`test/support`). `layout_test`
+  opens every screen in uz/ru on a small phone, with large text and in
+  landscape, and fails on any overflow: add new routes to its lists.
+  `flows_test` covers sign-in, submitting homework, roll call and sign-out.
+
+CI runs the checks above on every pull request to `main`.
+
+## Release
+
+The release key identifies the app for good: if it is lost, installed apps can
+no longer be updated. Create it once, keep it outside the repo, and back up the
+file and its passwords in two safe places:
+
+```sh
+keytool -genkeypair -v -keystore mentorio-release.jks -alias mentorio \
+  -keyalg RSA -keysize 4096 -validity 10000
+```
+
+(`keytool` comes with Android Studio, in `jbr/bin`.) Then create
+`android/key.properties`:
+
+```properties
+storeFile=C:/path/outside/the/repo/mentorio-release.jks
+storePassword=...
+keyAlias=mentorio
+keyPassword=...
+```
+
+Keystores and `key.properties` are git-ignored. Never commit them.
+
+Raise `version` in `pubspec.yaml` (the number after `+` must grow every time):
+
+```sh
+flutter build apk --release --split-per-abi   # direct install
+flutter build appbundle --release             # Google Play
+```
+
+Without `key.properties` a release build stops with an error. To try release
+mode locally, set `MENTORIO_DEBUG_SIGNING=1`; never give that APK to users.
+
+The app needs the backend's mobile endpoints on the server it points to, so
+deploy the backend first.

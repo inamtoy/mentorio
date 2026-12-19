@@ -55,6 +55,35 @@ jobs:
       - name: Lint
         run: npm run lint
 
+  mobile:
+    name: Mobile (format + analyze + test)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      # Pinned to the version used locally: a newer stable can change the
+      # formatter or add lints and turn unrelated pull requests red.
+      - name: Install Flutter
+        run: |
+          git clone --quiet --depth 1 --branch 3.50.3 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+
+      - name: Install dependencies
+        run: flutter pub get --enforce-lockfile
+
+      - name: Format
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Analyze
+        run: flutter analyze
+
+      # Material fonts are what the screen tests measure text with.
+      - name: Test
+        run: flutter precache --universal && flutter test
+
   backend:
     name: Backend (pytest)
     runs-on: ubuntu-latest

@@ -47,38 +47,30 @@ class StatusColors extends ThemeExtension<StatusColors> {
   }
 }
 
-/// What glass is made of (see GlassContainer), and how strong the colored
-/// blobs behind it are.
+/// What glass is made of (see GlassContainer).
 @immutable
 class GlassTokens extends ThemeExtension<GlassTokens> {
-  const GlassTokens({required this.fill, required this.border, required this.shadow, required this.blobOpacity});
+  const GlassTokens({required this.fill, required this.border, required this.shadow});
 
   final Color fill;
   final Color border;
   final Color shadow;
-  final double blobOpacity;
 
   static final light = GlassTokens(
     fill: Colors.white.withValues(alpha: 0.65),
     border: Colors.white.withValues(alpha: 0.5),
     shadow: Colors.black.withValues(alpha: 0.06),
-    blobOpacity: 0.35,
   );
 
   static final dark = GlassTokens(
     fill: const Color(0xFF1A1A2E).withValues(alpha: 0.55),
     border: Colors.white.withValues(alpha: 0.08),
     shadow: Colors.black.withValues(alpha: 0.06),
-    blobOpacity: 0.35,
   );
 
   @override
-  GlassTokens copyWith({Color? fill, Color? border, Color? shadow, double? blobOpacity}) => GlassTokens(
-    fill: fill ?? this.fill,
-    border: border ?? this.border,
-    shadow: shadow ?? this.shadow,
-    blobOpacity: blobOpacity ?? this.blobOpacity,
-  );
+  GlassTokens copyWith({Color? fill, Color? border, Color? shadow}) =>
+      GlassTokens(fill: fill ?? this.fill, border: border ?? this.border, shadow: shadow ?? this.shadow);
 
   @override
   GlassTokens lerp(GlassTokens? other, double t) {
@@ -87,7 +79,6 @@ class GlassTokens extends ThemeExtension<GlassTokens> {
       fill: Color.lerp(fill, other.fill, t)!,
       border: Color.lerp(border, other.border, t)!,
       shadow: Color.lerp(shadow, other.shadow, t)!,
-      blobOpacity: blobOpacity + (other.blobOpacity - blobOpacity) * t,
     );
   }
 }

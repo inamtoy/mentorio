@@ -10,8 +10,8 @@ import '../theme/tokens.dart';
 ///
 /// [blur] is for layers that content scrolls under: the pinned header, the
 /// bottom bar, dialogs, floating bars. Cards and segmented controls sit on
-/// the page background, which is already a smooth gradient: blurring it
-/// again looks the same and costs a backdrop read per card, so they pass
+/// the page background, which is one plain color: blurring it changes
+/// nothing and costs a backdrop read per card, so they pass
 /// `blur: false` (see [GlassCard]).
 class GlassContainer extends StatelessWidget {
   const GlassContainer({

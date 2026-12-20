@@ -4,6 +4,7 @@ import '../../../core/auth/auth_controller.dart';
 import '../../../core/auth/session.dart';
 import '../../../core/data/cached_fetch.dart';
 import '../../../core/data/paged_list.dart';
+import '../../../core/data/reconnect.dart';
 import '../../../core/format/formats.dart';
 import '../../attendance/domain/attendance_record.dart';
 import '../../finance/domain/invoice.dart';
@@ -15,7 +16,7 @@ import '../domain/student_profile.dart';
 
 /// Everything the student tabs read. Each provider loads from the API and
 /// saves a copy; offline, it opens the saved copy marked stale (see
-/// [cachedFetch]). Scoping to the student's own rows is the backend's job
+/// [cachedQuery]). Scoping to the student's own rows is the backend's job
 /// (row-level filters + RLS); the app only narrows lists for display.
 
 SessionUser _user(Ref ref) {
@@ -26,8 +27,8 @@ SessionUser _user(Ref ref) {
 
 final myMembershipsProvider = FutureProvider<Snapshot<List<GroupMembership>>>((ref) async {
   final user = _user(ref);
-  return cachedFetch(
-    cache: ref.read(cacheStoreProvider),
+  return cachedQuery(
+    ref,
     key: '${user.id}.memberships',
     fetchJson: () => ref.read(apiClientProvider).getAll('groups/members/'),
     parse: (json) => parseList(json, GroupMembership.fromJson),
@@ -41,8 +42,8 @@ final weekLessonsProvider = FutureProvider.family<Snapshot<List<Lesson>>, String
   final memberships = await ref.watch(myMembershipsProvider.future);
   final groups = activeGroupIds(memberships.data);
   final sunday = isoDate(DateTime.parse(mondayIso).add(const Duration(days: 6)));
-  final lessons = await cachedFetch(
-    cache: ref.read(cacheStoreProvider),
+  final lessons = await cachedQuery(
+    ref,
     key: '${user.id}.lessons.$mondayIso',
     fetchJson: () =>
         ref.read(apiClientProvider).getAll('schedule/lessons/', query: {'date_from': mondayIso, 'date_to': sunday}),
@@ -58,8 +59,8 @@ final upcomingLessonsProvider = FutureProvider<Snapshot<List<Lesson>>>((ref) asy
   final groups = activeGroupIds(memberships.data);
   final today = tashkentTodayIso();
   final until = isoDate(DateTime.parse(today).add(const Duration(days: 14)));
-  return cachedFetch(
-    cache: ref.read(cacheStoreProvider),
+  return cachedQuery(
+    ref,
     key: '${user.id}.upcoming',
     fetchJson: () =>
         ref.read(apiClientProvider).getAll('schedule/lessons/', query: {'date_from': today, 'date_to': until}),
@@ -73,8 +74,8 @@ final studentHomeworkProvider = FutureProvider<Snapshot<List<HomeworkItem>>>((re
   final memberships = await ref.watch(myMembershipsProvider.future);
   final groups = activeGroupIds(memberships.data);
   final api = ref.read(apiClientProvider);
-  return cachedFetch(
-    cache: ref.read(cacheStoreProvider),
+  return cachedQuery(
+    ref,
     key: '${user.id}.homework',
     fetchJson: () async {
       final results = await Future.wait([
@@ -99,8 +100,8 @@ final studentHomeworkProvider = FutureProvider<Snapshot<List<HomeworkItem>>>((re
 final attendanceSummaryProvider = FutureProvider<Snapshot<int?>>((ref) async {
   final user = _user(ref);
   final api = ref.read(apiClientProvider);
-  return cachedFetch(
-    cache: ref.read(cacheStoreProvider),
+  return cachedQuery(
+    ref,
     key: '${user.id}.attendanceSummary',
     fetchJson: () async {
       final pages = await Future.wait([
@@ -118,8 +119,8 @@ final attendanceSummaryProvider = FutureProvider<Snapshot<int?>>((ref) async {
 
 final gradeSummaryProvider = FutureProvider<Snapshot<List<GradeRow>>>((ref) async {
   final user = _user(ref);
-  return cachedFetch(
-    cache: ref.read(cacheStoreProvider),
+  return cachedQuery(
+    ref,
     key: '${user.id}.grades',
     fetchJson: () => ref.read(apiClientProvider).get('grades/student-summary/'),
     parse: (json) => parseList(json, GradeRow.fromJson),
@@ -128,8 +129,8 @@ final gradeSummaryProvider = FutureProvider<Snapshot<List<GradeRow>>>((ref) asyn
 
 final myInvoicesProvider = FutureProvider<Snapshot<List<Invoice>>>((ref) async {
   final user = _user(ref);
-  return cachedFetch(
-    cache: ref.read(cacheStoreProvider),
+  return cachedQuery(
+    ref,
     key: '${user.id}.invoices',
     fetchJson: () => ref.read(apiClientProvider).getAll('finance/invoices/'),
     parse: (json) => parseList(json, Invoice.fromJson)..sort((a, b) => b.dueDate.compareTo(a.dueDate)),
@@ -138,8 +139,8 @@ final myInvoicesProvider = FutureProvider<Snapshot<List<Invoice>>>((ref) async {
 
 final myStudentProfileProvider = FutureProvider<Snapshot<StudentProfile>>((ref) async {
   final user = _user(ref);
-  return cachedFetch(
-    cache: ref.read(cacheStoreProvider),
+  return cachedQuery(
+    ref,
     key: '${user.id}.profile',
     fetchJson: () => ref.read(apiClientProvider).get('students/${user.studentProfileId}/'),
     parse: (json) => StudentProfile.fromJson(json! as Map<String, dynamic>),

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/auth/auth_controller.dart';
 import '../../../core/auth/session.dart';
 import '../../../core/data/cached_fetch.dart';
+import '../../../core/data/reconnect.dart';
 import '../../../core/format/formats.dart';
 import '../../attendance/domain/attendance_record.dart';
 import '../../homework/domain/homework.dart';
@@ -11,7 +12,7 @@ import '../domain/roster.dart';
 import '../domain/teaching_group.dart';
 
 /// Everything the teacher tabs read, cached like the student side (see
-/// [cachedFetch]). Which groups, rosters, marks and submissions a teacher
+/// [cachedQuery]). Which groups, rosters, marks and submissions a teacher
 /// may see is decided by the backend (row filters + RLS); the app narrows
 /// lists to the teacher's own groups only for display.
 
@@ -23,8 +24,8 @@ SessionUser teacherUser(Ref ref) {
 
 final myTeachingGroupsProvider = FutureProvider<Snapshot<List<TeachingGroup>>>((ref) async {
   final user = teacherUser(ref);
-  return cachedFetch(
-    cache: ref.read(cacheStoreProvider),
+  return cachedQuery(
+    ref,
     key: '${user.id}.teachingGroups',
     fetchJson: () => ref.read(apiClientProvider).getAll('groups/', query: {'teacher': user.teacherProfileId}),
     parse: (json) {
@@ -45,8 +46,8 @@ final teacherWeekProvider = FutureProvider.family<Snapshot<List<Lesson>>, String
   final user = teacherUser(ref);
   final groups = await ref.watch(myTeachingGroupsProvider.future);
   final dates = [for (var i = 0; i < 7; i++) isoDate(DateTime.parse(mondayIso).add(Duration(days: i)))];
-  final lessons = await cachedFetch(
-    cache: ref.read(cacheStoreProvider),
+  final lessons = await cachedQuery(
+    ref,
     key: '${user.id}.teacherLessons.$mondayIso',
     fetchJson: () => ref
         .read(apiClientProvider)
@@ -64,8 +65,8 @@ final teacherWeekProvider = FutureProvider.family<Snapshot<List<Lesson>>, String
 final todayMarksProvider = FutureProvider<Snapshot<Map<String, int>>>((ref) async {
   final user = teacherUser(ref);
   final today = tashkentTodayIso();
-  return cachedFetch(
-    cache: ref.read(cacheStoreProvider),
+  return cachedQuery(
+    ref,
     key: '${user.id}.todayMarks.$today',
     fetchJson: () => ref.read(apiClientProvider).getAll('attendance/', query: {'date': today}),
     parse: (json) {
@@ -94,8 +95,8 @@ final teacherHomeworkProvider = FutureProvider<Snapshot<List<TeacherAssignment>>
   final groups = await ref.watch(myTeachingGroupsProvider.future);
   final groupIds = {for (final g in groups.data) g.id};
   final api = ref.read(apiClientProvider);
-  return cachedFetch(
-    cache: ref.read(cacheStoreProvider),
+  return cachedQuery(
+    ref,
     key: '${user.id}.teacherHomework',
     fetchJson: () async {
       final results = await Future.wait([api.getAll('homework/assignments/'), api.getAll('homework/submissions/')]);
@@ -118,8 +119,8 @@ final teacherHomeworkProvider = FutureProvider<Snapshot<List<TeacherAssignment>>
 /// Active students of one group, by name.
 final rosterProvider = FutureProvider.family<Snapshot<List<RosterMember>>, String>((ref, groupId) async {
   final user = teacherUser(ref);
-  return cachedFetch(
-    cache: ref.read(cacheStoreProvider),
+  return cachedQuery(
+    ref,
     key: '${user.id}.roster.$groupId',
     fetchJson: () =>
         ref.read(apiClientProvider).getAll('groups/members/', query: {'group': groupId, 'status': 'active'}),
@@ -131,8 +132,8 @@ final rosterProvider = FutureProvider.family<Snapshot<List<RosterMember>>, Strin
 final groupDayMarksProvider = FutureProvider.family<Snapshot<List<AttendanceRecord>>, String>((ref, groupId) async {
   final user = teacherUser(ref);
   final today = tashkentTodayIso();
-  return cachedFetch(
-    cache: ref.read(cacheStoreProvider),
+  return cachedQuery(
+    ref,
     key: '${user.id}.marks.$groupId.$today',
     fetchJson: () => ref.read(apiClientProvider).getAll('attendance/', query: {'group': groupId, 'date': today}),
     parse: (json) => parseList(json, AttendanceRecord.fromJson),
@@ -142,8 +143,8 @@ final groupDayMarksProvider = FutureProvider.family<Snapshot<List<AttendanceReco
 /// The status values the backend accepts, in its order.
 final attendanceStatusesProvider = FutureProvider<Snapshot<List<AttendanceStatusOption>>>((ref) async {
   final user = teacherUser(ref);
-  return cachedFetch(
-    cache: ref.read(cacheStoreProvider),
+  return cachedQuery(
+    ref,
     key: '${user.id}.attendanceStatuses',
     fetchJson: () => ref.read(apiClientProvider).get('attendance/statuses/'),
     parse: (json) => parseList(json, AttendanceStatusOption.fromJson),
@@ -153,8 +154,8 @@ final attendanceStatusesProvider = FutureProvider<Snapshot<List<AttendanceStatus
 /// Salary terms, current first. View only.
 final mySalaryProvider = FutureProvider<Snapshot<List<SalaryRate>>>((ref) async {
   final user = teacherUser(ref);
-  return cachedFetch(
-    cache: ref.read(cacheStoreProvider),
+  return cachedQuery(
+    ref,
     key: '${user.id}.salary',
     fetchJson: () =>
         ref.read(apiClientProvider).getAll('teachers/salaries/', query: {'teacher_profile': user.teacherProfileId}),

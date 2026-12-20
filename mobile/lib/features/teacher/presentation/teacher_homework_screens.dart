@@ -456,6 +456,7 @@ class _GradeScreenState extends ConsumerState<GradeScreen> {
         child: GlassPage(
           title: l.gradeTitle,
           showBack: true,
+          footer: BusyButton(label: l.gradeSave, busy: _saving, onPressed: () => _save(s, max)),
           slivers: [
             SliverPadding(
               padding: const EdgeInsets.symmetric(horizontal: Space.page),
@@ -517,8 +518,6 @@ class _GradeScreenState extends ConsumerState<GradeScreen> {
                     onChanged: (_) => setState(() {}),
                   ),
                   if (_error != null) ...[const SizedBox(height: Space.sm), FormErrorBanner(describeError(l, _error!))],
-                  const SizedBox(height: Space.lg),
-                  BusyButton(label: l.gradeSave, busy: _saving, onPressed: () => _save(s, max)),
                 ],
               ),
             ),
@@ -552,7 +551,12 @@ class _AssignmentCreateScreenState extends ConsumerState<AssignmentCreateScreen>
     super.dispose();
   }
 
+  /// A closing route gives the focus back to the field that had it, which
+  /// would bring the keyboard up again over the rest of the form.
+  void _dropFocus() => FocusManager.instance.primaryFocus?.unfocus();
+
   Future<void> _pickDate() async {
+    _dropFocus();
     final today = DateTime.parse(tashkentTodayIso());
     final current = _draft.dueDate == null ? today.add(const Duration(days: 7)) : DateTime.parse(_draft.dueDate!);
     final picked = await showDatePicker(
@@ -590,6 +594,7 @@ class _AssignmentCreateScreenState extends ConsumerState<AssignmentCreateScreen>
   Widget build(BuildContext context) {
     final l = context.l10n;
     final groups = (ref.watch(myTeachingGroupsProvider).value?.data ?? const []).where((g) => g.isRunning).toList();
+    final noGroups = groups.isEmpty && ref.watch(myTeachingGroupsProvider).value != null;
     if (_draft.group == null && groups.length == 1) _draft.group = groups.first.id;
 
     return ListenableBuilder(
@@ -621,8 +626,9 @@ class _AssignmentCreateScreenState extends ConsumerState<AssignmentCreateScreen>
             child: GlassPage(
               title: l.thwNew,
               showBack: true,
+              footer: noGroups ? null : BusyButton(label: l.thwCreateButton, busy: _draft.sending, onPressed: _send),
               slivers: [
-                if (groups.isEmpty && ref.watch(myTeachingGroupsProvider).value != null)
+                if (noGroups)
                   SliverFillRemaining(
                     hasScrollBody: false,
                     child: Center(
@@ -637,6 +643,7 @@ class _AssignmentCreateScreenState extends ConsumerState<AssignmentCreateScreen>
                         DropdownButtonFormField<String>(
                           initialValue: _draft.group,
                           isExpanded: true,
+                          onTap: _dropFocus,
                           decoration: InputDecoration(
                             labelText: l.fieldGroup,
                             errorText: problems.contains(AssignmentProblem.noGroup) ? l.fieldRequired : null,
@@ -723,8 +730,6 @@ class _AssignmentCreateScreenState extends ConsumerState<AssignmentCreateScreen>
                           const SizedBox(height: Space.sm),
                           FormErrorBanner('${describeError(l, _draft.error!)} ${l.hwDraftKept}'),
                         ],
-                        const SizedBox(height: Space.lg),
-                        BusyButton(label: l.thwCreateButton, busy: _draft.sending, onPressed: _send),
                       ],
                     ),
                   ),

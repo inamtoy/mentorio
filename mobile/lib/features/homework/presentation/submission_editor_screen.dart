@@ -120,6 +120,11 @@ class _SubmissionEditorScreenState extends ConsumerState<SubmissionEditorScreen>
           child: GlassPage(
             title: draft.existing == null ? l.hwSubmitAction : l.hwEditAction,
             showBack: true,
+            footer: BusyButton(
+              label: draft.existing == null ? l.hwSendButton : l.save,
+              busy: draft.sending,
+              onPressed: () => _send(draft),
+            ),
             slivers: [
               SliverPadding(
                 padding: const EdgeInsets.symmetric(horizontal: Space.page),
@@ -151,12 +156,6 @@ class _SubmissionEditorScreenState extends ConsumerState<SubmissionEditorScreen>
                       const SizedBox(height: Space.sm),
                       FormErrorBanner('${describeError(l, draft.error!)} ${l.hwDraftKept}'),
                     ],
-                    const SizedBox(height: Space.lg),
-                    BusyButton(
-                      label: draft.existing == null ? l.hwSendButton : l.save,
-                      busy: draft.sending,
-                      onPressed: () => _send(draft),
-                    ),
                   ],
                 ),
               ),

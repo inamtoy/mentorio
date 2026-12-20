@@ -22,6 +22,7 @@ class GlassPage extends StatelessWidget {
     this.actions = const [],
     this.onRefresh,
     this.showBack = false,
+    this.footer,
   });
 
   /// A back button above the title, for pages pushed inside a tab.
@@ -32,12 +33,44 @@ class GlassPage extends StatelessWidget {
   final List<Widget> actions;
   final RefreshCallback? onRefresh;
 
+  /// A form's main button. It stays in place under the scrolling content:
+  /// above the tab bar, and above the keyboard while typing. Where that
+  /// would leave too little room to read (landscape with the keyboard
+  /// open), it follows the content instead.
+  final Widget? footer;
+
+  static const double _minHeightForFooter = 320;
+
   static const double barHeight = 56;
 
   double get _expandedHeight => showBack ? barHeight + 48 : barHeight + Space.lg;
 
   @override
   Widget build(BuildContext context) {
+    final footer = this.footer;
+    if (footer == null) return _scroll(context, bottom: MediaQuery.paddingOf(context).bottom);
+    final safe = MediaQuery.paddingOf(context);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final pinned = box.maxHeight - safe.bottom >= _minHeightForFooter;
+        final button = Padding(
+          padding: EdgeInsets.fromLTRB(Space.page + safe.left, Space.sm, Space.page + safe.right, Space.sm),
+          child: footer,
+        );
+        // The content ends where the button starts, so a focused field is
+        // never scrolled to a spot behind the button or the keyboard.
+        return Column(
+          children: [
+            Expanded(child: _scroll(context, bottom: 0, last: pinned ? null : button)),
+            if (pinned) button,
+            SizedBox(height: safe.bottom),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _scroll(BuildContext context, {required double bottom, Widget? last}) {
     final padding = MediaQuery.paddingOf(context);
     final dark = context.theme.brightness == Brightness.dark;
     final scroll = CustomScrollView(
@@ -60,7 +93,8 @@ class GlassPage extends StatelessWidget {
             padding: EdgeInsets.only(left: padding.left, right: padding.right),
             sliver: sliver,
           ),
-        SliverToBoxAdapter(child: SizedBox(height: padding.bottom + Space.xl)),
+        if (last != null) SliverToBoxAdapter(child: last),
+        SliverToBoxAdapter(child: SizedBox(height: bottom + Space.xl)),
       ],
     );
     if (onRefresh == null) return scroll;

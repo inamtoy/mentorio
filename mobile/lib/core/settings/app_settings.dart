@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -29,9 +27,12 @@ class AppSettingsController extends Notifier<AppSettings> {
 
   SharedPreferencesAsync get _prefs => ref.read(settingsPrefsProvider);
 
+  /// Completes once the saved choices are in [state]; never fails.
+  late Future<void> loaded;
+
   @override
   AppSettings build() {
-    unawaited(_load());
+    loaded = _load().catchError((Object e) => debugPrint('Reading settings failed: $e'));
     return const AppSettings();
   }
 

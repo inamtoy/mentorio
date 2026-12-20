@@ -70,9 +70,12 @@ class AuthController extends Notifier<AuthState> {
   TokenStore get _tokens => ref.read(tokenStoreProvider);
   AuthRepository get _repo => ref.read(authRepositoryProvider);
 
+  /// Completes once the stored session has been read; never fails.
+  late Future<void> restored;
+
   @override
   AuthState build() {
-    unawaited(_restore());
+    restored = _restore();
     return const AuthRestoring();
   }
 
